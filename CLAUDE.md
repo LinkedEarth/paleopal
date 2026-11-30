@@ -691,6 +691,80 @@ source says 1.3.2b0 (not reinstalled since the bump). **Fixed the same day:** re
 rebuilt from 1.3.2b0 (content unchanged apart from the version); the check now finds nothing.
 **Reminder for Deborah:** add `add_GTS` (geologic time scale on a plot) to the plot guide as an
 example of what PaleoPAL can do.
+**Poster timing (Deborah, 2026-11-19):** AGU is Dec 9 (she flies Dec 8); the poster must be final
+the week after Thanksgiving. Backup screenshot: the LR04 spectral flow, taken only if LiPD loading
+isn't progressing.
+**LiPD loading design (started 2026-11-19, for the poster screenshot):** the most common path is
+`LiPD()` → `D.load(path)` → `D.get_timeseries_essentials()` (one row per variable) → choose the row
+→ build a Pyleoclim series → the spectral guide. Other ways to load (tutorial `L0_a`): several files
+(a list to `load`), a folder (`load_from_dir`), a URL (`load`), the LiPDGraph (`set_endpoint` +
+`load_remote_datasets`); filtering is in other tutorials (`L1_c`). "Show me the variables" has its
+own function (`get_all_variable_names` / `get_all_variables`, tutorial `L1_b`). Choosing the variable:
+the agreed rule (one match → use it and say which; several → list and ask). All 10 PyLiPD tutorials
+are in the corpus. **First scope (agreed 2026-11-19):** (1) "open `file.lpd` and run spectral
+analysis on the SST": load, essentials, variable choice, series, then the spectral guide plans on top
+(the two-guide mechanism of case 3); (2) "open `file.lpd` and show me the variables". A URL comes
+along (same `load`). Later, one at a time: several files, a folder, the LiPDGraph, filtering.
+**Series type (Deborah, 2026-11-19):** a series from a LiPD file is a `GeoSeries` by default (the
+essentials table has lat/lon/elevation/archive); a plain `Series` only when asked. **Mixing (filed, not in
+the first scope):** e.g. a benthic GeoSeries from LiPD stacked with LR04 (a Series). Pyleoclim
+1.3.2b0's `MultipleSeries` accepts the mix (its check is `isinstance(ts, (Series, GeoSeries))`, though
+the message says "same type"), and `Series.__and__` (`&`, not overridden by GeoSeries) always gives a
+`MultipleSeries`. **Decided:** use `MultipleSeries`, no conversion step; never build a
+`MultipleGeoSeries` unless every member is a GeoSeries (it raises otherwise). There's no GeoSeries →
+Series method (only `GeoSeries.from_Series`). For the Pyleoclim list: the misleading "same type"
+message; perhaps a `to_Series`.
+**Loading is a workflow (Deborah, 2026-11-19), not a hidden read:** PaleoPAL writes cells that open the
+file, list the variable names, select the variable, and build the series, so a wrong name can be fixed
+by looking at the previous cell's output and changing it. (Rejected: the extension reading the file's
+`metadata.jsonld`; two turns.) **Two ways to select (Deborah):** (1) `D.to_lipd_series().filter_by_name(regex)`
+→ a `LiPDSeries`: better and faster when the name is known and there are many files (compilations);
+(2) `D.get_timeseries_essentials()` then pandas: better for a handful of files when the name is unsure.
+**Checked on ODP846.Lawrence.2006.lpd (PyLiPD 1.5.4b0, metadata only):** the filtered `LiPDSeries`'s
+essentials has only `dataSetName, archiveType, name, TSID, values, units, proxy`: no time or location,
+which is why tutorial `L1_c` filters `'year'` separately and merges with `get_all_locations()`.
+`LiPD.get_timeseries_essentials()` has time and location per row (25 rows, many with no time). Its
+`sst` variable isn't in the essentials at all: it sits in a paleo model ensemble table
+(`paleo0model0ensemble0`); the measured temperatures are `temp prahl` and `temp muller` (deg C, kyr BP).
+**Pathways settled (Deborah, 2026-11-19):** pathway 1 (filter, then `get_timeseries_essentials`) is for a
+compilation request, e.g. "all the temperature columns are labeled X; open all the temperature
+timeseries" (later; note the time/location merges above). **One file: pathway 2.** Limit:
+`get_timeseries_essentials` returns only its fixed properties (it assumes the researcher wants a
+variable, not e.g. a quality flag); anything else needs `get_timeseries` (flattens everything, can be
+slow) or a SPARQL query on PyLiPD's RDF graph: revisit with the graph queries.
+**Choosing the variable (Deborah, 2026-11-19):** PaleoPAL writes the cells before the file is opened, so
+it selects by the name in the request. When that name isn't in the file, the researcher runs the cell,
+gets an error, and **asks PaleoPAL about the error**: PaleoPAL says the name isn't there, lists the
+names that are (ordered by relevance) and asks which to use (possibly several, giving several
+GeoSeries); then it **edits the selection cell** with the chosen names. A new functionality (help with
+an error), which also needs the edit flow; design in progress. **Entry point (Deborah chose A):** a button
+on the failing cell's toolbar, "Ask PaleoPAL about this error"; the extension sends that cell's code
+and error, so the cell to edit is unambiguous; works for any error. Pieces: send the error; a
+pick-one-or-several panel; the edit flow. One variable first, several (and multi-series spectral) after.
+**Steps of the LiPD loading guide (agreed 2026-11-19):** (1) open the file (`from pylipd.lipd import LiPD`,
+`D = LiPD()`, `D.load(path)`); (2) show the variables with `D.get_all_variable_names()` (Deborah's choice;
+it's in few tutorials, so **for PyLiPD, lean on its documentation more than on examples**); (3) `df =
+D.get_timeseries_essentials()` and select the row by variable name; (4) build the `GeoSeries` from the
+row (arguments as in tutorial `L0_loading_to_series`). "Show me the variables" = steps 1-2; a named
+variable plus an analysis = all four, then the spectral guide. Build order: this main path first (the
+poster path), then the error button, choice panel and edit.
+**Step texts approved (Deborah, 2026-11-19)** as the steps' `rationale` (drafted from the PyLiPD
+docstrings; `get_timeseries_essentials` reads the PaleoMeasurementTable, or the ChronMeasurementTable
+with `mode='chron'`). **Which table (Deborah, to discuss as rules):** the right function depends on the
+kind of table holding the variable: paleo vs chron (how would the model know to serve the chron table?),
+measurement vs ensemble. E.g. `sst` in ODP846 is only in an ensemble table, so PaleoPAL should ask:
+"`sst` is in an ensemble table, not the main measurement table. Would you like to see which variables
+are in the measurement table, or proceed with the ensemble?" (two different code cells).
+**First rules (agreed 2026-11-20):** the paleo measurement table only; a request naming chron or ensemble
+data gets the "my guide doesn't cover this yet" note; the ensemble question goes into the error-help
+design. A paleo ensemble (ODP846's `sst`) would end in an `EnsembleGeoSeries` (Deborah). **The ontology is
+the authority for table kinds and other nuances (Deborah):** https://linked.earth/ontology/core/2.1.1/index-en.html
+(PaleoPAL's own `ontology_library/ontology.ttl` dates from Sep 2025 and is used only by the SPARQL agent).
+**Status 2026-11-30 (Deborah, back from a 10-day break):** the poster is printed (it went before her
+vacation); the demo is next week, so work can continue up to then if time allows. **Varun and Deborah
+agreed the new design is much better: merge `redesign/phase1` into `main`, clean up the GitHub issues,
+and from now on 1 issue = 1 pull request.** Then the docs (where AGU visitors will go). LiPD loading is
+paused at its design (steps and texts agreed, nothing built).
 **Order (Deborah, 2026-11-05):** chat v1 → kernel reads (and maybe the corpus) → visualization guide
 → data loading. Editing a step: remind Deborah when we get there.
 **Chatbot / explanation (planned, never built):** a conversational mode
