@@ -134,6 +134,13 @@ async def startup_event():
     except Exception as e:
         logger.error(f"❌ Failed to configure WebSocket manager event loop: {e}")
     
+    # Build the Qdrant collections a fresh install is missing (in the background).
+    try:
+        from services.startup_index import start_in_background
+        start_in_background()
+    except Exception as e:
+        logger.error(f"❌ Failed to start startup indexing: {e}")
+
     # Initialize async execution service
     try:
         logger.info("✅ Async execution service initialized")

@@ -1,0 +1,2015 @@
+{
+ "pyleoclim_version": "1.3.2b0",
+ "links": {
+  "Coherence.dashboard": "https://pyleoclim-util.readthedocs.io/en/latest/core/api.html#pyleoclim.core.coherences.Coherence.dashboard",
+  "GeoSeries.dashboard": "https://pyleoclim-util.readthedocs.io/en/latest/core/api.html#pyleoclim.core.geoseries.GeoSeries.dashboard",
+  "MultipleSeries.plot": "https://pyleoclim-util.readthedocs.io/en/latest/core/api.html#pyleoclim.core.multipleseries.MultipleSeries.plot",
+  "MultipleSeries.stackplot": "https://pyleoclim-util.readthedocs.io/en/latest/core/api.html#pyleoclim.core.multipleseries.MultipleSeries.stackplot",
+  "MultivariateDecomp.modeplot": "https://pyleoclim-util.readthedocs.io/en/latest/core/api.html#pyleoclim.core.multivardecomp.MultivariateDecomp.modeplot",
+  "MultivariateDecomp.screeplot": "https://pyleoclim-util.readthedocs.io/en/latest/core/api.html#pyleoclim.core.multivardecomp.MultivariateDecomp.screeplot",
+  "PSD.beta_est": "https://pyleoclim-util.readthedocs.io/en/latest/core/api.html#pyleoclim.core.psds.PSD.beta_est",
+  "PSD.plot": "https://pyleoclim-util.readthedocs.io/en/latest/core/api.html#pyleoclim.core.psds.PSD.plot",
+  "PSD.signif_test": "https://pyleoclim-util.readthedocs.io/en/latest/core/api.html#pyleoclim.core.psds.PSD.signif_test",
+  "Scalogram.plot": "https://pyleoclim-util.readthedocs.io/en/latest/core/api.html#pyleoclim.core.scalograms.Scalogram.plot",
+  "Series.bin": "https://pyleoclim-util.readthedocs.io/en/latest/core/api.html#pyleoclim.core.series.Series.bin",
+  "Series.detrend": "https://pyleoclim-util.readthedocs.io/en/latest/core/api.html#pyleoclim.core.series.Series.detrend",
+  "Series.interp": "https://pyleoclim-util.readthedocs.io/en/latest/core/api.html#pyleoclim.core.series.Series.interp",
+  "Series.outliers": "https://pyleoclim-util.readthedocs.io/en/latest/core/api.html#pyleoclim.core.series.Series.outliers",
+  "Series.plot": "https://pyleoclim-util.readthedocs.io/en/latest/core/api.html#pyleoclim.core.series.Series.plot",
+  "Series.segment": "https://pyleoclim-util.readthedocs.io/en/latest/core/api.html#pyleoclim.core.series.Series.segment",
+  "Series.slice": "https://pyleoclim-util.readthedocs.io/en/latest/core/api.html#pyleoclim.core.series.Series.slice",
+  "Series.spectral": "https://pyleoclim-util.readthedocs.io/en/latest/core/api.html#pyleoclim.core.series.Series.spectral",
+  "Series.standardize": "https://pyleoclim-util.readthedocs.io/en/latest/core/api.html#pyleoclim.core.series.Series.standardize",
+  "Series.summary_plot": "https://pyleoclim-util.readthedocs.io/en/latest/core/api.html#pyleoclim.core.series.Series.summary_plot",
+  "spectral.cwt_psd": "https://pyleoclim-util.readthedocs.io/en/latest/utils/introduction.html#pyleoclim.utils.spectral.cwt_psd",
+  "spectral.lomb_scargle": "https://pyleoclim-util.readthedocs.io/en/latest/utils/introduction.html#pyleoclim.utils.spectral.lomb_scargle",
+  "spectral.mtm": "https://pyleoclim-util.readthedocs.io/en/latest/utils/introduction.html#pyleoclim.utils.spectral.mtm",
+  "spectral.periodogram": "https://pyleoclim-util.readthedocs.io/en/latest/utils/introduction.html#pyleoclim.utils.spectral.periodogram",
+  "spectral.welch": "https://pyleoclim-util.readthedocs.io/en/latest/utils/introduction.html#pyleoclim.utils.spectral.welch",
+  "spectral.wwz_psd": "https://pyleoclim-util.readthedocs.io/en/latest/utils/introduction.html#pyleoclim.utils.spectral.wwz_psd",
+  "tsutils.detrend": "https://pyleoclim-util.readthedocs.io/en/latest/utils/introduction.html#pyleoclim.utils.tsutils.detrend",
+  "tsutils.interp": "https://pyleoclim-util.readthedocs.io/en/latest/utils/introduction.html#pyleoclim.utils.tsutils.interp",
+  "tsutils.standardize": "https://pyleoclim-util.readthedocs.io/en/latest/utils/introduction.html#pyleoclim.utils.tsutils.standardize"
+ },
+ "methods": {
+  "pyleoclim.core.coherences.Coherence.dashboard": {
+   "parameters": [
+    {
+     "name": "title",
+     "type": "str, optional",
+     "definition": "Title of the plot. The default is None.",
+     "default": "None"
+    },
+    {
+     "name": "figsize",
+     "type": "list, optional",
+     "definition": "Figure size. The default is [9, 12], as this is an information-rich figure.",
+     "default": "[9, 12]"
+    },
+    {
+     "name": "overlap",
+     "type": "boolean, optional",
+     "definition": "whether to restrict the plot to the period of overlap between the series. Defaults to True",
+     "default": "True"
+    },
+    {
+     "name": "phase_style",
+     "type": "dict, optional",
+     "definition": "Arguments for the phase arrows. The default is {}. It includes: - 'pt': the default threshold above which phase arrows will be plotted - 'skip_x': the number of points to skip between phase arrows along the x-axis - 'skip_y':  the number of points to skip between phase arrows along the y-axis - 'scale': number of data units per arrow length unit (see matplotlib.pyplot.quiver) - 'width': shaft width in arrow units (see matplotlib.pyplot.quiver) - 'color': arrow color (see matplotlib.pyplot.quiver)",
+     "default": "{}"
+    },
+    {
+     "name": "line_colors",
+     "type": "list, optional",
+     "definition": "Colors for the 2 traces For nomenclature, see https://matplotlib.org/stable/gallery/color/named_colors.html",
+     "default": "['tab:blue', 'tab:orange']"
+    },
+    {
+     "name": "savefig_settings",
+     "type": "dict, optional",
+     "definition": "The default is {}. the dictionary of arguments for plt.savefig(); some notes below: - \"path\" must be specified; it can be an existing or new path, with or without a suffix; if the suffix is not given in \"path\", it will follow \"format\" - \"format\" can be one of {\"pdf\", \"eps\", \"png\", \"ps\"}",
+     "default": "{}"
+    },
+    {
+     "name": "ts_plot_kwargs",
+     "type": "dict",
+     "definition": "arguments to be passed to the timeseries subplot, see pyleoclim.core.series.Series.plot for details",
+     "default": "None"
+    },
+    {
+     "name": "wavelet_plot_kwargs",
+     "type": "dict",
+     "definition": "arguments to be passed to the contour subplots (XWT and WTC), [see pyleoclim.core.coherence.Coherence.plot for details]",
+     "default": "None"
+    }
+   ]
+  },
+  "pyleoclim.core.geoseries.GeoSeries.dashboard": {
+   "parameters": [
+    {
+     "name": "figsize",
+     "type": "list or tuple, optional",
+     "definition": "Figure size. The default is [11,8].",
+     "default": "[11, 8]"
+    },
+    {
+     "name": "gs",
+     "type": "matplotlib.gridspec object, optional",
+     "definition": "Requires at least two rows and 4 columns. - top row, left: timeseries - top row, right: histogram - bottom left: map - bottom right: PSD See [matplotlib.gridspec.GridSpec](https://matplotlib.org/stable/tutorials/intermediate/gridspec.html) for details.",
+     "default": "None"
+    },
+    {
+     "name": "plt_kwargs",
+     "type": "dict, optional",
+     "definition": "Optional arguments for the timeseries plot. See Series.plot() or EnsembleSeries.plot_envelope(). The default is None.",
+     "default": "None"
+    },
+    {
+     "name": "histplt_kwargs",
+     "type": "dict, optional",
+     "definition": "Optional arguments for the distribution plot. See Series.histplot() or EnsembleSeries.plot_distplot(). The default is None.",
+     "default": "None"
+    },
+    {
+     "name": "spectral_kwargs",
+     "type": "dict, optional",
+     "definition": "Optional arguments for the spectral method. Default is to use Lomb-Scargle method. See Series.spectral() or EnsembleSeries.spectral(). The default is None.",
+     "default": "None"
+    },
+    {
+     "name": "spectralsignif_kwargs",
+     "type": "dict, optional",
+     "definition": "Optional arguments to estimate the significance of the power spectrum. See PSD.signif_test. Note that we currently do not support significance testing for ensembles. The default is None.",
+     "default": "None"
+    },
+    {
+     "name": "spectralfig_kwargs",
+     "type": "dict, optional",
+     "definition": "Optional arguments for the power spectrum figure. See PSD.plot() or MultiplePSD.plot_envelope(). The default is None.",
+     "default": "None"
+    },
+    {
+     "name": "map_kwargs",
+     "type": "dict, optional",
+     "definition": "Optional arguments for map configuration - projection: str; Optional value for map projection. Default 'auto'. - proj_default: bool - lakes, land, ocean, rivers, borders, coastline, background: bool or dict; - lgd_kwargs: dict; Optional values for how the map legend is configured - gridspec_kwargs: dict; Optional values for adjusting the arrangement of the colorbar, map and legend in the map subplot - legend: bool; Whether to draw a legend on the figure. Default is True - colorbar: bool; Whether to draw a colorbar on the figure if the data associated with hue are numeric. Default is True The default is None.",
+     "default": "None"
+    },
+    {
+     "name": "hue",
+     "type": "str, optional",
+     "definition": "Variable associated with color coding for points plotted on map. May correspond to a continuous or categorical variable. The default is 'archiveType'.",
+     "default": "'archiveType'"
+    },
+    {
+     "name": "marker",
+     "type": "string, optional",
+     "definition": "Grouping variable that will produce points with different markers. Can have a numeric dtype but will always be treated as categorical. The default is 'archiveType'.",
+     "default": "'archiveType'"
+    },
+    {
+     "name": "size",
+     "type": "str, optional",
+     "definition": "Variable associated with size. Must correspond to a continuous numeric variable. The default is None.",
+     "default": "None"
+    },
+    {
+     "name": "scatter_kwargs",
+     "type": "dict, optional",
+     "definition": "Optional arguments configuring how data are plotted on a map. See description of scatter_kwargs in pyleoclim.utils.mapping.scatter_map",
+     "default": "None"
+    },
+    {
+     "name": "gridspec_kwargs",
+     "type": "dict, optional",
+     "definition": "Optional dictionary for configuring dashboard layout using gridspec For information about Gridspec configuration, refer to `Matplotlib documentation <https://matplotlib.org/3.5.0/api/_as_gen/matplotlib.gridspec.GridSpec.html#matplotlib.gridspec.GridSpec>_. The default is None.",
+     "default": "None"
+    },
+    {
+     "name": "savefig_settings",
+     "type": "dict, optional",
+     "definition": "the dictionary of arguments for plt.savefig(); some notes below: - \"path\" must be specified; it can be an existing or new path, with or without a suffix; if the suffix is not given in \"path\", it will follow \"format\" - \"format\" can be one of {\"pdf\", \"eps\", \"png\", \"ps\"}. The default is None.",
+     "default": "None"
+    }
+   ]
+  },
+  "pyleoclim.core.multipleseries.MultipleSeries.plot": {
+   "parameters": [
+    {
+     "name": "figsize",
+     "type": "list, optional",
+     "definition": "Size of the figure. The default is [10, 4].",
+     "default": "[10, 4]"
+    },
+    {
+     "name": "marker",
+     "type": "str, optional",
+     "definition": "Marker type. The default is None.",
+     "default": "None"
+    },
+    {
+     "name": "markersize",
+     "type": "float, optional",
+     "definition": "Marker size. The default is None.",
+     "default": "None"
+    },
+    {
+     "name": "linestyle",
+     "type": "str, optional",
+     "definition": "Line style. The default is None.",
+     "default": "None"
+    },
+    {
+     "name": "linewidth",
+     "type": "float, optional",
+     "definition": "The width of the line. The default is None.",
+     "default": "None"
+    },
+    {
+     "name": "colors",
+     "type": "a list of, or one, Python supported color code (a string of hex code or a tuple of rgba values)",
+     "definition": "Colors for plotting. If None, the plotting will cycle the 'tab10' colormap; if only one color is specified, then all curves will be plotted with that single color; if a list of colors are specified, then the plotting will cycle that color list.",
+     "default": "None"
+    },
+    {
+     "name": "cmap",
+     "type": "str",
+     "definition": "The colormap to use when \"colors\" is None.",
+     "default": "'tab10'"
+    },
+    {
+     "name": "norm",
+     "type": "matplotlib.colors.Normalize",
+     "definition": "The normalization for the colormap. If None, a linear normalization will be used.",
+     "default": "None"
+    },
+    {
+     "name": "xlabel",
+     "type": "str, optional",
+     "definition": "x-axis label. The default is None.",
+     "default": "None"
+    },
+    {
+     "name": "ylabel",
+     "type": "str, optional",
+     "definition": "y-axis label. The default is None.",
+     "default": "None"
+    },
+    {
+     "name": "title",
+     "type": "str, optional",
+     "definition": "Title. The default is None.",
+     "default": "None"
+    },
+    {
+     "name": "time_unit",
+     "type": "str",
+     "definition": "the target time unit, possible input: { 'year', 'years', 'yr', 'yrs', 'y BP', 'yr BP', 'yrs BP', 'year BP', 'years BP', 'ky BP', 'kyr BP', 'kyrs BP', 'ka BP', 'ka', 'my BP', 'myr BP', 'myrs BP', 'ma BP', 'ma', } default is None, in which case the code picks the most common time unit in the collection. If no unambiguous winner can be found, the unit of the first series in the collection is used.",
+     "default": "None"
+    },
+    {
+     "name": "legend",
+     "type": "bool, optional",
+     "definition": "Whether the show the legend. The default is True.",
+     "default": "True"
+    },
+    {
+     "name": "plot_kwargs",
+     "type": "dict, optional",
+     "definition": "Plot parameters. The default is None.",
+     "default": "None"
+    },
+    {
+     "name": "lgd_kwargs",
+     "type": "dict, optional",
+     "definition": "Legend parameters. The default is None.",
+     "default": "None"
+    },
+    {
+     "name": "savefig_settings",
+     "type": "dictionary, optional",
+     "definition": "the dictionary of arguments for plt.savefig(); some notes below: - \"path\" must be specified; it can be any existing or non-existing path, with or without a suffix; if the suffix is not given in \"path\", it will follow \"format\" - \"format\" can be one of {\"pdf\", \"eps\", \"png\", \"ps\"} The default is None.",
+     "default": "None"
+    },
+    {
+     "name": "ax",
+     "type": "matplotlib.ax, optional",
+     "definition": "The matplotlib axis onto which to return the figure. The default is None.",
+     "default": "None"
+    },
+    {
+     "name": "invert_xaxis",
+     "type": "bool, optional",
+     "definition": "if True, the x-axis of the plot will be inverted",
+     "default": "False"
+    }
+   ]
+  },
+  "pyleoclim.core.multipleseries.MultipleSeries.stackplot": {
+   "parameters": [
+    {
+     "name": "figsize",
+     "type": "list",
+     "definition": "Size of the figure.",
+     "default": "None"
+    },
+    {
+     "name": "savefig_settings",
+     "type": "dictionary",
+     "definition": "the dictionary of arguments for plt.savefig(); some notes below: - \"path\" must be specified; it can be any existing or non-existing path, with or without a suffix; if the suffix is not given in \"path\", it will follow \"format\" - \"format\" can be one of {\"pdf\", \"eps\", \"png\", \"ps\"} The default is None.",
+     "default": "None"
+    },
+    {
+     "name": "time_unit",
+     "type": "str",
+     "definition": "the target time unit, possible inputs: { 'year', 'years', 'yr', 'yrs', 'y BP', 'yr BP', 'yrs BP', 'year BP', 'years BP', 'ky BP', 'kyr BP', 'kyrs BP', 'ka BP', 'ka', 'my BP', 'myr BP', 'myrs BP', 'ma BP', 'ma', } default is None, in which case the code picks the most common time unit in the collection. If no discernible winner can be found, the unit of the first series in the collection is used.",
+     "default": "None"
+    },
+    {
+     "name": "xlim",
+     "type": "list",
+     "definition": "The x-axis limit.",
+     "default": "None"
+    },
+    {
+     "name": "fill_between_alpha",
+     "type": "float",
+     "definition": "The transparency for the fill_between shades.",
+     "default": "0.2"
+    },
+    {
+     "name": "colors",
+     "type": "a list of, or one, Python supported color code (a string of hex code or a tuple of rgba values)",
+     "definition": "Colors for plotting. If None, the plotting will cycle the 'tab10' colormap; if only one color is specified, then all curves will be plotted with that single color; if a list of colors are specified, then the plotting will cycle that color list.",
+     "default": "None"
+    },
+    {
+     "name": "cmap",
+     "type": "str",
+     "definition": "The colormap to use when \"colors\" is None.",
+     "default": "'tab10'"
+    },
+    {
+     "name": "norm",
+     "type": "matplotlib.colors.Normalize like",
+     "definition": "The normalization for the colormap. If None, a linear normalization will be used.",
+     "default": "None"
+    },
+    {
+     "name": "labels",
+     "type": "None, 'auto' or list",
+     "definition": "If None, doesn't add labels to the subplots If 'auto', uses the labels passed during the creation of pyleoclim.Series If list, pass a list of strings for each labels. Default is 'auto'",
+     "default": "'auto'"
+    },
+    {
+     "name": "ylabel_fontsize",
+     "type": "int",
+     "definition": "Size for ylabel font. Default is 8, to avoid crowding.",
+     "default": "8"
+    },
+    {
+     "name": "spine_lw",
+     "type": "float",
+     "definition": "The linewidth for the spines of the axes.",
+     "default": "1.5"
+    },
+    {
+     "name": "grid_lw",
+     "type": "float",
+     "definition": "The linewidth for the gridlines.",
+     "default": "0.5"
+    },
+    {
+     "name": "label_x_loc",
+     "type": "float",
+     "definition": "The x location for the label of each curve.",
+     "default": "-0.15"
+    },
+    {
+     "name": "v_shift_factor",
+     "type": "float",
+     "definition": "The factor for the vertical shift of each axis. The default value 3/4 means the top of the next axis will be located at 3/4 of the height of the previous one.",
+     "default": "0.75"
+    },
+    {
+     "name": "linewidth",
+     "type": "float",
+     "definition": "The linewidth for the curves.",
+     "default": "1.5"
+    },
+    {
+     "name": "yticks_minor",
+     "type": "bool",
+     "definition": "Whether the y axes should contain minor ticks (use sparingly!). Default: False",
+     "default": "False"
+    },
+    {
+     "name": "xticks_minor",
+     "type": "bool",
+     "definition": "Whether the x axis should contain minor ticks. Default: False",
+     "default": "False"
+    },
+    {
+     "name": "ylims",
+     "type": "str {'spacious', 'auto'}",
+     "definition": "Method for determining the limits of the y axes. Default is 'spacious', which is mean +/- 4 x std 'auto' activates the Matplotlib default",
+     "default": "'auto'"
+    },
+    {
+     "name": "plot_kwargs",
+     "type": "dict or list of dict",
+     "definition": "Arguments to further customize the plot from matplotlib.pyplot.plot. - Dictionary: Arguments will be applied to all lines in the stackplots - List of dictionaries: Allows to customize one line at a time.",
+     "default": "None"
+    }
+   ]
+  },
+  "pyleoclim.core.multivardecomp.MultivariateDecomp.modeplot": {
+   "parameters": [
+    {
+     "name": "index",
+     "type": "int",
+     "definition": "the (0-based) index of the mode to visualize. Default is 0, corresponding to the first mode.",
+     "default": "0"
+    },
+    {
+     "name": "figsize",
+     "type": "list, optional",
+     "definition": "The figure size. The default is [8, 8].",
+     "default": "[8, 8]"
+    },
+    {
+     "name": "fig",
+     "type": null,
+     "definition": null,
+     "default": "None"
+    },
+    {
+     "name": "savefig_settings",
+     "type": "dict",
+     "definition": "the dictionary of arguments for plt.savefig(); some notes below: - \"path\" must be specified; it can be an existing or new path, with or without a suffix; if the suffix is not given in \"path\", it will follow \"format\" - \"format\" can be one of {\"pdf\", \"eps\", \"png\", \"ps\"}",
+     "default": "None"
+    },
+    {
+     "name": "gs",
+     "type": "matplotlib.gridspec object, optional",
+     "definition": "Requires at least two rows and two columns. - top row, left: timeseries of principle component - top row, right: PSD - bottom row: spaghetti plot or map See [matplotlib.gridspec.GridSpec](https://matplotlib.org/stable/tutorials/intermediate/gridspec.html) for details.",
+     "default": "None"
+    },
+    {
+     "name": "title",
+     "type": "str, optional",
+     "definition": "text for figure title",
+     "default": "None"
+    },
+    {
+     "name": "title_kwargs",
+     "type": "dict",
+     "definition": "the keyword arguments for ax.set_title()",
+     "default": "None"
+    },
+    {
+     "name": "spec_method",
+     "type": "str, optional",
+     "definition": "The name of the spectral method to be applied on the PC. Default: MTM Note that the data are evenly-spaced, so any spectral method that assumes even spacing is applicable here:  'mtm', 'welch', 'periodogram' 'wwz' is relevant if scaling exponents need to be estimated, but ill-advised otherwise, as it is very slow.",
+     "default": "'mtm'"
+    },
+    {
+     "name": "cmap",
+     "type": "str, optional",
+     "definition": "if 'hue' is specified, will be used for map scatter plot values. colormap name for the loadings (https://matplotlib.org/stable/tutorials/colors/colormaps.html)",
+     "default": "None"
+    },
+    {
+     "name": "hue",
+     "type": "str, optional",
+     "definition": "(only applicable if using scatter map) Variable associated with color coding for points plotted on map. May correspond to a continuous or categorical variable. The default is 'EOF'.",
+     "default": "'EOF'"
+    },
+    {
+     "name": "marker",
+     "type": "string, optional",
+     "definition": "(only applicable if using scatter map) Grouping variable that will produce points with different markers. Can have a numeric dtype but will always be treated as categorical. The default is None, which will produce circle markers. Alternatively, pass the name of a categorical variable, e.g. 'archiveType'. If 'archiveType' is specified, will attempt to use pyleoclim archiveType markers mapping, defaulting to '?' where values are unavailable. Caution: this is different from the `marker` argument in matplotlib. If you want to specify a marker style (e.g., cirle, square, triangle, use scatter_kwargs)",
+     "default": "None"
+    },
+    {
+     "name": "size",
+     "type": "str, optional",
+     "definition": "(only applicable if using scatter map) Variable associated with size. Must correspond to a continuous numeric variable. The default is None.",
+     "default": "None"
+    },
+    {
+     "name": "scatter_kwargs",
+     "type": "dict, optional",
+     "definition": "Optional arguments configuring how data are plotted on a map. This allows you to configure information about the style of markers (e.g., triangle, squares, circles), their size (through `markersize`), edgecolor, etc...) See description of scatter_kwargs in pyleoclim.utils.mapping.scatter_map",
+     "default": "None"
+    },
+    {
+     "name": "flip",
+     "type": null,
+     "definition": null,
+     "default": "False"
+    },
+    {
+     "name": "map_kwargs",
+     "type": "dict, optional",
+     "definition": "Optional arguments for map configuration - projection: str; Optional value for map projection. Default 'auto'. - proj_default: bool - lakes, land, ocean, rivers, borders, coastline, background: bool or dict; - lgd_kwargs: dict; Optional values for how the map legend is configured - gridspec_kwargs: dict; Optional values for adjusting the arrangement of the colorbar, map and legend in the map subplot - legend: bool; Whether to draw a legend on the figure. Default is True - colorbar: bool; Whether to draw a colorbar on the figure if the data associated with hue are numeric. Default is True - color_scale_type : str; Setting to \"discrete\" will force a discrete color scale with a default bin number of max(11, n) where n=number of unique values$^{ rac{1}{2}}$. Default is None - scalar_mappable: matplotlib.cm.ScalarMappable; can be used to pass a matplotlib scalar mappable. See pyleoclim.utils.plotting.make_scalar_mappable for documentation on using the Pyleoclim utility, or the `Matplotlib tutorial on customizing colorbars <https://matplotlib.org/stable/users/explain/colors/colorbar_only.html>`_.",
+     "default": "None"
+    },
+    {
+     "name": "gridspec_kwargs",
+     "type": "dict, optional",
+     "definition": "Dictionary with custom gridspec values. - wspace changes space between columns (default: wspace=0.05) - hspace changes space between rows (default: hspace=0.03) - width_ratios: relative width of each column (default: width_ratios=[5,1,3] where middle column serves as a spacer) - height_ratios: relative height of each row (default: height_ratios=[2,1,5] where middle row serves as a spacer)",
+     "default": "None"
+    }
+   ]
+  },
+  "pyleoclim.core.multivardecomp.MultivariateDecomp.screeplot": {
+   "parameters": [
+    {
+     "name": "figsize",
+     "type": "list, optional",
+     "definition": "The figure size. The default is [6, 4].",
+     "default": "[6, 4]"
+    },
+    {
+     "name": "uq",
+     "type": "str, optional",
+     "definition": "Method used for uncertainty quantification of the eigenvalues. 'N82' uses the North et al \"rule of thumb\" [1] with effective sample size computed as in [2]. 'MC' uses Monte-Carlo simulations (e.g. MC-EOF). Returns an error if no ensemble is found.",
+     "default": "'N82'"
+    },
+    {
+     "name": "title",
+     "type": "str, optional",
+     "definition": "Plot title. The default is 'scree plot'.",
+     "default": "None"
+    },
+    {
+     "name": "ax",
+     "type": "matplotlib.axis, optional",
+     "definition": "the axis object from matplotlib See [matplotlib.axes](https://matplotlib.org/api/axes_api.html) for details.",
+     "default": "None"
+    },
+    {
+     "name": "savefig_settings",
+     "type": "dict",
+     "definition": "the dictionary of arguments for plt.savefig(); some notes below: - \"path\" must be specified; it can be an existing or new path, with or without a suffix; if the suffix is not given in \"path\", it will follow \"format\" - \"format\" can be one of {\"pdf\", \"eps\", \"png\", \"ps\"}",
+     "default": "None"
+    },
+    {
+     "name": "title_kwargs",
+     "type": "dict, optional",
+     "definition": "the keyword arguments for ax.set_title()",
+     "default": "None"
+    },
+    {
+     "name": "xlim",
+     "type": "list, optional",
+     "definition": "x-axis limits. The default is [0, 10] (first 10 eigenvalues)",
+     "default": "[0, 10]"
+    },
+    {
+     "name": "clr_eig",
+     "type": "str, optional",
+     "definition": "color to be used for plotting eigenvalues",
+     "default": "'C0'"
+    }
+   ]
+  },
+  "pyleoclim.core.psds.PSD.beta_est": {
+   "parameters": [
+    {
+     "name": "fmin",
+     "type": "float, optional",
+     "definition": "the minimum frequency edge for beta estimation; the default is the minimum of the frequency vector of the PSD obj",
+     "default": "None"
+    },
+    {
+     "name": "fmax",
+     "type": "float, optional",
+     "definition": "the maximum frequency edge for beta estimation; the default is the maximum of the frequency vector of the PSD obj",
+     "default": "None"
+    },
+    {
+     "name": "logf_binning_step",
+     "type": "str, {'max', 'first'}",
+     "definition": "if 'max', then the maximum spacing of log(f) will be used as the binning step if 'first', then the 1st spacing of log(f) will be used as the binning step",
+     "default": "'max'"
+    },
+    {
+     "name": "verbose",
+     "type": "bool; {True, False}",
+     "definition": "If True, will print warning messages if there is any",
+     "default": "False"
+    }
+   ]
+  },
+  "pyleoclim.core.psds.PSD.plot": {
+   "parameters": [
+    {
+     "name": "in_loglog",
+     "type": "bool; {True, False}, optional",
+     "definition": "Plot on loglog axis. The default is True.",
+     "default": "True"
+    },
+    {
+     "name": "in_period",
+     "type": "bool; {True, False}, optional",
+     "definition": "Plot the x-axis as periodicity rather than frequency. The default is True.",
+     "default": "True"
+    },
+    {
+     "name": "label",
+     "type": "str, optional",
+     "definition": "label for the series. The default is None.",
+     "default": "None"
+    },
+    {
+     "name": "xlabel",
+     "type": "str, optional",
+     "definition": "Label for the x-axis. The default is None. Will guess based on Series",
+     "default": "None"
+    },
+    {
+     "name": "ylabel",
+     "type": "str, optional",
+     "definition": "Label for the y-axis. The default is 'PSD'.",
+     "default": "'PSD'"
+    },
+    {
+     "name": "title",
+     "type": "str, optional",
+     "definition": "Plot title. The default is None.",
+     "default": "None"
+    },
+    {
+     "name": "marker",
+     "type": "str, optional",
+     "definition": "marker to use. The default is None.",
+     "default": "None"
+    },
+    {
+     "name": "markersize",
+     "type": "int, optional",
+     "definition": "size of the marker. The default is None.",
+     "default": "None"
+    },
+    {
+     "name": "color",
+     "type": "str, optional",
+     "definition": "Line color. The default is None.",
+     "default": "None"
+    },
+    {
+     "name": "linestyle",
+     "type": "str, optional",
+     "definition": "linestyle. The default is None.",
+     "default": "None"
+    },
+    {
+     "name": "linewidth",
+     "type": "float, optional",
+     "definition": "Width of the line. The default is None.",
+     "default": "None"
+    },
+    {
+     "name": "transpose",
+     "type": "bool; {True, False}, optional",
+     "definition": "Plot periodicity on y-. The default is False.",
+     "default": "False"
+    },
+    {
+     "name": "xlim",
+     "type": "list, optional",
+     "definition": "x-axis limits. The default is None.",
+     "default": "None"
+    },
+    {
+     "name": "ylim",
+     "type": "list, optional",
+     "definition": "y-axis limits. The default is None.",
+     "default": "None"
+    },
+    {
+     "name": "figsize",
+     "type": "list, optional",
+     "definition": "Figure size. The default is [10, 4].",
+     "default": "[10, 4]"
+    },
+    {
+     "name": "savefig_settings",
+     "type": "dict, optional",
+     "definition": "save settings options. The default is None. the dictionary of arguments for plt.savefig(); some notes below: - \"path\" must be specified; it can be an existing or new path, with or without a suffix; if the suffix is not given in \"path\", it will follow \"format\" - \"format\" can be one of {\"pdf\", \"eps\", \"png\", \"ps\"}",
+     "default": "None"
+    },
+    {
+     "name": "ax",
+     "type": "ax, optional",
+     "definition": "The matplotlib.Axes object onto which to return the plot. The default is None.",
+     "default": "None"
+    },
+    {
+     "name": "legend",
+     "type": "bool; {True, False}, optional",
+     "definition": "whether to plot the legend. The default is True.",
+     "default": "True"
+    },
+    {
+     "name": "lgd_kwargs",
+     "type": "dict, optional",
+     "definition": "Arguments for the legend. The default is None.",
+     "default": "None"
+    },
+    {
+     "name": "xticks",
+     "type": "list, optional",
+     "definition": "xticks to use. The default is None.",
+     "default": "None"
+    },
+    {
+     "name": "yticks",
+     "type": "list, optional",
+     "definition": "yticks to use. The default is None.",
+     "default": "None"
+    },
+    {
+     "name": "alpha",
+     "type": "float, optional",
+     "definition": "Transparency setting. The default is None.",
+     "default": "None"
+    },
+    {
+     "name": "zorder",
+     "type": "int, optional",
+     "definition": "Order for the plot. The default is None.",
+     "default": "None"
+    },
+    {
+     "name": "plot_kwargs",
+     "type": "dict, optional",
+     "definition": "Other plotting argument. The default is None.",
+     "default": "None"
+    },
+    {
+     "name": "signif_clr",
+     "type": "str, optional",
+     "definition": "Color for the significance line. The default is 'red'.",
+     "default": "'red'"
+    },
+    {
+     "name": "signif_linestyles",
+     "type": "list of str, optional",
+     "definition": "Linestyles for significance. The default is ['--', '-.', ':'].",
+     "default": "['--', '-.', ':']"
+    },
+    {
+     "name": "signif_linewidth",
+     "type": "float, optional",
+     "definition": "width of the significance line. The default is 1.",
+     "default": "1"
+    },
+    {
+     "name": "plot_beta",
+     "type": "bool; {True, False}, optional",
+     "definition": "If True and self.beta_est_res is not None, then the scaling slope line will be plotted",
+     "default": "True"
+    },
+    {
+     "name": "beta_kwargs",
+     "type": "dict, optional",
+     "definition": "The visualization keyword arguments for the scaling slope",
+     "default": "None"
+    }
+   ]
+  },
+  "pyleoclim.core.psds.PSD.signif_test": {
+   "parameters": [
+    {
+     "name": "method",
+     "type": "str; {'ar1asym','ar1sim','uar1'}",
+     "definition": "Method to generate surrogates. AR1sim uses simulated timeseries with similar persistence. AR1asymp represents the closed form solution. The default is AR1sim",
+     "default": "'ar1sim'"
+    },
+    {
+     "name": "number",
+     "type": "int, optional",
+     "definition": "Number of surrogate series to generate for significance testing. The default is None.",
+     "default": "None"
+    },
+    {
+     "name": "seed",
+     "type": "int, optional",
+     "definition": "Option to set the seed for reproducibility. The default is None.",
+     "default": "None"
+    },
+    {
+     "name": "qs",
+     "type": "list, optional",
+     "definition": "Significance levels to return. The default is [0.95].",
+     "default": "[0.95]"
+    },
+    {
+     "name": "settings",
+     "type": "dict, optional",
+     "definition": "Parameters for the specific significance test. The default is None. Note that the default value for the asymptotic solution is `time-average`",
+     "default": "None"
+    },
+    {
+     "name": "scalogram",
+     "type": "pyleoclim.Scalogram object, optional",
+     "definition": "Scalogram containing signif_scals exported during significance testing of scalogram. If number is None and signif_scals are present, will use length of scalogram list as number of significance tests",
+     "default": "None"
+    }
+   ]
+  },
+  "pyleoclim.core.scalograms.Scalogram.plot": {
+   "parameters": [
+    {
+     "name": "variable",
+     "type": "{'amplitude','power'}",
+     "definition": "Whether to plot the amplitude or power. Default is amplitude",
+     "default": "'amplitude'"
+    },
+    {
+     "name": "in_scale",
+     "type": "bool, optional",
+     "definition": "Plot the in scale instead of frequency space. The default is True.",
+     "default": "True"
+    },
+    {
+     "name": "xlabel",
+     "type": "str, optional",
+     "definition": "Label for the x-axis. The default is None.",
+     "default": "None"
+    },
+    {
+     "name": "ylabel",
+     "type": "str, optional",
+     "definition": "Label for the y-axis. The default is None.",
+     "default": "None"
+    },
+    {
+     "name": "title",
+     "type": "str, optional",
+     "definition": "Title for the figure. The default is 'default', which auto-generates a title.",
+     "default": "None"
+    },
+    {
+     "name": "ylim",
+     "type": "list, optional",
+     "definition": "Limits for the y-axis. The default is None.",
+     "default": "None"
+    },
+    {
+     "name": "xlim",
+     "type": "list, optional",
+     "definition": "Limits for the x-axis. The default is None.",
+     "default": "None"
+    },
+    {
+     "name": "yticks",
+     "type": "list, optional",
+     "definition": "yticks label. The default is None.",
+     "default": "None"
+    },
+    {
+     "name": "figsize",
+     "type": "list, optional",
+     "definition": "Figure size The default is [10, 8].",
+     "default": "[10, 8]"
+    },
+    {
+     "name": "signif_clr",
+     "type": "str, optional",
+     "definition": "Color of the singificance line. The default is 'white'.",
+     "default": "'white'"
+    },
+    {
+     "name": "signif_linestyles",
+     "type": "str, optional",
+     "definition": "Linestyle of the significance line. The default is '-'.",
+     "default": "'-'"
+    },
+    {
+     "name": "signif_linewidths",
+     "type": "float, optional",
+     "definition": "Width for the significance line. The default is 1.",
+     "default": "1"
+    },
+    {
+     "name": "contourf_style",
+     "type": "dict, optional",
+     "definition": "Arguments for the contour plot. The default is {}.",
+     "default": "{}"
+    },
+    {
+     "name": "cbar_style",
+     "type": "dict, optional",
+     "definition": "Arguments for the colarbar. The default is {}.",
+     "default": "{}"
+    },
+    {
+     "name": "plot_cb",
+     "type": null,
+     "definition": null,
+     "default": "True"
+    },
+    {
+     "name": "savefig_settings",
+     "type": "dict, optional",
+     "definition": "saving options for the figure. The default is {}.",
+     "default": "{}"
+    },
+    {
+     "name": "ax",
+     "type": "ax, optional",
+     "definition": "Matplotlib Axis on which to return the figure. The default is None.",
+     "default": "None"
+    },
+    {
+     "name": "signif_thresh",
+     "type": "float in [0, 1]",
+     "definition": "Significance threshold. Default is 0.95. If this quantile is not found in the qs field of the Coherence object, the closest quantile will be picked.",
+     "default": "0.95"
+    }
+   ]
+  },
+  "pyleoclim.core.series.Series.bin": {
+   "parameters": [
+    {
+     "name": "keep_log",
+     "type": "Boolean",
+     "definition": "if True, adds this step and its parameters to the series log.",
+     "default": "False"
+    }
+   ],
+   "passes_to": [
+    {
+     "name": "bin_size",
+     "type": "float",
+     "definition": "The size of the bins. Default is the maximum resolution if no_nans is True.",
+     "default": "None",
+     "source": "tsutils.bin"
+    },
+    {
+     "name": "start",
+     "type": "float",
+     "definition": "Where/when to start binning. Default is the minimum.",
+     "default": "None",
+     "source": "tsutils.bin"
+    },
+    {
+     "name": "stop",
+     "type": "float",
+     "definition": "When/where to stop binning. Default is the maximum.",
+     "default": "None",
+     "source": "tsutils.bin"
+    },
+    {
+     "name": "step_style",
+     "type": "str; {'min','mean','median','max'}",
+     "definition": "Step style to use when determining the size of the interval between points. Default is None.",
+     "default": "None",
+     "source": "tsutils.bin"
+    },
+    {
+     "name": "evenly_spaced",
+     "type": "{True,False}",
+     "definition": "Makes the series evenly-spaced. This option is ignored if bin_size is set to float. This option is being deprecated, no_nans should be used instead.",
+     "default": "False",
+     "source": "tsutils.bin"
+    },
+    {
+     "name": "statistic",
+     "type": "str",
+     "definition": "Statistic to calculate and return in values. Default is 'mean'. See scipy.stats.binned_statistic for other options.",
+     "default": "'mean'",
+     "source": "tsutils.bin"
+    },
+    {
+     "name": "bin_edges",
+     "type": "np.ndarray",
+     "definition": "The edge of bins to use for binning. E.g. if bins = [1,2,3,4], bins will be [1,2), [2,3), [3,4]. See scipy.stats.binned_statistic for details. Start, stop, bin_size, step_style, and time_axis will be ignored if this is passed.",
+     "default": "None",
+     "source": "tsutils.bin"
+    },
+    {
+     "name": "time_axis",
+     "type": "np.ndarray",
+     "definition": "The time axis to use for binning. If passed, bin_edges will be set as the midpoints between times. The first time will be used as the left most edge, the last time will be used as the right most edge. Start, stop, bin_size, and step_style will be ignored if this is passed.",
+     "default": "None",
+     "source": "tsutils.bin"
+    },
+    {
+     "name": "no_nans",
+     "type": "bool; {True,False}",
+     "definition": "Sets the step_style to max, ensuring that the resulting series contains no empty values (nans). Default is True.",
+     "default": "True",
+     "source": "tsutils.bin"
+    }
+   ]
+  },
+  "pyleoclim.core.series.Series.detrend": {
+   "parameters": [
+    {
+     "name": "method",
+     "type": "str, optional",
+     "definition": "The method for detrending. The default is 'emd'. Options include: * \"linear\": the result of a n ordinary least-squares stright line fit to y is subtracted. * \"constant\": only the mean of data is subtracted. * \"savitzky-golay\", y is filtered using the Savitzky-Golay filters and the resulting filtered series is subtracted from y. * \"emd\" (default): Empirical mode decomposition. The last mode is assumed to be the trend and removed from the series",
+     "default": "'emd'"
+    },
+    {
+     "name": "keep_log",
+     "type": "boolean",
+     "definition": "if True, adds the removed trend and method parameters to the series log.",
+     "default": "False"
+    },
+    {
+     "name": "preserve_mean",
+     "type": "boolean",
+     "definition": "if True, ensures that the mean of the series is preserved despite the detrending",
+     "default": "False"
+    }
+   ],
+   "passes_to": [
+    {
+     "name": "n",
+     "type": "int",
+     "definition": "Works only if `method == 'emd'`. The number of smoothest modes to remove.",
+     "default": "1",
+     "source": "tsutils.detrend"
+    },
+    {
+     "name": "sg_kwargs",
+     "type": "dict",
+     "definition": "The parameters for the Savitzky-Golay filters.",
+     "default": "None",
+     "source": "tsutils.detrend"
+    }
+   ]
+  },
+  "pyleoclim.core.series.Series.interp": {
+   "parameters": [
+    {
+     "name": "method",
+     "type": "{\u2018linear\u2019, \u2018nearest\u2019, \u2018zero\u2019, \u2018slinear\u2019, \u2018quadratic\u2019, \u2018cubic\u2019, \u2018previous\u2019, \u2018next\u2019}",
+     "definition": "where \u2018zero\u2019, \u2018slinear\u2019, \u2018quadratic\u2019 and \u2018cubic\u2019 refer to a spline interpolation of zeroth, first, second or third order; \u2018previous\u2019 and \u2018next\u2019 simply return the previous or next value of the point) or as an integer specifying the order of the spline interpolator to use. Default is \u2018linear\u2019.",
+     "default": "'linear'"
+    },
+    {
+     "name": "keep_log",
+     "type": "Boolean",
+     "definition": "if True, adds the method name and its parameters to the series log.",
+     "default": "False"
+    }
+   ],
+   "passes_to": [
+    {
+     "name": "step",
+     "type": "float",
+     "definition": "The interpolation step. Default is mean spacing between consecutive points. Step_style will be ignored if this is passed.",
+     "default": "None",
+     "source": "tsutils.interp"
+    },
+    {
+     "name": "start",
+     "type": "float",
+     "definition": "Where/when to start the interpolation. Default is the minimum.",
+     "default": "None",
+     "source": "tsutils.interp"
+    },
+    {
+     "name": "stop",
+     "type": "float",
+     "definition": "Where/when to stop the interpolation. Default is the maximum.",
+     "default": "None",
+     "source": "tsutils.interp"
+    },
+    {
+     "name": "step_style",
+     "type": "str; {'min','mean','median','max'}",
+     "definition": "Step style to use when determining the size of the interval between points. Default is None.",
+     "default": "None",
+     "source": "tsutils.interp"
+    },
+    {
+     "name": "time_axis",
+     "type": "np.ndarray",
+     "definition": "Time axis onto which the series will be interpolated. Start, stop, step, and step_style will be ignored if this is passed",
+     "default": "None",
+     "source": "tsutils.interp"
+    }
+   ]
+  },
+  "pyleoclim.core.series.Series.outliers": {
+   "parameters": [
+    {
+     "name": "method",
+     "type": "str, {'kmeans','DBSCAN'}, optional",
+     "definition": "The clustering method to use. The default is 'kmeans'.",
+     "default": "'kmeans'"
+    },
+    {
+     "name": "remove",
+     "type": "bool, optional",
+     "definition": "If True, removes the outliers. The default is True.",
+     "default": "True"
+    },
+    {
+     "name": "settings",
+     "type": "dict, optional",
+     "definition": "Specific arguments for the clustering functions. The default is None.",
+     "default": "None"
+    },
+    {
+     "name": "fig_outliers",
+     "type": "bool, optional",
+     "definition": "Whether to display the timeseries showing the outliers. The default is True.",
+     "default": "True"
+    },
+    {
+     "name": "figsize_outliers",
+     "type": "list, optional",
+     "definition": "The dimensions of the outliers figure. The default is [10,4].",
+     "default": "[10, 4]"
+    },
+    {
+     "name": "plotoutliers_kwargs",
+     "type": "dict, optional",
+     "definition": "Arguments for the plot displaying the outliers. The default is None.",
+     "default": "None"
+    },
+    {
+     "name": "savefigoutliers_settings",
+     "type": "dict, optional",
+     "definition": "Saving options for the outlier plot. The default is None. - \"path\" must be specified; it can be an existing or new path, with or without a suffix; if the suffix is not given in \"path\", it will follow \"format\" - \"format\" can be one of {\"pdf\", \"eps\", \"png\", \"ps\"}",
+     "default": "None"
+    },
+    {
+     "name": "fig_clusters",
+     "type": "bool, optional",
+     "definition": "Whether to display the clusters. The default is True.",
+     "default": "True"
+    },
+    {
+     "name": "figsize_clusters",
+     "type": "list, optional",
+     "definition": "The dimensions of the cluster figures. The default is [10,4].",
+     "default": "[10, 4]"
+    },
+    {
+     "name": "plotclusters_kwargs",
+     "type": "dict, optional",
+     "definition": "Arguments for the cluster plot. The default is None.",
+     "default": "None"
+    },
+    {
+     "name": "savefigclusters_settings",
+     "type": "dict, optional",
+     "definition": "Saving options for the cluster plot. The default is None. - \"path\" must be specified; it can be an existing or new path, with or without a suffix; if the suffix is not given in \"path\", it will follow \"format\" - \"format\" can be one of {\"pdf\", \"eps\", \"png\", \"ps\"}",
+     "default": "None"
+    },
+    {
+     "name": "keep_log",
+     "type": "Boolean",
+     "definition": "if True, adds the previous method parameters to the series log.",
+     "default": "False"
+    }
+   ]
+  },
+  "pyleoclim.core.series.Series.plot": {
+   "parameters": [
+    {
+     "name": "figsize",
+     "type": "list",
+     "definition": "a list of two integers indicating the figure size",
+     "default": "[10, 4]"
+    },
+    {
+     "name": "marker",
+     "type": "str",
+     "definition": "e.g., 'o' for dots See [matplotlib.markers](https://matplotlib.org/stable/api/markers_api.html) for details",
+     "default": "None"
+    },
+    {
+     "name": "markersize",
+     "type": "float",
+     "definition": "the size of the marker",
+     "default": "None"
+    },
+    {
+     "name": "color",
+     "type": "str, list",
+     "definition": "the color for the line plot e.g., 'r' for red See [matplotlib colors](https://matplotlib.org/stable/gallery/color/color_demo.html) for details",
+     "default": "None"
+    },
+    {
+     "name": "linestyle",
+     "type": "str",
+     "definition": "e.g., '--' for dashed line See [matplotlib.linestyles](https://matplotlib.org/stable/gallery/lines_bars_and_markers/linestyles.html) for details",
+     "default": "None"
+    },
+    {
+     "name": "linewidth",
+     "type": "float",
+     "definition": "the width of the line",
+     "default": "None"
+    },
+    {
+     "name": "xlim",
+     "type": null,
+     "definition": null,
+     "default": "None"
+    },
+    {
+     "name": "ylim",
+     "type": null,
+     "definition": null,
+     "default": "None"
+    },
+    {
+     "name": "label",
+     "type": "str",
+     "definition": "the label for the line",
+     "default": "None"
+    },
+    {
+     "name": "xlabel",
+     "type": "str",
+     "definition": "the label for the x-axis",
+     "default": "None"
+    },
+    {
+     "name": "ylabel",
+     "type": "str",
+     "definition": "the label for the y-axis",
+     "default": "None"
+    },
+    {
+     "name": "title",
+     "type": "str",
+     "definition": "the title for the figure",
+     "default": "None"
+    },
+    {
+     "name": "zorder",
+     "type": "int",
+     "definition": "The default drawing order for all lines on the plot",
+     "default": "None"
+    },
+    {
+     "name": "legend",
+     "type": "{True, False}",
+     "definition": "plot legend or not",
+     "default": "True"
+    },
+    {
+     "name": "plot_kwargs",
+     "type": "dict",
+     "definition": "the dictionary of keyword arguments for ax.plot() See [matplotlib.pyplot.plot](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.plot.html) for details",
+     "default": "None"
+    },
+    {
+     "name": "lgd_kwargs",
+     "type": "dict",
+     "definition": "the dictionary of keyword arguments for ax.legend() See [matplotlib.pyplot.legend](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.legend.html) for details",
+     "default": "None"
+    },
+    {
+     "name": "alpha",
+     "type": "float",
+     "definition": "Transparency setting",
+     "default": "None"
+    },
+    {
+     "name": "savefig_settings",
+     "type": "dict",
+     "definition": "the dictionary of arguments for plt.savefig(); some notes below: - \"path\" must be specified; it can be an existing or new path, with or without a suffix; if the suffix is not given in \"path\", it will follow \"format\" - \"format\" can be one of {\"pdf\", \"eps\", \"png\", \"ps\"}",
+     "default": "None"
+    },
+    {
+     "name": "ax",
+     "type": "matplotlib.axis, optional",
+     "definition": "the axis object from matplotlib See [matplotlib.axes](https://matplotlib.org/api/axes_api.html) for details.",
+     "default": "None"
+    },
+    {
+     "name": "invert_xaxis",
+     "type": "bool, optional",
+     "definition": "if True, the x-axis of the plot will be inverted",
+     "default": "False"
+    },
+    {
+     "name": "invert_yaxis",
+     "type": "bool, optional",
+     "definition": "same for the y-axis",
+     "default": "False"
+    }
+   ]
+  },
+  "pyleoclim.core.series.Series.segment": {
+   "parameters": [
+    {
+     "name": "factor",
+     "type": "float",
+     "definition": "The factor that adjusts the threshold for gap detection",
+     "default": "10"
+    },
+    {
+     "name": "verbose",
+     "type": "bool",
+     "definition": "If True, will print warning messages if there is any",
+     "default": "False"
+    }
+   ]
+  },
+  "pyleoclim.core.series.Series.slice": {
+   "parameters": [
+    {
+     "name": "timespan",
+     "type": "tuple or list",
+     "definition": "The list of time points for slicing, whose length must be even. When there are n time points, the output Series includes n/2 segments. For example, if timespan = [a, b], then the sliced output includes one segment [a, b]; if timespan = [a, b, c, d], then the sliced output includes segment [a, b] and segment [c, d].",
+     "default": null
+    }
+   ]
+  },
+  "pyleoclim.core.series.Series.spectral": {
+   "parameters": [
+    {
+     "name": "method",
+     "type": "str;",
+     "definition": "{'wwz', 'mtm', 'lomb_scargle', 'welch', 'periodogram', 'cwt'} Default is Lomb-Scargle, because it can handle unevenly spaced series, and is fast. However, for evenly spaced data mtm would almost surely be a better choice.",
+     "default": "'lomb_scargle'"
+    },
+    {
+     "name": "freq",
+     "type": "str or array, optional",
+     "definition": "Information to produce the frequency vector. This can be 'log','scale', 'nfft', 'lomb_scargle' or 'welch' or a NumPy array. If a string, will use make_freq_vector with the specified frequency-generating method. If an array, this will be passed directly to the spectral method. If None (default), will use 'log' for WWZ and 'lomb_scargle' for Lomb-Scargle. This parameter is highly consequential for the WWZ and Lomb-Scargle methods, but is otherwise ignored, as other spectral methods generate their frequency vector internally.",
+     "default": "None"
+    },
+    {
+     "name": "freq_kwargs",
+     "type": "dict",
+     "definition": "Arguments for frequency vector",
+     "default": "None"
+    },
+    {
+     "name": "settings",
+     "type": "dict",
+     "definition": "Arguments for the specific spectral method",
+     "default": "None"
+    },
+    {
+     "name": "label",
+     "type": "str",
+     "definition": "Label for the PSD object",
+     "default": "None"
+    },
+    {
+     "name": "scalogram",
+     "type": "pyleoclim.core.series.Series.Scalogram",
+     "definition": "The return of the wavelet analysis; effective only when the method is 'wwz' or 'cwt'",
+     "default": "None"
+    },
+    {
+     "name": "verbose",
+     "type": "bool",
+     "definition": "If True, will print warning messages if there is any",
+     "default": "False"
+    }
+   ],
+   "settings_by_method": {
+    "lomb_scargle": [
+     {
+      "name": "freq",
+      "type": "str or array",
+      "definition": "vector of frequency. If string, uses the following method:",
+      "default": "None",
+      "source": "spectral.lomb_scargle"
+     },
+     {
+      "name": "freq_method",
+      "type": "str",
+      "definition": "Method to generate the frequency vector if not set directly. The following options are avialable: - log - lomb_scargle (default) - welch - scale - nfft See utils.wavelet.make_freq_vector for details",
+      "default": "'lomb_scargle'",
+      "source": "spectral.lomb_scargle"
+     },
+     {
+      "name": "freq_kwargs",
+      "type": "dict",
+      "definition": "Arguments for the method chosen in freq_method. See specific functions in utils.wavelet for details By default, uses dt=median(ts), ofac=4 and hifac=1 for Lomb-Scargle",
+      "default": "None",
+      "source": "spectral.lomb_scargle"
+     },
+     {
+      "name": "n50",
+      "type": "int",
+      "definition": "The number of 50% overlapping segment to apply",
+      "default": "3",
+      "source": "spectral.lomb_scargle"
+     },
+     {
+      "name": "window",
+      "type": "str or tuple",
+      "definition": "Desired window to use. Possible values: - boxcar - triang - blackman - hamming - hann (default) - bartlett - flattop - parzen - bohman - blackmanharris - nuttail - barthann - kaiser (needs beta) - gaussian (needs standard deviation) - general_gaussian (needs power, width) - slepian (needs width) - dpss (needs normalized half-bandwidth) - chebwin (needs attenuation) - exponential (needs decay scale) - tukey (needs taper fraction) If the window requires no parameters, then window can be a string. If the window requires parameters, then window must be a tuple with the first argument the string name of the window, and the next arguments the needed parameters. If window is a floating point number, it is interpreted as the beta parameter of the kaiser window.",
+      "default": "'hann'",
+      "source": "spectral.lomb_scargle"
+     },
+     {
+      "name": "detrend",
+      "type": "str",
+      "definition": "If None, no detrending is applied. Available detrending methods: - None - no detrending will be applied (default); - linear - a linear least-squares fit to `ys` is subtracted; - constant - the mean of `ys` is subtracted - savitzy-golay - ys is filtered using the Savitzky-Golay filters and the resulting filtered series is subtracted from y. - emd - Empirical mode decomposition",
+      "default": "None",
+      "source": "spectral.lomb_scargle"
+     },
+     {
+      "name": "sg_kwargs",
+      "type": "dict",
+      "definition": "The parameters for the Savitzky-Golay filters. see pyleoclim.utils.filter.savitzy_golay for details.",
+      "default": "None",
+      "source": "spectral.lomb_scargle"
+     },
+     {
+      "name": "gaussianize",
+      "type": "bool",
+      "definition": "If True, gaussianizes the timeseries",
+      "default": "False",
+      "source": "spectral.lomb_scargle"
+     },
+     {
+      "name": "standardize",
+      "type": "bool",
+      "definition": "If True, standardizes the timeseriesprep_args : dict",
+      "default": "True",
+      "source": "spectral.lomb_scargle"
+     },
+     {
+      "name": "average",
+      "type": "{'mean','median'}",
+      "definition": "Method to use when averaging periodograms. Defaults to \u2018mean\u2019.",
+      "default": "'mean'",
+      "source": "spectral.lomb_scargle"
+     }
+    ],
+    "mtm": [
+     {
+      "name": "NW",
+      "type": "float",
+      "definition": "The time-bandwidth product NW governs the width (and therefore, height) of a peak, which can take the values [2, 5/2, 3, 7/2, 4]. This product controls the classical bias-variance tradeoff inherent to spectral estimation: a large product limits the variance but increases leakage out of harmonic line. In other words, small values of NW mean high spectral resolution, low bias, but high variance. Large values of the parameter mean lower resolution, higher bias, but reduced variance. There is no automated way to choose this parameter, and the default (NW=4) corresponds to a conservative choice with low variance. For a demonstration on the effect of this parameter, see the spectral analysis notebook in our tutorials: https://pyleoclim-util.readthedocs.io/en/master/tutorials.html.",
+      "default": "None",
+      "source": "spectral.mtm"
+     },
+     {
+      "name": "BW",
+      "type": "float",
+      "definition": "The sampling-relative bandwidth of the data tapers",
+      "default": "None",
+      "source": "spectral.mtm"
+     },
+     {
+      "name": "detrend",
+      "type": "str",
+      "definition": "If None, no detrending is applied. Available detrending methods: - None - no detrending will be applied (default); - linear - a linear least-squares fit to `ys` is subtracted; - constant - the mean of `ys` is subtracted - savitzy-golay - ys is filtered using the Savitzky-Golay filters and the resulting filtered series is subtracted from y. - emd - Empirical mode decomposition",
+      "default": "None",
+      "source": "spectral.mtm"
+     },
+     {
+      "name": "sg_kwargs",
+      "type": "dict",
+      "definition": "The parameters for the Savitzky-Golay filters. see pyleoclim.utils.filter.savitzy_golay for details.",
+      "default": "None",
+      "source": "spectral.mtm"
+     },
+     {
+      "name": "gaussianize",
+      "type": "bool",
+      "definition": "If True, gaussianizes the timeseries",
+      "default": "False",
+      "source": "spectral.mtm"
+     },
+     {
+      "name": "standardize",
+      "type": "bool",
+      "definition": "If True, standardizes the timeseries",
+      "default": "True",
+      "source": "spectral.mtm"
+     },
+     {
+      "name": "adaptive",
+      "type": "{True/False}",
+      "definition": "Use an adaptive weighting routine to combine the PSD estimates of different tapers.",
+      "default": "False",
+      "source": "spectral.mtm"
+     },
+     {
+      "name": "jackknife",
+      "type": "{True/False}",
+      "definition": "Use the jackknife method to make an estimate of the PSD variance at each point.",
+      "default": "True",
+      "source": "spectral.mtm"
+     },
+     {
+      "name": "low_bias",
+      "type": "{True/False}",
+      "definition": "Rather than use 2NW tapers, only use the tapers that have better than 90% spectral concentration within the bandwidth (still using a maximum of 2NW tapers)",
+      "default": "True",
+      "source": "spectral.mtm"
+     },
+     {
+      "name": "sides",
+      "type": "str (optional)   [ 'default' | 'onesided' | 'twosided' ]",
+      "definition": "This determines which sides of the spectrum to return. For complex-valued inputs, the default is two-sided, for real-valued inputs, default is one-sided Indicates whether to return a one-sided or two-sided",
+      "default": "'default'",
+      "source": "spectral.mtm"
+     },
+     {
+      "name": "nfft",
+      "type": null,
+      "definition": null,
+      "default": "None",
+      "source": "spectral.mtm"
+     }
+    ],
+    "wwz": [
+     {
+      "name": "freq",
+      "type": "array",
+      "definition": "vector of frequency",
+      "default": "None",
+      "source": "spectral.wwz_psd"
+     },
+     {
+      "name": "freq_method",
+      "type": "str, {'log', 'lomb_scargle', 'welch', 'scale', 'nfft'}",
+      "definition": "Method to generate the frequency vector if not set directly. The following options are avialable: - 'log' (default) - 'lomb_scargle' - 'welch' - 'scale' - 'nfft' See :func:`pyleoclim.utils.wavelet.make_freq_vector` for details",
+      "default": "'log'",
+      "source": "spectral.wwz_psd"
+     },
+     {
+      "name": "freq_kwargs",
+      "type": "dict",
+      "definition": "Arguments for the method chosen in freq_method. See specific functions in pyleoclim.utils.wavelet for details",
+      "default": "None",
+      "source": "spectral.wwz_psd"
+     },
+     {
+      "name": "tau",
+      "type": "array",
+      "definition": "the evenly-spaced time vector for the analysis, namely the time shift for wavelet analysis",
+      "default": "None",
+      "source": "spectral.wwz_psd"
+     },
+     {
+      "name": "c",
+      "type": "float",
+      "definition": "the decay constant that will determine the analytical resolution of frequency for analysis, the smaller the higher resolution; the default value 1e-3 is good for most of the spectral analysis cases",
+      "default": "0.001",
+      "source": "spectral.wwz_psd"
+     },
+     {
+      "name": "nproc",
+      "type": "int",
+      "definition": "the number of processes for multiprocessing",
+      "default": "8",
+      "source": "spectral.wwz_psd"
+     },
+     {
+      "name": "detrend",
+      "type": "str, {None, 'linear', 'constant', 'savitzy-golay'}",
+      "definition": "Methods for detrending include: - None: the original time series is assumed to have no trend; - 'linear': a linear least-squares fit to `ys` is subtracted; - 'constant': the mean of `ys` is subtracted - 'savitzy-golay': ys is filtered using the Savitzky-Golay filters and the resulting filtered series is subtracted from y.",
+      "default": "False",
+      "source": "spectral.wwz_psd"
+     },
+     {
+      "name": "sg_kwargs",
+      "type": "dict",
+      "definition": "The parameters for the Savitzky-Golay filters. See :func:`pyleoclim.utils.filter.savitzky_golay()` for details.",
+      "default": "None",
+      "source": "spectral.wwz_psd"
+     },
+     {
+      "name": "gaussianize",
+      "type": "bool",
+      "definition": "If True, gaussianizes the timeseries",
+      "default": "False",
+      "source": "spectral.wwz_psd"
+     },
+     {
+      "name": "standardize",
+      "type": "bool",
+      "definition": "If True, standardizes the timeseries",
+      "default": "True",
+      "source": "spectral.wwz_psd"
+     },
+     {
+      "name": "Neff_threshold",
+      "type": "int",
+      "definition": "threshold for the effective number of points",
+      "default": "3",
+      "source": "spectral.wwz_psd"
+     },
+     {
+      "name": "anti_alias",
+      "type": "bool",
+      "definition": "If True, uses anti-aliasing",
+      "default": "False",
+      "source": "spectral.wwz_psd"
+     },
+     {
+      "name": "avgs",
+      "type": "int",
+      "definition": "flag for whether spectrum is derived from instantaneous point measurements (avgs<>1) OR from measurements averaged over each sampling interval (avgs==1)",
+      "default": "2",
+      "source": "spectral.wwz_psd"
+     },
+     {
+      "name": "method",
+      "type": "string, {'Foster', 'Kirchner', 'Kirchner_f2py', 'Kirchner_numba'}",
+      "definition": "Available specific implementation of WWZ include: - 'Foster': the original WWZ method; - 'Kirchner': the method Kirchner adapted from Foster; - 'Kirchner_f2py':  the method Kirchner adapted from Foster, implemented with f2py for acceleration; - 'Kirchner_numba':  the method Kirchner adapted from Foster, implemented with Numba for acceleration (default);",
+      "default": "'Kirchner_numba'",
+      "source": "spectral.wwz_psd"
+     },
+     {
+      "name": "wwa",
+      "type": "array",
+      "definition": "the weighted wavelet amplitude, returned from pyleoclim.utils.wavelet.wwz",
+      "default": "None",
+      "source": "spectral.wwz_psd"
+     },
+     {
+      "name": "wwz_Neffs",
+      "type": "array",
+      "definition": "the matrix of effective number of points in the time-scale coordinates, returned from pyleoclim.utils.wavelet.wwz",
+      "default": "None",
+      "source": "spectral.wwz_psd"
+     },
+     {
+      "name": "wwz_freq",
+      "type": "array",
+      "definition": "the returned frequency vector from pyleoclim.utils.wavelet.wwz",
+      "default": "None",
+      "source": "spectral.wwz_psd"
+     }
+    ],
+    "welch": [
+     {
+      "name": "window",
+      "type": "string or tuple",
+      "definition": "Desired window to use. Possible values: - boxcar - triang - blackman - hamming - hann (default) - bartlett - flattop - parzen - bohman - blackmanharris - nuttail - barthann - kaiser (needs beta) - gaussian (needs standard deviation) - general_gaussian (needs power, width) - slepian (needs width) - dpss (needs normalized half-bandwidth) - chebwin (needs attenuation) - exponential (needs decay scale) - tukey (needs taper fraction) If the window requires no parameters, then window can be a string. If the window requires parameters, then window must be a tuple with the first argument the string name of the window, and the next arguments the needed parameters. If window is a floating point number, it is interpreted as the beta parameter of the kaiser window.",
+      "default": "'hann'",
+      "source": "spectral.welch"
+     },
+     {
+      "name": "nperseg",
+      "type": "int",
+      "definition": "Length of each segment. If none, nperseg=len(ys)/2. Default to None This will give three segments with 50% overlap",
+      "default": "None",
+      "source": "spectral.welch"
+     },
+     {
+      "name": "noverlap",
+      "type": "int",
+      "definition": "Number of points to overlap. If None, noverlap=nperseg//2. Defaults to None, represents 50% overlap",
+      "default": "None",
+      "source": "spectral.welch"
+     },
+     {
+      "name": "nfft",
+      "type": "int",
+      "definition": "Length of the FFT used, if a zero padded FFT is desired. If None, the FFT length is nperseg",
+      "default": "None",
+      "source": "spectral.welch"
+     },
+     {
+      "name": "return_onesided",
+      "type": "bool",
+      "definition": "If True, return a one-sided spectrum for real data. If False return a two-sided spectrum. Defaults to True, but for complex data, a two-sided spectrum is always returned.",
+      "default": "True",
+      "source": "spectral.welch"
+     },
+     {
+      "name": "detrend",
+      "type": "str",
+      "definition": "If None, no detrending is applied. Available detrending methods: - None - no detrending will be applied (default); - linear - a linear least-squares fit to `ys` is subtracted; - constant - the mean of `ys` is subtracted - savitzy-golay - ys is filtered using the Savitzky-Golay filters and the resulting filtered series is subtracted from y. - emd - Empirical mode decomposition",
+      "default": "None",
+      "source": "spectral.welch"
+     },
+     {
+      "name": "sg_kwargs",
+      "type": "dict",
+      "definition": "The parameters for the Savitzky-Golay filters. see pyleoclim.utils.filter.savitzy_golay for details.",
+      "default": "None",
+      "source": "spectral.welch"
+     },
+     {
+      "name": "gaussianize",
+      "type": "bool",
+      "definition": "If True, gaussianizes the timeseries",
+      "default": "False",
+      "source": "spectral.welch"
+     },
+     {
+      "name": "standardize",
+      "type": "bool",
+      "definition": "If True, standardizes the timeseries",
+      "default": "True",
+      "source": "spectral.welch"
+     },
+     {
+      "name": "scaling",
+      "type": "{\"density,\"spectrum}",
+      "definition": "Selects between computing the power spectral density (\u2018density\u2019) where Pxx has units of V**2/Hz and computing the power spectrum (\u2018spectrum\u2019) where Pxx has units of V**2, if x is measured in V and fs is measured in Hz. Defaults to \u2018density'",
+      "default": "'density'",
+      "source": "spectral.welch"
+     },
+     {
+      "name": "average",
+      "type": "{'mean','median'}",
+      "definition": "Method to use when combining periodograms. Defaults to \u2018mean\u2019.",
+      "default": "'mean'",
+      "source": "spectral.welch"
+     }
+    ],
+    "periodogram": [
+     {
+      "name": "window",
+      "type": "string or tuple",
+      "definition": "Desired window to use. Possible values: - boxcar (default) - triang - blackman - hamming - hann - bartlett - flattop - parzen - bohman - blackmanharris - nuttail - barthann - kaiser (needs beta) - gaussian (needs standard deviation) - general_gaussian (needs power, width) - slepian (needs width) - dpss (needs normalized half-bandwidth) - chebwin (needs attenuation) - exponential (needs decay scale) - tukey (needs taper fraction) If the window requires no parameters, then window can be a string. If the window requires parameters, then window must be a tuple with the first argument the string name of the window, and the next arguments the needed parameters. If window is a floating point number, it is interpreted as the beta parameter of the kaiser window.",
+      "default": "'hann'",
+      "source": "spectral.periodogram"
+     },
+     {
+      "name": "nfft",
+      "type": "int",
+      "definition": "Length of the FFT used, if a zero padded FFT is desired. If None, the FFT length is nperseg",
+      "default": "None",
+      "source": "spectral.periodogram"
+     },
+     {
+      "name": "return_onesided",
+      "type": "bool",
+      "definition": "If True, return a one-sided spectrum for real data. If False return a two-sided spectrum. Defaults to True, but for complex data, a two-sided spectrum is always returned.",
+      "default": "True",
+      "source": "spectral.periodogram"
+     },
+     {
+      "name": "detrend",
+      "type": "str",
+      "definition": "If None, no detrending is applied. Available detrending methods: - None - no detrending will be applied (default); - linear - a linear least-squares fit to `ys` is subtracted; - constant - the mean of `ys` is subtracted - savitzy-golay - ys is filtered using the Savitzky-Golay filters and the resulting filtered series is subtracted from y. - emd - Empirical mode decomposition",
+      "default": "None",
+      "source": "spectral.periodogram"
+     },
+     {
+      "name": "sg_kwargs",
+      "type": "dict",
+      "definition": "The parameters for the Savitzky-Golay filters. see pyleoclim.utils.filter.savitzy_golay for details.",
+      "default": "None",
+      "source": "spectral.periodogram"
+     },
+     {
+      "name": "gaussianize",
+      "type": "bool",
+      "definition": "If True, gaussianizes the timeseries",
+      "default": "False",
+      "source": "spectral.periodogram"
+     },
+     {
+      "name": "standardize",
+      "type": "bool",
+      "definition": "If True, standardizes the timeseries",
+      "default": "True",
+      "source": "spectral.periodogram"
+     },
+     {
+      "name": "scaling",
+      "type": "{\"density,\"spectrum}",
+      "definition": "Selects between computing the power spectral density (\u2018density\u2019) where Pxx has units of V**2/Hz and computing the power spectrum (\u2018spectrum\u2019) where Pxx has units of V**2, if x is measured in V and fs is measured in Hz. Defaults to \u2018density'",
+      "default": "'density'",
+      "source": "spectral.periodogram"
+     }
+    ],
+    "cwt": [
+     {
+      "name": "freq",
+      "type": "numpy.array, optional",
+      "definition": "The frequency vector. The default is None, which will prompt the use of one the underlying functions",
+      "default": "None",
+      "source": "spectral.cwt_psd"
+     },
+     {
+      "name": "freq_method",
+      "type": "string, optional",
+      "definition": "The method by which to obtain the frequency vector. The default is 'log'. Options are 'log' (default), 'nfft', 'lomb_scargle', 'welch', and 'scale'",
+      "default": "'log'",
+      "source": "spectral.cwt_psd"
+     },
+     {
+      "name": "freq_kwargs",
+      "type": "dict, optional",
+      "definition": "Optional parameters for the choice of the frequency vector. See make_freq_vector and additional methods for details. The default is {}.",
+      "default": "None",
+      "source": "spectral.cwt_psd"
+     },
+     {
+      "name": "scale",
+      "type": "numpy.array",
+      "definition": "Optional scale vector in place of a frequency vector. Default is None. If scale is not None, frequency method and attached arguments will be ignored.",
+      "default": "None",
+      "source": "spectral.cwt_psd"
+     },
+     {
+      "name": "detrend",
+      "type": "bool, string, {'linear', 'constant', 'savitzy-golay', 'emd'}",
+      "definition": "Whether to detrend and with which option. The default is False.",
+      "default": "False",
+      "source": "spectral.cwt_psd"
+     },
+     {
+      "name": "sg_kwargs",
+      "type": "dict, optional",
+      "definition": "Additional parameters for the savitzy-golay method. The default is {}.",
+      "default": "{}",
+      "source": "spectral.cwt_psd"
+     },
+     {
+      "name": "gaussianize",
+      "type": "bool, optional",
+      "definition": "Whether to gaussianize. The default is False.",
+      "default": "False",
+      "source": "spectral.cwt_psd"
+     },
+     {
+      "name": "standardize",
+      "type": "bool, optional",
+      "definition": "Whether to standardize. The default is True.",
+      "default": "True",
+      "source": "spectral.cwt_psd"
+     },
+     {
+      "name": "pad",
+      "type": "bool, optional",
+      "definition": "Whether or not to pad the timeseries. with zeroes to get N up to the next higher power of 2. This prevents wraparound from the end of the time series to the beginning, and also speeds up the FFT's used to do the wavelet transform. This will not eliminate all edge effects. The default is False.",
+      "default": "False",
+      "source": "spectral.cwt_psd"
+     },
+     {
+      "name": "mother",
+      "type": "string, optional",
+      "definition": "the mother wavelet function. The default is 'MORLET'. Options are: 'MORLET', 'PAUL', or 'DOG'",
+      "default": "'MORLET'",
+      "source": "spectral.cwt_psd"
+     },
+     {
+      "name": "param",
+      "type": "flaot, option",
+      "definition": "the mother wavelet parameter. The default is None since it varies for each mother - For 'MORLET' this is k0 (wavenumber), default is 6. - For 'PAUL' this is m (order), default is 4. - For 'DOG' this is m (m-th derivative), default is 2.",
+      "default": "None",
+      "source": "spectral.cwt_psd"
+     },
+     {
+      "name": "cwt_res",
+      "type": "dict",
+      "definition": "Results from pyleoclim.utils.wavelet.cwt",
+      "default": "None",
+      "source": "spectral.cwt_psd"
+     }
+    ]
+   }
+  },
+  "pyleoclim.core.series.Series.standardize": {
+   "parameters": [
+    {
+     "name": "keep_log",
+     "type": null,
+     "definition": null,
+     "default": "False"
+    },
+    {
+     "name": "scale",
+     "type": "real",
+     "definition": "A scale factor used to scale a record to a match a given variance",
+     "default": "1",
+     "source": "tsutils.standardize"
+    }
+   ],
+   "passes_to": [
+    {
+     "name": "axis",
+     "type": "int or None",
+     "definition": "axis along which to operate, if None, compute over the whole array",
+     "default": "0",
+     "source": "tsutils.standardize"
+    },
+    {
+     "name": "ddof",
+     "type": "int",
+     "definition": "degress of freedom correction in the calculation of the standard deviation",
+     "default": "0",
+     "source": "tsutils.standardize"
+    },
+    {
+     "name": "eps",
+     "type": "real",
+     "definition": "a threshold to determine if the standard deviation is too close to zero",
+     "default": "0.001",
+     "source": "tsutils.standardize"
+    }
+   ]
+  },
+  "pyleoclim.core.series.Series.summary_plot": {
+   "parameters": [
+    {
+     "name": "psd",
+     "type": "PSD",
+     "definition": "the PSD object of a Series.",
+     "default": null
+    },
+    {
+     "name": "scalogram",
+     "type": "Scalogram",
+     "definition": "the Scalogram object of a Series. If the passed scalogram object contains stored signif_scals these will be plotted.",
+     "default": null
+    },
+    {
+     "name": "figsize",
+     "type": "list",
+     "definition": "a list of two integers indicating the figure size",
+     "default": "[8, 10]"
+    },
+    {
+     "name": "title",
+     "type": "str",
+     "definition": "the title for the figure",
+     "default": "None"
+    },
+    {
+     "name": "time_lim",
+     "type": "list or tuple",
+     "definition": "the limitation of the time axis. This is for display purposes only, the scalogram and psd will still be calculated using the full time series.",
+     "default": "None"
+    },
+    {
+     "name": "value_lim",
+     "type": "list or tuple",
+     "definition": "the limitation of the value axis of the timeseries. This is for display purposes only, the scalogram and psd will still be calculated using the full time series.",
+     "default": "None"
+    },
+    {
+     "name": "period_lim",
+     "type": "list or tuple",
+     "definition": "the limitation of the period axis",
+     "default": "None"
+    },
+    {
+     "name": "psd_lim",
+     "type": "list or tuple",
+     "definition": "the limitation of the psd axis",
+     "default": "None"
+    },
+    {
+     "name": "time_label",
+     "type": "str",
+     "definition": "the label for the time axis",
+     "default": "None"
+    },
+    {
+     "name": "value_label",
+     "type": "str",
+     "definition": "the label for the value axis of the timeseries",
+     "default": "None"
+    },
+    {
+     "name": "period_label",
+     "type": "str",
+     "definition": "the label for the period axis",
+     "default": "None"
+    },
+    {
+     "name": "psd_label",
+     "type": "str",
+     "definition": "the label for the amplitude axis of PDS",
+     "default": "None"
+    },
+    {
+     "name": "ts_plot_kwargs",
+     "type": "dict",
+     "definition": "arguments to be passed to the timeseries subplot, see Series.plot for details",
+     "default": "None"
+    },
+    {
+     "name": "wavelet_plot_kwargs",
+     "type": "dict",
+     "definition": "arguments to be passed to the scalogram plot, see pyleoclim.Scalogram.plot for details",
+     "default": "None"
+    },
+    {
+     "name": "psd_plot_kwargs",
+     "type": "dict",
+     "definition": "arguments to be passed to the psd plot, see PSD.plot for details Certain psd plot settings are required by summary plot formatting. These include: - ylabel - legend - tick parameters These will be overriden by summary plot to prevent formatting errors",
+     "default": "None"
+    },
+    {
+     "name": "gridspec_kwargs",
+     "type": "dict",
+     "definition": "arguments used to build the specifications for gridspec configuration The plot is constructed with six slots: - slot [0] contains a subgridspec containing the timeseries and scalogram (shared x axis) - slot [1] contains a subgridspec containing an empty slot and the PSD plot (shared y axis with scalogram) - slot [2] and slot [3] are empty to allow ample room for xlabels for the scalogram and PSD plots - slot [4] contains the scalogram color bar - slot [5] is empty It is possible to tune the size and spacing of the various slots: - 'width_ratios': list of two values describing the relative widths of the column containig the timeseries/scalogram/colorbar and the column containig the PSD plot (default: [6, 1]) - 'height_ratios': list of three values describing the relative heights of the three timeseries, scalogram and colorbar (default: [2, 7, .35]) - 'hspace': vertical space between timeseries and scalogram (default: 0, however if either the scalogram xlabel or the PSD xlabel contain '\\n', .05) - 'wspace': lateral space between scalogram and psd plot (default: 0) - 'cbspace': vertical space between the scalogram and colorbar",
+     "default": "None"
+    },
+    {
+     "name": "y_label_loc",
+     "type": "float",
+     "definition": "Plot parameter to adjust horizontal location of y labels to avoid conflict with axis labels, default value is -0.15",
+     "default": "None"
+    },
+    {
+     "name": "legend",
+     "type": "bool",
+     "definition": "if set to True, a legend will be added to the open space above the psd plot",
+     "default": "None"
+    },
+    {
+     "name": "savefig_settings",
+     "type": "dict",
+     "definition": "the dictionary of arguments for plt.savefig(); some notes below: - \"path\" must be specified; it can be an existing or new path, with or without a suffix; if the suffix is not given in \"path\", it will follow \"format\" - \"format\" can be one of {\"pdf\", \"eps\", \"png\", \"ps\"}",
+     "default": "None"
+    }
+   ]
+  }
+ }
+}

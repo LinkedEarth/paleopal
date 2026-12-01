@@ -1,12 +1,18 @@
 import * as vscode from 'vscode';
 import { randomUUID } from 'crypto';
-import { createNotebook, buildConversationHistoryFromNotebook, appendMarkdownCell, appendCodeCell, runAllNotebookCells, buildHistoryUpToCell, getActiveCellIndex, insertLoadingCell, updateCellText, deleteCell, insertMarkdownCellAt } from './notebook';
+import { createNotebook, buildConversationHistoryFromNotebook, appendMarkdownCell, appendCodeCell, runAllNotebookCells, buildHistoryUpToCell, getActiveCellIndex, insertLoadingCell, updateCellText, deleteCell, insertMarkdownCellAt, insertAgentCells, moveRequestAndInsert, AgentCell } from './notebook';
 import { showClarificationPanel, ClarificationQuestion } from './clarifyPanel';
+import { openChatPanel } from './chatPanel';
+import { readKernelFacts } from './kernelFacts';
+import { parseTrigger } from './trigger';
+
+// Remembers that the kernel-access explanation was shown.
+let extensionState: vscode.Memento;
 import { AgentCellStatusBarProvider } from './statusbar';
 
 type Role = 'system' | 'user' | 'assistant';
 
-interface ChatMessage { role: Role; content: string; agent_type?: string; generated_content?: string; }
+interface ChatMessage { role: Role; content: string; agent_type?: string; generated_content?: string; decisions?: any; }
 
 interface AgentRequestBody {
   agent_type: string;
@@ -68,20 +74,18 @@ async function callAgentsRequest(body: AgentRequestBody) {
   return res.json();
 }
 
-async function callChat(messages: ChatMessage[]) {
-  const { baseUrl, provider, model } = getConfig();
-  const apiBase = buildApiBase(baseUrl);
-  const url = `${apiBase}/agents/chat`;
-  const res = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ messages, llm_provider: provider, model })
-  });
-  if (!res.ok) {
-    const text = await res.text();
-    throw new Error(`Chat failed: ${res.status} ${text}. Check PaleoPal backend URL setting (paleopal.backendUrl).`);
+// The backend's planning flow returns ready-made cells. Returns false if it didn't.
+async function insertReturnedCells(response: any, afterIndex?: number, notebook?: vscode.NotebookDocument): Promise<boolean> {
+  const cells: AgentCell[] | undefined = response?.result?.cells;
+  if (!Array.isArray(cells) || cells.length === 0) return false;
+  const count = (notebook ?? vscode.window.activeNotebookEditor?.notebook)?.cellCount ?? 0;
+  const anchor = response?.result?.place_after_cell;
+  if (typeof anchor === 'number' && typeof afterIndex === 'number') {
+    await moveRequestAndInsert(afterIndex, anchor, cells, notebook);
+  } else {
+    await insertAgentCells(afterIndex ?? count - 1, cells, notebook);
   }
-  return res.json();
+  return true;
 }
 
 async function newConversation() {
@@ -101,20 +105,27 @@ async function askAgent() {
   const { provider, model, enableClarification, clarificationThreshold, enableExecution } = getConfig();
 
   if (agentType === 'chat') {
-    const messages: ChatMessage[] = [...history, { role: 'user', content: prompt }];
-    const reply = await callChat(messages);
-    await appendMarkdownCell(`**Assistant**\n\n${reply.content}`);
+    const editor = vscode.window.activeNotebookEditor;
+    if (!editor) {
+      vscode.window.showErrorMessage('Open a notebook to chat with PaleoPAL about it.');
+      return;
+    }
+    const index = getActiveCellIndex();
+    openChatPanel({ question: prompt, notebook: editor.notebook,
+                    anchor: index >= 0 ? editor.notebook.cellAt(index) : undefined,
+                    apiBase: buildApiBase(getConfig().baseUrl), provider, model });
     return;
   }
 
   const capability = agentType === 'sparql' ? 'generate_query' : (agentType === 'workflow_generation') ? 'generate_workflow' : 'generate_code';
+  const kernel = await readKernelFacts(vscode.window.activeNotebookEditor?.notebook, extensionState);
   const body: AgentRequestBody = {
     agent_type: agentType,
     capability,
     conversation_id: convId,
     user_input: prompt,
     context: { conversation_history: history },
-    notebook_context: {},
+    notebook_context: kernel ? { kernel } : {},
     metadata: {
       stateless: true,
       enable_execution: enableExecution,
@@ -126,6 +137,7 @@ async function askAgent() {
   };
 
   const response = await callAgentsRequest(body);
+  if (await insertReturnedCells(response)) return;
   const code: string | undefined = response?.result?.generated_code;
   const msg: string = response?.message || 'Agent responded.';
   // Handle clarifications
@@ -148,6 +160,7 @@ async function askAgent() {
           }
         };
         const resp2 = await callAgentsRequest(body2);
+        if (await insertReturnedCells(resp2)) return;
         const code2: string | undefined = resp2?.result?.generated_code;
         const msg2: string = resp2?.message || 'Agent responded.';
         if (msg2 && agentType !== 'workflow_generation') {
@@ -186,6 +199,7 @@ async function runNotebook() {
 // Markdown/code insertion now handled via notebook helpers
 
 export function activate(context: vscode.ExtensionContext) {
+  extensionState = context.globalState;
   context.subscriptions.push(
     vscode.notebooks.registerNotebookCellStatusBarItemProvider('jupyter-notebook', new AgentCellStatusBarProvider())
   );
@@ -201,7 +215,7 @@ export function activate(context: vscode.ExtensionContext) {
 
 export function deactivate() {}
 
-// Command: Run Agent for current cell content if it starts with @agent
+// Command: run PaleoPAL for the current cell if it starts with @paleopal (or the older @agent)
 async function runAgentForCell() {
   const editor = vscode.window.activeNotebookEditor;
   if (!editor) {
@@ -215,34 +229,36 @@ async function runAgentForCell() {
   }
   const cell = editor.notebook.cellAt(idx);
   const text = cell.document.getText().trim();
-  // Allow leading whitespace and case-insensitive @agent
-  if (!/^\s*@agent\b/i.test(text)) {
-    vscode.window.showErrorMessage('Current cell does not start with @agent.');
+  const trigger = parseTrigger(text);
+  if (!trigger) {
+    vscode.window.showErrorMessage('Current cell does not start with @paleopal.');
     return;
   }
-  // parse: supports both "@agent <type> <request text>" in same line and multi-line body
-  const lines = text.split(/\n/);
-  const firstLine = lines[0];
-  const restBody = lines.slice(1).join('\n').trim();
-  const match = firstLine.match(/^\s*@agent(?:\s+(\w+))?(?:\s+(.+))?$/i);
-  const typeToken = (match && match[1]) ? match[1].toLowerCase() : 'code';
-  const inlineRequest = (match && match[2]) ? match[2].trim() : '';
-  const agentTypeRaw = (typeToken as any);
-  const agentType = (agentTypeRaw === 'workflow' ? 'workflow_generation' : agentTypeRaw) as any;
-  const combined = [inlineRequest, restBody].filter(Boolean).join('\n').trim();
-  const userText = combined;
+  const agentType = trigger.agentType as any;
+  const userText = trigger.request;
+  if (agentType === 'chat') {
+    if (!userText) {
+      vscode.window.showErrorMessage('Write your question after @paleopal chat.');
+      return;
+    }
+    const { baseUrl, provider, model } = getConfig();
+    openChatPanel({ question: userText, notebook: editor.notebook, anchor: cell,
+                    apiBase: buildApiBase(baseUrl), provider, model });
+    return;
+  }
   const convId = `client_${randomUUID()}`;
   const history = buildHistoryUpToCell(idx);
   const { provider, model, enableClarification, clarificationThreshold, enableExecution } = getConfig();
 
   const capability = agentType === 'sparql' ? 'generate_query' : (agentType === 'workflow_generation') ? 'generate_workflow' : 'generate_code';
+  const kernel = await readKernelFacts(editor.notebook, extensionState);
   const body: AgentRequestBody = {
     agent_type: agentType,
     capability,
     conversation_id: convId,
     user_input: userText,
     context: { conversation_history: history },
-    notebook_context: {},
+    notebook_context: kernel ? { kernel } : {},
     metadata: {
       stateless: true,
       enable_execution: enableExecution,
@@ -253,9 +269,15 @@ async function runAgentForCell() {
     }
   };
 
-  const loadingIdx = await insertLoadingCell(idx);
+  // The researcher may move to another tab while waiting, so remember this notebook.
+  const notebook = vscode.window.activeNotebookEditor?.notebook;
+  const loadingIdx = await insertLoadingCell(idx, notebook);
   try {
     const response = await callAgentsRequest(body);
+    if (response?.result?.cells) {
+      if (loadingIdx !== undefined) await deleteCell(loadingIdx, notebook);
+      if (await insertReturnedCells(response, idx, notebook)) return;
+    }
     // Clarifications
     if (response?.status === 'needs_clarification' || response?.result?.clarification_questions) {
       const qs: ClarificationQuestion[] = (response?.result?.clarification_questions || response?.clarification_questions || []).map((q: any, i: number) => ({
@@ -272,7 +294,8 @@ async function runAgentForCell() {
             metadata: { ...body.metadata, clarification_responses: answers.map(a => ({ id: a.id, answer: a.answer })) }
           };
           const resp2 = await callAgentsRequest(body2);
-          if (loadingIdx !== undefined) await deleteCell(loadingIdx);
+          if (loadingIdx !== undefined) await deleteCell(loadingIdx, notebook);
+          if (await insertReturnedCells(resp2, idx, notebook)) return;
           const code2: string | undefined = resp2?.result?.generated_code;
           if (agentType === 'workflow_generation' && code2) {
             await insertWorkflowFromJson(code2, idx);
@@ -283,7 +306,7 @@ async function runAgentForCell() {
         }
       }
     }
-    if (loadingIdx !== undefined) await deleteCell(loadingIdx);
+    if (loadingIdx !== undefined) await deleteCell(loadingIdx, notebook);
     const code: string | undefined = response?.result?.generated_code;
     if (agentType === 'workflow_generation' && code) {
       await insertWorkflowFromJson(code, idx);
@@ -291,7 +314,7 @@ async function runAgentForCell() {
       await insertCodeBelowIndex(idx, code);
     }
   } catch (e: any) {
-    if (loadingIdx !== undefined) await updateCellText(loadingIdx, `❌ ${e?.message || e}`);
+    if (loadingIdx !== undefined) await updateCellText(loadingIdx, `❌ ${e?.message || e}`, notebook);
   }
 }
 
