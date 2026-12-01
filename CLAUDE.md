@@ -782,16 +782,36 @@ committed at `backend/libraries/example_library/catalog.jsonl` (the builder writ
 `services/startup_index.py` builds `clean_examples`, `sparql_queries` and `ontology_entities` in a
 background thread at startup when missing (tests `services/test_startup_index.py`). The clean notebook
 collections are no longer built: the planning flow reads only `clean_examples`.
+**Merged 2026-11-30** (PR #14, merge commit; branch deleted). **Releases (Deborah, 2026-11-30):** work goes
+in milestones, one per release; 1 issue = 1 PR. Next milestone **v2.0.0 = the redesign plus the docs**,
+released before AGU. Last release: v1.0.0 (2026-03-30, made for the grant). The grant's annual report is
+coming up: releases and the issues they close are its record. Claude has no GitHub credentials: it drafts
+milestones, issues and releases, Deborah creates them.
+**Docs plan (Deborah, 2026-11-30):** #3 stays open as the parent with sub-issues (one PR each), in v2.0.0.
+Work starts from the existing Quarto pages (`docs/`, published by `deploy-docs.yml`) and folds the loose
+`.md` files into them, rather than writing a new site. The first tutorial is the LR04 spectral flow used
+for the poster. The AGU poster was submitted to ESSOAr (2026-11-30) for a DOI; it goes on a "Publications
+and presentations" page, which Deborah builds herself with BibBase (fed from Zotero).
+`using-paleopal-web.qmd`: Deborah saves its content elsewhere; for v2.0.0 the page shows "under
+construction" (the web interface's future is undecided).
 **Fresh install done on Deborah's laptop 2026-11-30 (tested: "detrend LR04" worked):** with her OK, every old
 PaleoPAL volume and image (Varun's and the redesign's) and the build cache were deleted; their data is kept in
 `~/Documents/PaleoPAL/old_stack/` (old conversations and plots, `redesign/qdrant-data.tar.gz` = the last copy
 of Varun's old index, 61 MB). `repair_history.jsonl` was copied into the new `paleopal_backend-data` volume.
 Install from nothing: about 5 minutes (image builds); indexing about 15 s. Fixed on the way: the SPARQL and
 ontology scripts need their own folder's paths (passed by `startup_index.py`); Qdrant's health check used
-`wget`, absent from its image (now a bash TCP probe). **For the docs:** there's no `backend/.env.example`,
-so a newcomer can't tell which keys to set; a workspace `.vscode/settings.json` overrides the user's
+`wget`, absent from its image (now a bash TCP probe). **For the docs:** the install steps must say to copy
+`backend/env.example` (no leading dot) to `backend/.env` and add keys; a workspace `.vscode/settings.json` overrides the user's
 `paleopal.backendUrl` (Deborah's still said 18000 and gave "fetch failed"). The "never touch Varun's stack"
 and redesign-port notes further down are now history: one stack, standard ports.
+**Issues reviewed 2026-11-30:** #2 closed; #1, #6, #8–#13 kept open with updated comments; #3 is the
+docs parent with sub-issues; 21 new issues drafted from this file (data, analysis, the researcher, plots,
+maintenance). Branches are named `<issue>-<short-name>`.
+**#22 built 2026-11-30 (branch `22-rebuild-on-source-change`):** startup indexing now also rebuilds a
+collection when the fingerprint of its sources (and the embedding model's name) differs from the one
+recorded in `data/index_fingerprints.json`, so `git pull` + `docker compose up -d --build` brings in a new
+catalog. Tried on Deborah's stack: one rebuild for the unrecorded collections, then "Up to date, nothing to
+rebuild" on restart and after a code-only rebuild.
 **Order (Deborah, 2026-11-05):** chat v1 → kernel reads (and maybe the corpus) → visualization guide
 → data loading. Editing a step: remind Deborah when we get there.
 **Chatbot / explanation (planned, never built):** a conversational mode
