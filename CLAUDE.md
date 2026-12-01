@@ -765,6 +765,33 @@ vacation); the demo is next week, so work can continue up to then if time allows
 agreed the new design is much better: merge `redesign/phase1` into `main`, clean up the GitHub issues,
 and from now on 1 issue = 1 pull request.** Then the docs (where AGU visitors will go). LiPD loading is
 paused at its design (steps and texts agreed, nothing built).
+**One stack (Deborah, 2026-11-30):** everyone, her laptop included, runs the same install, so she can
+help people install it at AGU. Agreed: (1) one `docker-compose.yml` (planning flow on, standard ports,
+frontend only with `--profile web`, no fixed container names), `docker-compose.redesign.yml` deleted;
+(2) no indexing step for users: the backend builds missing collections at startup (`clean_examples`
+from a catalog committed to the repo, plus the SPARQL queries and ontology); (3) her laptop is the first
+fresh install; old containers and volumes (Varun's and the redesign's) removed only with her OK, one at
+a time. **Docs (Deborah):** the Quarto site (`docs/`) is *the* documentation. Varun's loose `.md` files
+(e.g. `DOCKER_README.md`, `ISOLATED_EXECUTION_GUIDE.md`, `RELEASE_NOTES_v1.0.0.md`) get folded into it
+as part of the docs work, not left behind.
+**Built 2026-11-30:** one `docker-compose.yml` (project name from the
+folder, ports 8000/8001/6333, `USE_PLANNING_FLOW=true`, frontend under `profiles: [web]`, no
+`container_name`s); `docker-compose.redesign.yml` deleted. The `backend-libraries` volume is gone (nothing
+writes there at runtime), so the old "docker cp after a rebuild" gotcha no longer applies. The catalog is
+committed at `backend/libraries/example_library/catalog.jsonl` (the builder writes there by default);
+`services/startup_index.py` builds `clean_examples`, `sparql_queries` and `ontology_entities` in a
+background thread at startup when missing (tests `services/test_startup_index.py`). The clean notebook
+collections are no longer built: the planning flow reads only `clean_examples`.
+**Fresh install done on Deborah's laptop 2026-11-30 (tested: "detrend LR04" worked):** with her OK, every old
+PaleoPAL volume and image (Varun's and the redesign's) and the build cache were deleted; their data is kept in
+`~/Documents/PaleoPAL/old_stack/` (old conversations and plots, `redesign/qdrant-data.tar.gz` = the last copy
+of Varun's old index, 61 MB). `repair_history.jsonl` was copied into the new `paleopal_backend-data` volume.
+Install from nothing: about 5 minutes (image builds); indexing about 15 s. Fixed on the way: the SPARQL and
+ontology scripts need their own folder's paths (passed by `startup_index.py`); Qdrant's health check used
+`wget`, absent from its image (now a bash TCP probe). **For the docs:** there's no `backend/.env.example`,
+so a newcomer can't tell which keys to set; a workspace `.vscode/settings.json` overrides the user's
+`paleopal.backendUrl` (Deborah's still said 18000 and gave "fetch failed"). The "never touch Varun's stack"
+and redesign-port notes further down are now history: one stack, standard ports.
 **Order (Deborah, 2026-11-05):** chat v1 → kernel reads (and maybe the corpus) → visualization guide
 → data loading. Editing a step: remind Deborah when we get there.
 **Chatbot / explanation (planned, never built):** a conversational mode

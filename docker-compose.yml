@@ -1,8 +1,19 @@
+# PaleoPAL. Start it with:
+#
+#   docker compose up -d
+#
+# This starts the backend (http://localhost:8000), the Qdrant vector database and the isolated
+# execution service. On the first start, the backend builds the collections it needs in Qdrant
+# (a few minutes; follow it with `docker compose logs -f backend`).
+#
+# The web app is optional (PaleoPAL's interface is the VS Code extension):
+#
+#   docker compose --profile web up -d
+
 services:
-  # Qdrant Vector Database
+  # Qdrant vector database
   qdrant:
     image: qdrant/qdrant:v1.7.0
-    container_name: paleopal-qdrant
     ports:
       - "6333:6333"
       - "6334:6334"
@@ -13,23 +24,23 @@ services:
       - QDRANT__SERVICE__GRPC_PORT=6334
     restart: unless-stopped
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:6333/healthz || exit 1"]
+      # the Qdrant image has neither wget nor curl, so ask over a plain TCP connection
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/localhost/6333 && printf 'GET /healthz HTTP/1.0\\r\\n\\r\\n' >&3 && head -1 <&3 | grep -q 200"]
       interval: 30s
       timeout: 10s
       retries: 3
       start_period: 30s
 
-  # Isolated Python Execution Service
+  # Isolated Python execution service
   execution-service:
     build:
       context: ./backend/services/isolated_execution_service
       dockerfile: Dockerfile
-    container_name: paleopal-execution-service
     ports:
       - "8001:8001"
     volumes:
       - execution-data:/app/data
-    mem_limit: 24g       # Set this to what your host can spare
+    mem_limit: 24g       # a cap, not a reservation; set it to what your machine can spare
     environment:
       - MEM_LIMIT_GB=24
       - EXECUTION_TIMEOUT_MINUTES=30
@@ -41,20 +52,18 @@ services:
       retries: 3
       start_period: 30s
 
-  # Backend API
+  # Backend API (what the VS Code extension talks to)
   backend:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    container_name: paleopal-backend
     ports:
       - "8000:8000"
     volumes:
       - backend-data:/app/data
-      - backend-libraries:/app/libraries
-      - execution-data:/app/execution_data:ro  # Read-only access to execution plots
+      - execution-data:/app/execution_data:ro  # read-only access to execution plots
       - ./backend/.env:/app/.env:ro
-      - ./backend/models_cache:/app/models_cache  # Mount models cache directory
+      - ./backend/models_cache:/app/models_cache
     environment:
       - QDRANT_HOST=qdrant
       - QDRANT_PORT=6333
@@ -63,6 +72,7 @@ services:
       - USE_ISOLATED_EXECUTION=true
       - EXECUTION_TIMEOUT_MINUTES=30
       - MODEL_CACHE_DIR=/app/models_cache
+      - USE_PLANNING_FLOW=true
     depends_on:
       - qdrant
       - execution-service
@@ -74,14 +84,14 @@ services:
       retries: 3
       start_period: 30s
 
-  # Frontend Web App
+  # Web app (optional): starts only with --profile web
   frontend:
+    profiles: [web]
     build:
       context: ./frontend
       dockerfile: Dockerfile
       args:
         - REACT_APP_MAPBOX_TOKEN=${REACT_APP_MAPBOX_TOKEN:-}
-    container_name: paleopal-frontend
     ports:
       - "3000:80"
     depends_on:
@@ -95,22 +105,6 @@ services:
       start_period: 30s
 
 volumes:
-  # Persistent storage for Qdrant vector database
-  qdrant-data:
-    driver: local
-
-  # Persistent storage for backend data (SQLite, uploads, etc.)
-  backend-data:
-    driver: local
-
-  # Persistent storage for document libraries
-  backend-libraries:
-    driver: local
-
-  # Persistent storage for execution service data (state, plots)
-  execution-data:
-    driver: local
-
-networks:
-  default:
-    name: paleopal-network 
+  qdrant-data:        # the vector database
+  backend-data:       # conversations, repair history
+  execution-data:     # execution service state and plots

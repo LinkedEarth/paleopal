@@ -2,7 +2,10 @@
 """
 build_example_catalog.py — one record per code cell of the notebook corpus, with facts read by Python.
 
-    python scripts/build_example_catalog.py --out ~/Documents/PaleoPAL/example_catalog
+    python scripts/build_example_catalog.py
+
+writes libraries/example_library/catalog.jsonl (committed, so a fresh install indexes it at
+startup) and summary.md next to it.
 
 No model is involved, and nothing is indexed: this writes `catalog.jsonl` (one record per code cell)
 and `summary.md` for review. The facts:
@@ -363,7 +366,8 @@ def summarize(records: list[dict]) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--out", type=Path,
+                        default=Path(__file__).resolve().parents[1] / "libraries" / "example_library")
     parser.add_argument("--no-pages", action="store_true", help="don't look up the published pages")
     args = parser.parse_args()
     api, steps = Api(), guide_steps()

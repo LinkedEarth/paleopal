@@ -2,9 +2,10 @@
 """
 index_example_catalog.py — put the example catalog (one record per code cell) into Qdrant.
 
-Run inside the redesign backend container, where Qdrant and the embedding model are reachable:
+The backend does this by itself at startup when the collection is missing (services/startup_index.py).
+To rebuild it by hand after a new catalog, run inside the backend container:
 
-    python scripts/index_example_catalog.py /tmp/catalog.jsonl --collection clean_examples
+    python scripts/index_example_catalog.py
 
 Each cell's facts are stored as payload, so a search can filter on them exactly
 (`call_names` contains "Series.detrend"; `steps` contains "spectral_analysis:detrend"; `kind` is
@@ -21,6 +22,8 @@ import uuid
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "libraries"))
+
+CATALOG = Path(__file__).resolve().parents[1] / "libraries" / "example_library" / "catalog.jsonl"
 
 _TEXT_CHARS = 2000
 
@@ -42,7 +45,7 @@ def documents(path: Path) -> list[dict]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    parser.add_argument("catalog", type=Path)
+    parser.add_argument("catalog", type=Path, nargs="?", default=CATALOG)
     parser.add_argument("--collection", default="clean_examples")
     args = parser.parse_args()
     from qdrant_config import get_qdrant_manager
