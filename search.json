@@ -249,25 +249,109 @@
   {
     "objectID": "getting-started/using-paleopal-vscode.html",
     "href": "getting-started/using-paleopal-vscode.html",
-    "title": "Using PaleoPAL from the web interface",
+    "title": "Using PaleoPAL in VS Code",
     "section": "",
-    "text": "You must have PaleoPAL installed with properly indexed libraries. If you haven’t done so yet, please follow the installation instructions before proceeding.",
+    "text": "PaleoPAL works inside your Jupyter notebook. You ask in a cell, and PaleoPAL answers with new cells: code, and an explanation of what the code does and why. Nothing runs until you run it.",
     "crumbs": [
       "Getting Started",
       "Using PaleoPAL",
-      "Using PaleoPAL from the web interface"
+      "Using PaleoPAL in VS Code"
     ]
   },
   {
-    "objectID": "getting-started/using-paleopal-vscode.html#prerequisites",
-    "href": "getting-started/using-paleopal-vscode.html#prerequisites",
-    "title": "Using PaleoPAL from the web interface",
-    "section": "",
-    "text": "You must have PaleoPAL installed with properly indexed libraries. If you haven’t done so yet, please follow the installation instructions before proceeding.",
+    "objectID": "getting-started/using-paleopal-vscode.html#before-you-start",
+    "href": "getting-started/using-paleopal-vscode.html#before-you-start",
+    "title": "Using PaleoPAL in VS Code",
+    "section": "Before you start",
+    "text": "Before you start\n\nPaleoPAL is installed and running, and the VS Code extension is installed.\nOpen your notebook in VS Code and select its kernel (top right of the notebook), using the Python environment you work in.\nRun a code cell, for instance the one that imports your packages. This starts the kernel in this VS Code window, which lets PaleoPAL check facts about your data, such as its time units and spacing (see Kernel access). Running a markdown cell doesn’t start the kernel.\n\nIf you reload the VS Code window (“Developer: Reload Window”), run a code cell again before asking PaleoPAL.",
     "crumbs": [
       "Getting Started",
       "Using PaleoPAL",
-      "Using PaleoPAL from the web interface"
+      "Using PaleoPAL in VS Code"
+    ]
+  },
+  {
+    "objectID": "getting-started/using-paleopal-vscode.html#asking-paleopal",
+    "href": "getting-started/using-paleopal-vscode.html#asking-paleopal",
+    "title": "Using PaleoPAL in VS Code",
+    "section": "Asking PaleoPAL",
+    "text": "Asking PaleoPAL\nAdd a markdown cell that starts with @paleopal, followed by your request in your own words:\n@paleopal run spectral analysis on lr04\nThen click Ask PaleoPAL at the bottom right of the cell (the robot icon in the cell’s toolbar does the same).\n\n\n\nA request cell, with the Ask PaleoPAL button at its bottom right.\n\n\nPaleoPAL reads the whole notebook along with your request, so you can refer to what’s already there: “detrend lr04”, “plot the detrended series”, “use Lomb-Scargle”. It builds on your own cells, and doesn’t redo an import or reload data you’ve already loaded.\nHow much it writes depends on your request and your notebook:\n\nAsk for an analysis (“run spectral analysis on lr04”) on a notebook where only the data is loaded, and PaleoPAL writes the whole workflow, one step per cell.\nAsk for a step (“detrend lr04”), and PaleoPAL writes that step, plus any earlier step it can’t do without.\nAsk for the next step in a workflow you’ve started, and PaleoPAL continues from where you are.\n\nTo start a conversation instead, write @paleopal chat followed by your question (see Chatting).\n\n\n\n\n\n\nNote\n\n\n\nNotebooks written with earlier versions may contain @agent code … or @agent chat … cells. These still work.",
+    "crumbs": [
+      "Getting Started",
+      "Using PaleoPAL",
+      "Using PaleoPAL in VS Code"
+    ]
+  },
+  {
+    "objectID": "getting-started/using-paleopal-vscode.html#what-paleopal-adds",
+    "href": "getting-started/using-paleopal-vscode.html#what-paleopal-adds",
+    "title": "Using PaleoPAL in VS Code",
+    "section": "What PaleoPAL adds",
+    "text": "What PaleoPAL adds\n\nI always sign my work\nPaleoPAL’s markdown cells end with “Written by PaleoPAL, an AI assistant.”, and its code cells start with # Written by PaleoPAL, so you, and anyone reading your notebook later, can tell what the AI wrote.\nThe first time PaleoPAL writes in a notebook, it adds a short note about how it works right after your request. You can delete it once you’ve read it.\n\n\n\nPaleoPAL’s introduction, added once per notebook.\n\n\nNothing runs on its own. PaleoPAL adds cells; you decide what to run, change or delete. One undo (Cmd+Z on Mac, Ctrl+Z on Windows/Linux) removes everything it just added.\n\n\nI explain every step\nEach step comes as a pair: a markdown cell saying what the step does and why, then the code. If you’re new to an analysis, the explanations are there for you to learn from; if you’re not, they’re a record of what was done to your data.\n\n\n\nA step: the explanation above, the code below.\n\n\n\n\nI show you the settings\nUnder each explanation, Parameters opens to show the settings used in the cell, then every other setting the function accepts, with its default. The definitions are quoted from the Pyleoclim documentation, for the Pyleoclim version in your session.\n\n\n\nThe Parameters section of a step.\n\n\n\n\nI cite my sources\nSources opens to show what PaleoPAL relied on: the text of its guide for this step, and the code examples it was shown, each with a link to the tutorial or notebook it comes from.\n\n\n\nThe Sources section of a step.\n\n\nPaleoPAL follows a guide for each kind of analysis, written with paleoclimate scientists: the guide decides which steps an analysis needs, and in what order. The code examples only show how a step is written.\n\n\nI put plots where they belong\nA plot goes right after the cell that creates what it shows, even when you ask for it later. Your request moves with it, so it stays right above its answer, and PaleoPAL says so.\n\n\n\nA plot placed next to the series it shows.",
+    "crumbs": [
+      "Getting Started",
+      "Using PaleoPAL",
+      "Using PaleoPAL in VS Code"
+    ]
+  },
+  {
+    "objectID": "getting-started/using-paleopal-vscode.html#when-paleopal-asks-you",
+    "href": "getting-started/using-paleopal-vscode.html#when-paleopal-asks-you",
+    "title": "Using PaleoPAL in VS Code",
+    "section": "When PaleoPAL asks you",
+    "text": "When PaleoPAL asks you\n\nI suggest; I don’t assume\nSome choices are yours to make. When one comes up, PaleoPAL gives the reason and asks you. A yes/no question opens in a panel beside your notebook and PaleoPAL waits for your answer; an offer for later, like the one below, ends its cells, and you can take it up with a new request (e.g. @paleopal add a significance test).\n\n\n\nPaleoPAL suggests a significance test and waits for your answer.\n\n\nFor example, PaleoPAL:\n\nadds a step your analysis can’t do without, and says why: e.g. an unevenly spaced series is regridded before a method that needs even spacing.\nasks before adding a recommended step you didn’t mention, such as detrending.\nasks before adding a step you asked for but don’t need, such as regridding before Lomb-Scargle, which works on unevenly spaced data. If you have a reason (comparing two methods on the same preprocessing, say), answer yes, and PaleoPAL notes your choice in the cell.\noffers a significance test after a spectrum, since peaks shouldn’t be interpreted without one.\nasks for a wider range when a slice of your record would leave too few points for an analysis.\nasks you to run a cell first when the series your request builds on was created in a cell that hasn’t been run yet.\n\nYour answers are recorded in the cells they affect, so you can find them later.",
+    "crumbs": [
+      "Getting Started",
+      "Using PaleoPAL",
+      "Using PaleoPAL in VS Code"
+    ]
+  },
+  {
+    "objectID": "getting-started/using-paleopal-vscode.html#chatting",
+    "href": "getting-started/using-paleopal-vscode.html#chatting",
+    "title": "Using PaleoPAL in VS Code",
+    "section": "Chatting",
+    "text": "Chatting\n\nLet’s talk it through!\nSome questions are better discussed than answered in one go: “what other settings does this plot take?”, “why Lomb-Scargle and not MTM?”. Write a markdown cell starting with @paleopal chat, followed by your question, and click Ask PaleoPAL.\nA PaleoPAL chat panel opens beside your notebook, with the first answer. Continue the conversation there. PaleoPAL reads your whole notebook each time. Code it proposes is shown in the panel and isn’t run.\n\n\n\nThe PaleoPAL chat panel.\n\n\nWhen you reach a decision, PaleoPAL offers to add it to your notebook (Yes, add it / Not yet), or you can click Add summary to notebook at any time. Nothing is written to your notebook until you agree. PaleoPAL then adds a summary of the discussion (what you asked, what was decided and why), and the agreed code if any, right below your @paleopal chat cell.\n\n\n\nThe summary of a chat, added below the chat cell.\n\n\nThe conversation isn’t kept once the panel closes: the summary is the record. If you close the panel without a summary, PaleoPAL asks whether to add one first.",
+    "crumbs": [
+      "Getting Started",
+      "Using PaleoPAL",
+      "Using PaleoPAL in VS Code"
+    ]
+  },
+  {
+    "objectID": "getting-started/using-paleopal-vscode.html#coverage-what-paleopal-knows-well",
+    "href": "getting-started/using-paleopal-vscode.html#coverage-what-paleopal-knows-well",
+    "title": "Using PaleoPAL in VS Code",
+    "section": "Coverage: what PaleoPAL knows well",
+    "text": "Coverage: what PaleoPAL knows well\nEvery request has two labels:\n\nHow it’s asked: a request cell (@paleopal …), which gets cells in return, or a chat (@paleopal chat …), which gets a conversation.\nIts coverage: LinkedEarth-covered when one of PaleoPAL’s guides covers it, LLM-only when none does.\n\nLinkedEarth-covered requests follow a guide written with paleoclimate scientists, draw on code examples from LinkedEarth’s tutorials and notebooks, and go through PaleoPAL’s checks before you see them. In this version, the guides cover:\n\nspectral analysis with Pyleoclim: slicing, detrending, regridding, standardizing, the spectrum (Lomb-Scargle, MTM, WWZ…) and its significance test;\nplots of Pyleoclim objects: series, spectra, wavelets, summary plots and dashboards.\n\nLLM-only requests get an answer from the underlying AI model alone, and PaleoPAL says so:\n\nNone of my guides covers this request yet, so this answer comes from the underlying AI model only. It has had fewer checks than LinkedEarth workflows, so please check it before relying on it.\n\nThis happens, for instance, for loading data, a pandas question, or an analysis PaleoPAL has no guide for yet. The answer may well be right, but check it more carefully. In a chat, each reply says whether it comes from PaleoPAL’s guides and documentation or from the model alone.\nWhen only part of a request is covered, PaleoPAL does that part and tells you what it left out, rather than guessing:\n\nI haven’t done this part of your request, because my guide to spectral analysis doesn’t cover it yet: … I’d rather tell you than guess. Everything below follows the guide.\n\nPaleoPAL checks its own code and quietly fixes what it can before you see it. When it can’t, it shows the code anyway, with a warning starting “I’m still learning and can’t get this right yet, but I’m learning!”, and says what to look at.",
+    "crumbs": [
+      "Getting Started",
+      "Using PaleoPAL",
+      "Using PaleoPAL in VS Code"
+    ]
+  },
+  {
+    "objectID": "getting-started/using-paleopal-vscode.html#kernel-access",
+    "href": "getting-started/using-paleopal-vscode.html#kernel-access",
+    "title": "Using PaleoPAL in VS Code",
+    "section": "Kernel access",
+    "text": "Kernel access\nTo give advice that fits your data, PaleoPAL needs a few facts that aren’t in the code: whether a series is evenly spaced, its time units, how many points a slice leaves. It gets them from your notebook’s running kernel.\nThe first time, PaleoPAL explains what it will do:\n\nI only run a small set of fixed, read-only checks. They read descriptions of your data, such as the time units, time axis, number of points and spacing of your series, and the versions of the packages I work with. The time axis stays on your local machine or server: my own checks use it, for example to count how many points a slice leaves, and it is never sent to the AI model. The checks read none of your measured values and leave nothing in your session. I never run any other code there, including code I write.\n\nClick Continue, then allow access when VS Code asks. To change your mind later, run Jupyter: Manage Access To Jupyter Kernels from the Command Palette (Cmd+Shift+P on Mac, Ctrl+Shift+P on Windows/Linux).\nIn short:\n\nthe checks are a fixed, reviewed set, written by hand; PaleoPAL never runs code it writes in your kernel;\nthey read descriptions of your data, never its measured values;\nthe time axis stays on your computer (or your server) and is never sent to the AI model;\nthey leave nothing behind in your session.\n\nWithout kernel access, PaleoPAL still works from the text of your cells, but it can’t check your data: it may, for instance, suggest regridding a series that is already evenly spaced.",
+    "crumbs": [
+      "Getting Started",
+      "Using PaleoPAL",
+      "Using PaleoPAL in VS Code"
+    ]
+  },
+  {
+    "objectID": "getting-started/using-paleopal-vscode.html#tips",
+    "href": "getting-started/using-paleopal-vscode.html#tips",
+    "title": "Using PaleoPAL in VS Code",
+    "section": "Tips",
+    "text": "Tips\n\nName the series you mean when your notebook has several (“detrend lr04”).\nOne request per cell. Each @paleopal cell gets its answer right below it, which keeps the notebook easy to follow.\nRun the cells PaleoPAL writes in order. Each step continues from the previous step’s result. To skip a recommended step, the explanation under it says what to change in the next cell.\nChange what you like. PaleoPAL’s cells are yours to edit or delete.\nIf PaleoPAL seems to ignore your data, run a code cell (the kernel may not have started in this window) and ask again.\nIf something looks wrong, start from a fresh VS Code window and kernel, and please let us know.",
+    "crumbs": [
+      "Getting Started",
+      "Using PaleoPAL",
+      "Using PaleoPAL in VS Code"
     ]
   },
   {
@@ -381,43 +465,7 @@
     "href": "getting-started/using-paleopal-web.html",
     "title": "Using PaleoPAL from the web interface",
     "section": "",
-    "text": "You must have PaleoPAL installed with properly indexed libraries. If you haven’t done so yet, please follow the installation instructions before proceeding.",
-    "crumbs": [
-      "Getting Started",
-      "Using PaleoPAL",
-      "Using PaleoPAL from the web interface"
-    ]
-  },
-  {
-    "objectID": "getting-started/using-paleopal-web.html#prerequisites",
-    "href": "getting-started/using-paleopal-web.html#prerequisites",
-    "title": "Using PaleoPAL from the web interface",
-    "section": "",
-    "text": "You must have PaleoPAL installed with properly indexed libraries. If you haven’t done so yet, please follow the installation instructions before proceeding.",
-    "crumbs": [
-      "Getting Started",
-      "Using PaleoPAL",
-      "Using PaleoPAL from the web interface"
-    ]
-  },
-  {
-    "objectID": "getting-started/using-paleopal-web.html#accessing-the-web-interface",
-    "href": "getting-started/using-paleopal-web.html#accessing-the-web-interface",
-    "title": "Using PaleoPAL from the web interface",
-    "section": "Accessing the web interface",
-    "text": "Accessing the web interface\nNavigate to the PaleoPAL folder on your computer. Make sure Docker is installed and running, then execute the following command in your terminal:\ndocker compose up -d\nTo access the PaleoPAL web interface, open your web browser and navigate to the URL where PaleoPAL is hosted. The URL should be http://localhost:3000.",
-    "crumbs": [
-      "Getting Started",
-      "Using PaleoPAL",
-      "Using PaleoPAL from the web interface"
-    ]
-  },
-  {
-    "objectID": "getting-started/using-paleopal-web.html#paleopal-web-interface-overview",
-    "href": "getting-started/using-paleopal-web.html#paleopal-web-interface-overview",
-    "title": "Using PaleoPAL from the web interface",
-    "section": "PaleoPAL web interface overview",
-    "text": "PaleoPAL web interface overview\nThe PaleoPAL web interface provides a user-friendly way to interact with the PaleoPAL database and perform various analyses. The interface is organized into several sections, each serving a specific purpose in the analysis workflow.\nUnder construction: This website is being updated to reflect the latest features and improvements in PaleoPAL. Please check back later for more detailed instructions and screenshots of the web interface.",
+    "text": "NoteUnder construction\n\n\n\nPaleoPAL’s web interface is being reworked, and this page will return once it’s ready. In the meantime, PaleoPAL works in your Jupyter notebooks: see Using PaleoPAL in VS Code.",
     "crumbs": [
       "Getting Started",
       "Using PaleoPAL",
