@@ -39,8 +39,7 @@ PaleoPAL/
 │   ├── ArchitectureDiagram.mmd
 │   ├── PaleoPal_High_Level_Architecture.md
 │   └── PaleoPal_Technical_Architecture.md
-├── docker-compose.yml          # Docker orchestration
-└── start-paleopal.sh           # Local startup script
+└── docker-compose.yml          # Docker orchestration
 ```
 
 ## Acknowledgement

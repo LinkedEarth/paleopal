@@ -3,34 +3,34 @@ title: "Getting Started"
 sidebar: getting-started
 ---
 
-This section provides instructions for installing and using PaleoPAL, as well as guides for advanced users and developers.
+This section explains how to install PaleoPAL and how to use it, with guides for advanced users and developers.
 
 ## Installation
 
-If you are new to PaleoPAL, we recommend starting with the [Docker installation guide](docker.qmd). This guide provides step-by-step instructions for installing PaleoPAL and indexing the libraries that power it. We also provide a [VS Code extension](vscode-extension.qmd) that allows you to use PaleoPAL directly in your Jupyter Notebooks. 
+PaleoPAL has two parts:
 
-If you are an advanced user or developer, you can follow the [local development setup guide](local-setup.qmd) to install PaleoPAL locally and customize it to your needs.
+- **The PaleoPAL services**, which run on your computer with Docker. One command starts them. The first time, they also build PaleoPAL's knowledge base (the guides and code examples it draws on); there is nothing to index by hand.
+- **The VS Code extension**, which lets you work with PaleoPAL directly in your Jupyter notebooks.
 
-If you need to update the libraries that power PaleoPAL, you can follow the [updating libraries guide](updating-libraries.qmd) to keep your local installation up to date.
-
-You can access all these guides from the sidebar or by clicking on the links below:
+If you are new to PaleoPAL, start with [Installing PaleoPAL](docker.qmd), then [install the VS Code extension](vscode-extension.qmd). If you are a developer, or want to customize your setup, see the [advanced installation guide](local-setup.qmd).
 
 | | |
 |---|---|
-| [Installing PaleoPAL with Docker](docker.qmd) | Installs PaleoPAL and index the libraries|
-| [VS Code Extension](vscode-extension.qmd) | Install the VS Code extension |
-| [Updating Libraries](updating-libraries.qmd) | Instructions for keeping the knowledge base libraries up to date |
-| [Advanced Installation](local-setup.qmd) | Instructions for local development and custom setups (not recommended for most users) |
+| [Installing PaleoPAL](docker.qmd) | Install and start the PaleoPAL services, keep them up to date, and fix common problems |
+| [VS Code Extension](vscode-extension.qmd) | Install and configure the VS Code extension |
+| [Advanced Installation](local-setup.qmd) | Local development and custom setups (not needed for most users) |
 
 ## Using PaleoPAL
 
-There are two main ways to interact with PaleoPAL: through the frontend interface or through the VS Code extension. The frontend interface allows you to interact with PaleoPAL through a web browser, while the VS Code extension allows you to use PaleoPAL directly in your Jupyter Notebooks.
+You work with PaleoPAL in your Jupyter notebooks, through the VS Code extension. A web interface also exists, but it is being reworked and isn't covered in this release.
 
 ::: {.callout-important}
-Your data (data and code) stay on your computer. PaleoPAL does not send your data to any external servers. The only data that is sent to external servers are the queries you send to the LLMs (e.g., OpenAI, Anthropic, Google, Ollama, Grok). You can also use a local LLM (e.g., Ollama, Grok) to avoid sending any data to external servers.
+## What stays on your computer
+
+The PaleoPAL services run on your computer, and your data files stay there. To answer a request, PaleoPAL sends the AI model provider you chose (e.g., OpenAI, Anthropic, Google, xAI) your request and the text of your notebook's cells, code and markdown. With your permission, PaleoPAL also reads descriptions of the data in your notebook session (variable names and types, units, number of points, time range). It never reads measured values. For `Pyleoclim Series` it also reads the time axis, which stays with the PaleoPAL services on your computer for their own checks and is never sent to the AI model. To keep everything on your computer, you can use a local model with Ollama.
 :::
 
 | | |
 |---|---|
-| [Using PaleoPAL through the web interface](using-paleopal-web.qmd) | Instructions on using PaleoPAL in a web browser|
-| [Using PaleoPAL through the VS Code extension](using-paleopal-vscode.qmd) | Instructions on using PaleoPAL in the VS Code extension |
+| [Using PaleoPAL in VS Code](using-paleopal-vscode.qmd) | How to ask PaleoPAL for help in your notebooks |
+| [Using PaleoPAL through the web interface](using-paleopal-web.qmd) | Under construction for this release |
