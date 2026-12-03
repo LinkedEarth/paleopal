@@ -3,77 +3,95 @@ title: "Local Development Setup"
 sidebar: getting-started
 ---
 
-This allows installing PaleoPAL locally for development and custom setups. This is not recommended for most users, as it requires more setup and maintenance than the Docker installation. However, it allows for more flexibility and customization.
+This page covers custom setups and development. Most people don't need it: the [standard installation](docker.qmd) runs everything in Docker with one command.
 
-## Prerequisites
+## The web interface
 
-- Python 3.11+
-- Node.js 18+ and npm
-- Docker (for Qdrant vector database)
-- Git
-
-## Backend setup
+PaleoPAL also has a web interface. It is being reworked and isn't covered in this release, but you can start it with the other services:
 
 ```bash
+docker compose --profile web up -d
+```
+
+It is then available at <http://localhost:3000>.
+
+## Running the backend outside Docker
+
+For development, you can run the backend on your computer, with hot reloading, while Qdrant and the execution service stay in Docker.
+
+**Prerequisites:** Python 3.11, Git, Docker.
+
+```bash
+# Keep Qdrant and the execution service in Docker; stop the backend container
+docker compose up -d qdrant execution-service
+docker compose stop backend
+
+# Set up a Python environment for the backend
 cd backend
 python -m venv .venv
 source .venv/bin/activate  # On Windows: .venv\Scripts\activate
-
 pip install -r requirements.txt
 
-# Start Qdrant
-docker run -p 6333:6333 -p 6334:6334 \
-  -v qdrant-data:/qdrant/storage \
-  --name paleopal-qdrant qdrant/qdrant:v1.7.0
+# Settings: backend/.env (see the standard installation); its defaults point to Qdrant on localhost
+export USE_PLANNING_FLOW=true          # the redesigned PaleoPAL; without it, the older pipeline answers
+export EXECUTION_SERVICE_URL=http://localhost:8001
 
-# Configure environment variables
-cp env.example .env
-# Edit .env with your API keys
-
-# Launch API server
-uvicorn main:app --reload
+uvicorn main:app --reload --port 8000
 ```
 
-## Frontend setup
+`docker-compose.yml` sets `USE_PLANNING_FLOW` and the other variables for the containerized backend; a local backend needs them set in its shell. As in Docker, the backend builds or updates the knowledge base on startup when needed.
+
+## Frontend development
+
+For the web interface, with hot reloading (Node.js 18+ and npm):
 
 ```bash
 cd frontend
 npm install
-npm start
-# Frontend will be available at http://localhost:3000
+npm start    # available at http://localhost:3000
 ```
 
-## Populating the knowledge base
+## Local models with Ollama
+
+To keep everything on your computer, you can use a model running locally with [Ollama](https://ollama.com/) instead of a provider's API.
+
+1. Install Ollama on your computer (not in Docker) and download a model, e.g. `ollama pull qwen2.5-coder`.
+2. In the extension's settings, set `paleopal.defaultProvider` to `ollama` and `paleopal.defaultModel` to the model's name.
+
+The PaleoPAL backend reaches Ollama at `http://host.docker.internal:11434`, which is set in `docker-compose.yml`. PaleoPAL has mostly been tested with large hosted models; expect a local model to follow its guides less reliably.
+
+## Working offline
+
+PaleoPAL searches its knowledge base with a small embedding model (`all-MiniLM-L6-v2`), downloaded on the first start and kept in `backend/models_cache`. To prepare a computer that will run without internet access, download it beforehand:
 
 ```bash
-export QDRANT_HOST=localhost
-export QDRANT_PORT=6333
-
-cd backend/libraries
-bash index_everything.sh
+pip install huggingface_hub
+python backend/scripts/download_model.py
 ```
 
-To index only notebooks:
+An AI model provider still needs internet access; use a [local model](#local-models-with-ollama) to work fully offline.
+
+## The execution service
+
+The execution service runs code for the web interface, in its own container with its own Python packages, separate from the backend. In VS Code it isn't used: your code runs in your own notebook kernel, with your own packages.
+
+To update or add packages in the execution service, edit `backend/services/isolated_execution_service/requirements.txt` (pip packages) or its `Dockerfile` (anything else), then rebuild it:
 
 ```bash
-cd backend/libraries
-python notebook_library/index_notebooks.py \
-  --keep-invalid --no-synth-imports \
-  notebook_library/my_notebooks
+docker compose up -d --build execution-service
 ```
 
-### Adding your own notebooks
+## Backing up PaleoPAL's records
 
-Place your `.ipynb` files in `backend/libraries/notebook_library/my_notebooks/` and run the notebook indexer above.
-
-### Inspecting collections
+The knowledge base doesn't need a backup: PaleoPAL rebuilds it from the repository. The backend's data volume holds PaleoPAL's own records (web conversations, and its log of repairs to its own code). To save a copy:
 
 ```bash
-cd backend/libraries
-python qdrant_config.py --libraries
-python qdrant_config.py --health
+docker run --rm -v paleopal_backend-data:/data -v "$(pwd)":/backup alpine \
+  tar czf /backup/paleopal-backend-data.tar.gz -C /data .
 ```
 
-::: {.callout-note}
-The first run downloads the embedding model — allow a few minutes.
-:::
+Docker names volumes after the folder PaleoPAL is in, so `paleopal_` assumes the folder is called `PaleoPAL`; `docker volume ls` lists the names on your computer.
+
+## Adding your own notebooks
+
+PaleoPAL's code examples come from LinkedEarth's tutorials and PaleoBooks, gathered into a catalog in the repository (`backend/libraries/example_library/catalog.jsonl`). Adding your own notebooks to it isn't supported in this release.

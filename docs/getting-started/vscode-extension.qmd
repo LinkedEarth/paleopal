@@ -3,32 +3,41 @@ title: "VS Code Extension"
 sidebar: getting-started
 ---
 
-PaleoPAL includes a VS Code extension for integrated research workflows.
+The PaleoPAL extension lets you work with PaleoPAL directly in your Jupyter notebooks in VS Code. It needs VS Code 1.85 or later and Microsoft's Jupyter extension, which VS Code installs along with it if you don't have it yet.
 
 ## Installation
 
-1. Open VS Code
-2. Click on the Extensions icon in the left sidebar. It looks like four small squares, with one square slightly separated. Or you can use the keyboard shortcut `Ctrl+Shift+X` (Windows/Linux) or `Cmd+Shift+X` (Mac) to open the Extensions view. Or use the menu View -> Extensions. 
-3. Click the "..." menu and select **Install from VSIX**.
-4. Select `paleopal/vscode-extension/paleopal-vscode-extension-x.x.x.vsix`. 
+The extension isn't in the VS Code Marketplace yet. It comes with PaleoPAL, in the `vscode-extension` folder of the repository you cloned.
 
-We have kept all versions of the extension in the `vscode-extension` folder, so you can install any version you want. However, we recommend using the latest version for the best experience.
+1. Open VS Code.
+2. Open the Extensions view: click the Extensions icon in the left sidebar (four small squares, one slightly apart), use `Cmd+Shift+X` (Mac) or `Ctrl+Shift+X` (Windows/Linux), or the menu View → Extensions.
+3. Click the **…** menu at the top of the Extensions view and select **Install from VSIX…**.
+4. In the `PaleoPAL/vscode-extension` folder, select the file with the **highest version number**, currently `paleopal-vscode-extension-0.1.14.vsix`.
 
-You can also right-click on the `.vsix` file in the folder view of VS Code and select **Install Extension VSIX** to install the extension.
+You can also right-click the `.vsix` file in VS Code's file explorer and select **Install Extension VSIX**.
+
+The folder keeps earlier versions too, but they lack features the current PaleoPAL services rely on: always install the latest. After [updating PaleoPAL](docker.qmd#updating-paleopal), check the folder for a newer version and install it the same way; it replaces the old one.
 
 ## Configuration
 
-1. Click on the VS Code settings icon (gear icon) in the left sidebar.
-2. Select Extensions
-3. Search for "paleopal". Click on the little gear icon next to the PaleoPAL extension and select **settings**. 
-4. and configure the settings:
+The defaults work with a standard installation, so most people only need to choose their AI model provider. To open the settings:
 
-| Setting | Description | Default |
+1. In the Extensions view, find PaleoPAL and click its gear icon.
+2. Select **Settings**.
+
+| Setting | What it does | Default |
 |---------|-------------|---------|
-| `paleopal.backendUrl` | Backend API URL | `http://localhost:8000/api` |
-| `paleopal.defaultProvider` | LLM provider | — |
-| `paleopal.defaultModel` | Model override (optional) | — |
+| `paleopal.defaultProvider` | The AI model provider, matching the API key you added: `openai`, `anthropic`, `google`, `grok` (xAI) or `ollama` (a local model) | `openai` |
+| `paleopal.defaultModel` | The model to use from that provider. The command **PaleoPal: Set Default Model** lists the ones available | `gpt-5.5` |
+| `paleopal.backendUrl` | Where the PaleoPAL services are. Change it only if you changed the backend's port | `http://localhost:8000/api` |
+| `paleopal.enableClarification` | Clarifying questions for the older `@agent sparql` requests. PaleoPAL's own questions (e.g. whether to add a step) don't depend on it | on |
+| `paleopal.clarificationThreshold` | How readily those older requests ask: `conservative`, `balanced` or `aggressive` | `conservative` |
+| `paleopal.enableExecution` | Run generated code on PaleoPAL's execution service instead of leaving it for you to run. Keep it off: in your notebook, nothing PaleoPAL writes runs until you run it | off |
 
-Supported providers: `openai`, `anthropic`, `google`, `ollama`, `grok`.
+::: {.callout-tip}
+If a setting seems to have no effect, the folder you opened in VS Code may override it in its own `.vscode/settings.json`.
+:::
 
-You can also enable clarifications (i.e. PaleoPAL will ask you for clarifications when it is unsure about your query) and automatic execution (i.e. PaleoPAL will automatically execute code snippets). Be careful with automatic execution, as it can be dangerous if you are not sure about the code you are executing.
+## Next step
+
+You're ready to [use PaleoPAL in your notebooks](using-paleopal-vscode.qmd).

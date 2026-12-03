@@ -1,129 +1,146 @@
 ---
-title: "Installing PaleoPAL with Docker"
+title: "Installing PaleoPAL"
 sidebar: getting-started
 ---
 
 ## Prerequisites
 
-- Docker (or Docker Desktop). You can download and install Docker from [here](https://www.docker.com/get-started).
-- Git (or GitHub Desktop). You can download and install GitHub Desktop from [here](https://github.com/apps/desktop).
+- **Docker Desktop** (or Docker Engine with Docker Compose). Download it [here](https://www.docker.com/get-started). PaleoPAL's services run in Docker containers, so you don't need to install their Python packages yourself.
+- **Git** or **GitHub Desktop**, to download PaleoPAL and keep it up to date. Download GitHub Desktop [here](https://github.com/apps/desktop).
+- **VS Code** with Microsoft's **Jupyter** and **Python** extensions, to work with PaleoPAL in your notebooks. Download VS Code [here](https://code.visualstudio.com/).
+- **A Python environment for your notebooks**, with the packages you use for your science (e.g., Pyleoclim, PyLiPD). PaleoPAL writes code for this environment; it doesn't install anything in it.
+- **An API key** from at least one AI model provider (OpenAI, Anthropic, Google or xAI), or a local model with Ollama.
 
-If you are not familiar with these tools, don't worry! The following instructions will guide you through the installation process step by step. But if you would like to know more about how Docker and Git can help you with your research, check out these [resources](https://linked.earth/LeapFROGS/). 
-
+If you are not familiar with these tools, don't worry! The instructions below guide you step by step. To learn more about how Docker and Git can help your research, check out these [resources](https://linked.earth/LeapFROGS/).
 
 ## System Requirements
 
-- **RAM**: Minimum 4 GB, recommended 8 GB+
-- **Disk space**: 10 GB+ for Docker volumes and dependencies
-- **API keys**: At least one LLM provider key (OpenAI, Anthropic, Google, or xAI)
+- **Memory**: 8 GB available to Docker is recommended (Docker Desktop → Settings → Resources).
+- **Disk space**: about 15 GB free. The PaleoPAL images take about 10 GB, and building them needs some room on top of that.
+- **Internet access** for the first start, to download the images' packages and the embedding model PaleoPAL uses to search its knowledge base.
 
 ## Quick start
 
-**1. Create a new environment**
+**1. Get PaleoPAL**
 
-Although PaleoPAL can run in any environment (preferably the one where all you science toolboxes are installed), this guide will setup the libraries that power PaleoPAL. The installation requires specific Python packages and versions, so we recommend creating a new environment when installing or updating the libraries. You can use any environment manager you prefer, such as `conda`, `venv`, or `pipenv`. The following instructions use `conda` as an example. 
-
-::: {.callout-warning}
-The indexing code requires **Python 3.11**. If you are using a different version of Python, you may encounter errors when indexing the libraries.
-:::
-
-```bash
-conda create -n paleopal python=3.11
-conda activate paleopal
-```
-
-**2. Clone the PaleoPAL repository**
-
-The repository contains all the code and resources needed to install and run PaleoPAL. You can clone it using Git by running the following command, use GitHub Desktop, or download the ZIP file from the [GitHub repository](https://github.com/LinkedEarth/paleopal)
+The repository contains everything needed to run PaleoPAL, including its knowledge base. Clone it with Git, as below, or with GitHub Desktop (File → Clone repository → `LinkedEarth/paleopal`).
 
 ```bash
 git clone https://github.com/LinkedEarth/PaleoPAL.git
 cd PaleoPAL
 ```
 
-**3. Create the environment file**
+Keeping a clone (rather than downloading a ZIP file) makes [updating](#updating-paleopal) a one-line command.
 
-This file will store all your LLM provider API keys: 
+**2. Create your settings file**
+
+This file stores your API keys. It stays on your computer: Git ignores it, so it is never shared.
 
 ```bash
 cp backend/env.example backend/.env
 ```
 
-**4. Add your API keys**
+Note that the example file is called `env.example`, without a leading dot, and your copy is `.env`, with one.
 
-You need to add you API keys to the `backend/.env` file you have just created. You can do so with any text editor.
+**3. Add your API keys**
+
+Open `backend/.env` in any text editor and paste your key(s) after the `=` sign of the matching line. One provider is enough.
 
 ```
-# Edit backend/.env with your API keys:
-# OPENAI_API_KEY=your_key_here
-# ANTHROPIC_API_KEY=your_key_here
-# GOOGLE_API_KEY=your_key_here
-# XAI_API_KEY=your_key_here
+OPENAI_API_KEY=your_key_here
+ANTHROPIC_API_KEY=your_key_here
+GOOGLE_API_KEY=your_key_here
+XAI_API_KEY=your_key_here
 ```
 
-Instructions on how to obtain API keys vary by providers:  
-- OPEN AI API key can be obtained from the [OpenAI Platform](https://platform.openai.com/).  
-- ANTHROPIC API key can be obtained from the [Anthropic Platform](https://console.anthropic.com/).  
-- GOOGLE API key can be obtained from the [Google Cloud Console](https://console.cloud.google.com/).  
-- XAI API key can be obtained from the [XAI Platform](https://x.ai/).    
+Where to get a key:
+
+- OpenAI: the [OpenAI Platform](https://platform.openai.com/)
+- Anthropic: the [Anthropic Console](https://console.anthropic.com/)
+- Google: [Google AI Studio](https://aistudio.google.com/)
+- xAI: the [xAI Console](https://console.x.ai/)
+
+Leave the other lines of the file as they are.
 
 
-**5. Start all services**
+**4. Start PaleoPAL**
+
+Make sure Docker Desktop is running, then, from the `PaleoPAL` folder:
 
 ```bash
 docker compose up -d
 ```
 
-Using `-d` (or `--detach`) runs your containers in the background, allowing you to continue using the terminal while the services are running. If you need to have access to the logs for troubleshooting, you can run the command without `-d` to see the logs in real time. You can also use `docker compose logs -f` to follow the logs after starting the services in detached mode.
+The first time, Docker builds PaleoPAL's images, which takes about 5 minutes (longer on a slow connection). Later starts take seconds. The `-d` runs PaleoPAL in the background, so you can close the terminal; PaleoPAL keeps running, and restarts with Docker Desktop.
 
-**6. Access the application**
+This starts three services:
 
-Once running, the services are available at:
+| Service | What it does | Address |
+|---------|-------------|---------|
+| Backend | PaleoPAL itself; the VS Code extension talks to it | <http://localhost:8000> |
+| Qdrant | The database holding PaleoPAL's knowledge base | <http://localhost:6333/dashboard> |
+| Execution service | Runs code for the web interface; not used from VS Code | <http://localhost:8001> |
 
-| Service | URL |
-|---------|-----|
-| Frontend | <http://localhost:3000> |
-| Backend API | <http://localhost:8000> |
-| Qdrant Dashboard | <http://localhost:6333/dashboard> |
+**5. Check that it's running**
 
-To make sure that everything is running correctly, check the status of each service. The frontend will allow you to interact with PaleoPAL, the backend API will handle requests from the frontend, and Qdrant is the vector database that stores the knowledge base. Right now, it should be empty. We will be populating it in the next step.
-
-**7. Populating the knowledge base**
-
-The first time you are using PaleoPAL, you need to populate the knowledge base with relevant data. 
-
-::: {.callout-note}
-Although you may theoretically use any notebook, code base and documentation to populate the knowledge base, it is recommended to use the provided resources for best results. We cannot guarantee the accuracy of results when using resources not indexed in the knowledge base.
-::: 
-
-The first step in this process is to install the Python dependencies required to index the libraries. You can do this by running the following command:
+On its first start, the backend builds its knowledge base from files in the repository. This takes about 15 seconds and needs no API key. To watch it:
 
 ```bash
-pip install -r backend/requirements.txt   
+docker compose logs -f backend
 ```
 
+Look for lines like `Built the clean_examples collection`. On later starts you'll see `Up to date, nothing to rebuild` instead. Press `Ctrl+C` to stop watching; PaleoPAL keeps running.
+
+You can also open <http://localhost:8000/api/health> in your browser: it should say `"status":"healthy"`. And `docker compose ps` lists the three services, each `healthy`.
+
+**6. Install the VS Code extension**
+
+You're ready to [install the VS Code extension](vscode-extension.qmd) and start working with PaleoPAL in your notebooks.
+
+## Updating PaleoPAL
+
+We update PaleoPAL regularly: new guides, more code examples, fixes. To get the latest version, from the `PaleoPAL` folder:
 
 ```bash
-cd backend/libraries
-bash index_everything.sh
+git pull
+docker compose up -d --build
 ```
 
-This indexes the libraries and documentation that power PaleoPAL. The indexing process may take a few minutes, depending on your system and internet connection. Once the indexing is complete, you can start using PaleoPAL to assist with your paleoclimate research. You can also create the libraries one by one by running the commands in the index_everything.sh script. This is useful if you want to index only specific libraries or if you encounter errors during the indexing process. You can find the commands in the `backend/libraries/index_everything.sh` file. For example, to only index the spaqrl library, you can run the following command:
+(In GitHub Desktop, use **Fetch origin**, then **Pull origin**, then run the second line.)
 
-```bash
-python sparql_library/index_queries.py --queries-dir sparql_library/queries
-```
+The `--build` rebuilds the images with the new code. If the knowledge base changed, the backend rebuilds it on its own when it starts, again in about 15 seconds; you don't need to delete or re-index anything. Your settings file (`backend/.env`) is kept.
 
-We have strived to make the indexing process as general as possible so you can index your own libraries and documentation. However, we recommend that you follow the documentation and notebook structure used by other LinkedEarth projects. If you want to get an idea of what PaleoPAL uses, check out the `libraries` folder in the GitHub repository. 
+Updates may also bring a new version of the VS Code extension; see [VS Code Extension](vscode-extension.qmd) to install it.
 
-Once you have indexed the libraries, make sure that the Qdrant Dashboard is populated. You are ready to start [using PaleoPAL](using-paleopal.qmd)!
+## Managing PaleoPAL
 
-::: {.callout-important}
-Make sure you run this step! The libraries are what makes PaleoPAL a powerful tool for paleoclimate research. Without them, PaleoPAL will not be able to provide accurate and contextually relevant responses. At least, it won't be better than a generic LLM. You can always re-index the libraries later if you want to [update them](updating-libraries.qmd) or add new ones.
-:::
+Run these from the `PaleoPAL` folder.
 
-We will update the libraries regularly to include new notebooks, code, and documentation. You can follow the instructions in the [Updating Libraries](updating-libraries.qmd) guide to keep your local installation up to date.
+| To… | Run |
+|-----|-----|
+| Stop PaleoPAL | `docker compose down` |
+| Start it again | `docker compose up -d` |
+| See whether it's running | `docker compose ps` |
+| Follow the backend's log | `docker compose logs -f backend` |
+| Restart the backend | `docker compose restart backend` |
 
-**8. Recommended next steps**
+`docker compose down` stops the services but keeps their data (the knowledge base, and PaleoPAL's own records). Don't add `-v` to it unless you want to delete that data; PaleoPAL would rebuild the knowledge base on the next start.
 
-You can start using PaleoPAL using the frontend interface. However, one of the most powerful features of PaleoPAL is its ability to work with you in a Jupyter Notebook through a VS Code extension. You can find instructions for installing the extension [here](vscode-extension.qmd).
+## Troubleshooting
+
+**"Cannot connect to the Docker daemon" or "docker: command not found"**: Docker Desktop isn't running, or isn't installed. Start Docker Desktop and wait until it says it's running.
+
+**The extension says "fetch failed"**: the extension can't reach PaleoPAL.
+
+- Check that PaleoPAL is running: `docker compose ps`, or open <http://localhost:8000/api/health>.
+- Check the extension's backend address: it should be `http://localhost:8000/api` (the default). A folder you open in VS Code can override it in its own `.vscode/settings.json`; look there if you changed the setting and it seems to have no effect.
+
+**PaleoPAL doesn't seem to know about the data in my notebook**: PaleoPAL can only read your notebook's session once the kernel has been started in the current VS Code window. Run a cell first, especially after "Developer: Reload Window". The first time, VS Code asks you to allow the PaleoPAL extension to access the kernel; see [Using PaleoPAL in VS Code](using-paleopal-vscode.qmd) for what it reads.
+
+**"port is already allocated"**: another program uses one of PaleoPAL's ports (8000, 8001, 6333 or 6334). Stop that program, or change the first number of the port in `docker-compose.yml` (e.g. `"8010:8000"`). If you change the backend's port, change the extension's backend address to match (`http://localhost:8010/api`).
+
+**The build stops with "no space left on device"**: Docker has run out of disk space. `docker system df` shows what Docker is using. Old images and build cache can be removed with `docker image prune` and `docker builder prune`; check what they list before confirming.
+
+**A service keeps restarting, or the build is very slow**: give Docker more memory (Docker Desktop → Settings → Resources → Memory, 8 GB recommended).
+
+**The log says "Couldn't build the … collection"**: the backend starts anyway, but PaleoPAL will have fewer examples to draw on. Restart the backend (`docker compose restart backend`) to try again. If the message comes back, please [open an issue](https://github.com/LinkedEarth/paleopal/issues) and include the message.
