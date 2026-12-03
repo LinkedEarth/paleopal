@@ -1,8 +1,165 @@
 ---
-title: "Using PaleoPAL from the web interface"
+title: "Using PaleoPAL in VS Code"
 sidebar: getting-started
 ---
 
-## Prerequisites
+PaleoPAL works inside your Jupyter notebook. You ask in a cell, and PaleoPAL answers with new cells: code, and an explanation of what the code does and why. Nothing runs until you run it.
 
-You must have PaleoPAL installed with properly indexed libraries. If you haven't done so yet, please follow the [installation instructions](docker.qmd) before proceeding.
+## Before you start
+
+1. PaleoPAL is [installed and running](docker.qmd), and the [VS Code extension](vscode-extension.qmd) is installed.
+2. Open your notebook in VS Code and select its kernel (top right of the notebook), using the Python environment you work in.
+3. **Run a code cell**, for instance the one that imports your packages. This starts the kernel in this VS Code window, which lets PaleoPAL check facts about your data, such as its time units and spacing (see [Kernel access](#kernel-access)). Running a markdown cell doesn't start the kernel.
+
+If you reload the VS Code window ("Developer: Reload Window"), run a code cell again before asking PaleoPAL.
+
+## Asking PaleoPAL
+
+Add a **markdown cell** that starts with `@paleopal`, followed by your request in your own words:
+
+```
+@paleopal run spectral analysis on lr04
+```
+
+Then click **Ask PaleoPAL** at the bottom right of the cell (the robot icon in the cell's toolbar does the same).
+
+![A request cell, with the Ask PaleoPAL button at its bottom right.](images/using-vscode/ask.png){fig-alt="A markdown cell reading '@paleopal run spectral analysis on lr04', with an 'Ask PaleoPAL' button at its bottom right."}
+
+PaleoPAL reads the whole notebook along with your request, so you can refer to what's already there: "detrend lr04", "plot the detrended series", "use Lomb-Scargle". It builds on your own cells, and doesn't redo an import or reload data you've already loaded.
+
+How much it writes depends on your request and your notebook:
+
+- Ask for **an analysis** ("run spectral analysis on lr04") on a notebook where only the data is loaded, and PaleoPAL writes the whole workflow, one step per cell.
+- Ask for **a step** ("detrend lr04"), and PaleoPAL writes that step, plus any earlier step it can't do without.
+- Ask for **the next step** in a workflow you've started, and PaleoPAL continues from where you are.
+
+To start a conversation instead, write `@paleopal chat` followed by your question (see [Chatting](#chatting)).
+
+::: {.callout-note}
+Notebooks written with earlier versions may contain `@agent code …` or `@agent chat …` cells. These still work.
+:::
+
+## What PaleoPAL adds
+
+### I always sign my work
+
+PaleoPAL's markdown cells end with "*Written by PaleoPAL*, an AI assistant.", and its code cells start with `# Written by PaleoPAL`, so you, and anyone reading your notebook later, can tell what the AI wrote.
+
+The first time PaleoPAL writes in a notebook, it adds a short note about how it works right after your request. You can delete it once you've read it.
+
+![PaleoPAL's introduction, added once per notebook.](images/using-vscode/intro.png){fig-alt="A markdown cell titled 'Working with PaleoPAL', explaining that nothing runs on its own, that each step has an explanation, and that PaleoPAL follows a guide."}
+
+**Nothing runs on its own.** PaleoPAL adds cells; you decide what to run, change or delete. One undo (`Cmd+Z` on Mac, `Ctrl+Z` on Windows/Linux) removes everything it just added.
+
+### I explain every step
+
+Each step comes as a pair: a markdown cell saying what the step does and why, then the code. If you're new to an analysis, the explanations are there for you to learn from; if you're not, they're a record of what was done to your data.
+
+![A step: the explanation above, the code below.](images/using-vscode/step.png){fig-alt="A markdown cell explaining a detrending step, followed by the code cell that detrends the series."}
+
+### I show you the settings
+
+Under each explanation, **Parameters** opens to show the settings used in the cell, then every other setting the function accepts, with its default. The definitions are quoted from the Pyleoclim documentation, for the Pyleoclim version in your session.
+
+![The Parameters section of a step.](images/using-vscode/parameters.png){fig-alt="An open 'Parameters' section listing the setting used in the cell, method='lomb_scargle', and the other available settings with their defaults."}
+
+### I cite my sources
+
+**Sources** opens to show what PaleoPAL relied on: the text of its guide for this step, and the code examples it was shown, each with a link to the tutorial or notebook it comes from.
+
+![The Sources section of a step.](images/using-vscode/sources.png){fig-alt="An open 'Sources' section quoting PaleoPAL's guide and listing two code examples with links to their notebooks."}
+
+PaleoPAL follows **a guide** for each kind of analysis, written with paleoclimate scientists: the guide decides which steps an analysis needs, and in what order. The code examples only show how a step is written.
+
+### I put plots where they belong
+
+A plot goes right after the cell that creates what it shows, even when you ask for it later. Your request moves with it, so it stays right above its answer, and PaleoPAL says so.
+
+![A plot placed next to the series it shows.](images/using-vscode/placement.png){fig-alt="A request to plot the detrended series, moved with its plot to just after the detrending cell."}
+
+## When PaleoPAL asks you
+
+### I suggest; I don't assume
+
+Some choices are yours to make. When one comes up, PaleoPAL gives the reason and asks you. A yes/no question opens in a panel beside your notebook and PaleoPAL waits for your answer; an offer for later, like the one below, ends its cells, and you can take it up with a new request (e.g. `@paleopal add a significance test`).
+
+![PaleoPAL suggests a significance test and waits for your answer.](images/using-vscode/suggest.png){fig-alt="A spectrum plot of LR04, followed by PaleoPAL's note that the peaks haven't been tested for significance and its offer to add a significance test."}
+
+For example, PaleoPAL:
+
+- **adds a step your analysis can't do without**, and says why: e.g. an unevenly spaced series is regridded before a method that needs even spacing.
+- **asks before adding a recommended step** you didn't mention, such as detrending.
+- **asks before adding a step you asked for but don't need**, such as regridding before Lomb-Scargle, which works on unevenly spaced data. If you have a reason (comparing two methods on the same preprocessing, say), answer yes, and PaleoPAL notes your choice in the cell.
+- **offers a significance test** after a spectrum, since peaks shouldn't be interpreted without one.
+- **asks for a wider range** when a slice of your record would leave too few points for an analysis.
+- **asks you to run a cell first** when the series your request builds on was created in a cell that hasn't been run yet.
+
+Your answers are recorded in the cells they affect, so you can find them later.
+
+## Chatting
+
+### Let's talk it through!
+
+Some questions are better discussed than answered in one go: "what other settings does this plot take?", "why Lomb-Scargle and not MTM?". Write a markdown cell starting with `@paleopal chat`, followed by your question, and click **Ask PaleoPAL**.
+
+A **PaleoPAL chat** panel opens beside your notebook, with the first answer. Continue the conversation there. PaleoPAL reads your whole notebook each time. Code it proposes is shown in the panel and isn't run.
+
+![The PaleoPAL chat panel.](images/using-vscode/chat.png){width=60% fig-alt="The PaleoPAL chat panel beside a notebook, with a question about customizing a plot and PaleoPAL's answer and proposed code."}
+
+When you reach a decision, PaleoPAL offers to add it to your notebook (**Yes, add it** / **Not yet**), or you can click **Add summary to notebook** at any time. Nothing is written to your notebook until you agree. PaleoPAL then adds a summary of the discussion (what you asked, what was decided and why), and the agreed code if any, right below your `@paleopal chat` cell.
+
+![The summary of a chat, added below the chat cell.](images/using-vscode/summary.png){fig-alt="A 'Summary of our discussion' markdown cell followed by the agreed code, below the chat request."}
+
+The conversation isn't kept once the panel closes: the summary is the record. If you close the panel without a summary, PaleoPAL asks whether to add one first.
+
+## Coverage: what PaleoPAL knows well
+
+Every request has two labels:
+
+- **How it's asked**: a request cell (`@paleopal …`), which gets cells in return, or a chat (`@paleopal chat …`), which gets a conversation.
+- **Its coverage**: **LinkedEarth-covered** when one of PaleoPAL's guides covers it, **LLM-only** when none does.
+
+**LinkedEarth-covered** requests follow a guide written with paleoclimate scientists, draw on code examples from LinkedEarth's tutorials and notebooks, and go through PaleoPAL's checks before you see them. In this version, the guides cover:
+
+- **spectral analysis** with Pyleoclim: slicing, detrending, regridding, standardizing, the spectrum (Lomb-Scargle, MTM, WWZ…) and its significance test;
+- **plots** of Pyleoclim objects: series, spectra, wavelets, summary plots and dashboards.
+
+**LLM-only** requests get an answer from the underlying AI model alone, and PaleoPAL says so:
+
+> None of my guides covers this request yet, so this answer comes from the underlying AI model only. It has had fewer checks than LinkedEarth workflows, so please check it before relying on it.
+
+This happens, for instance, for loading data, a pandas question, or an analysis PaleoPAL has no guide for yet. The answer may well be right, but check it more carefully. In a chat, each reply says whether it comes from PaleoPAL's guides and documentation or from the model alone.
+
+When only part of a request is covered, PaleoPAL does that part and tells you what it left out, rather than guessing:
+
+> I haven't done this part of your request, because my guide to spectral analysis doesn't cover it yet: … I'd rather tell you than guess. Everything below follows the guide.
+
+PaleoPAL checks its own code and quietly fixes what it can before you see it. When it can't, it shows the code anyway, with a warning starting "I'm still learning and can't get this right yet, but I'm learning!", and says what to look at.
+
+## Kernel access
+
+To give advice that fits your data, PaleoPAL needs a few facts that aren't in the code: whether a series is evenly spaced, its time units, how many points a slice leaves. It gets them from your notebook's running kernel.
+
+The first time, PaleoPAL explains what it will do:
+
+> I only run a small set of fixed, read-only checks. They read descriptions of your data, such as the time units, time axis, number of points and spacing of your series, and the versions of the packages I work with. The time axis stays on your local machine or server: my own checks use it, for example to count how many points a slice leaves, and it is never sent to the AI model. The checks read none of your measured values and leave nothing in your session. I never run any other code there, including code I write.
+
+Click **Continue**, then allow access when VS Code asks. To change your mind later, run **Jupyter: Manage Access To Jupyter Kernels** from the Command Palette (`Cmd+Shift+P` on Mac, `Ctrl+Shift+P` on Windows/Linux).
+
+In short:
+
+- the checks are a fixed, reviewed set, written by hand; PaleoPAL never runs code it writes in your kernel;
+- they read descriptions of your data, never its measured values;
+- the time axis stays on your computer (or your server) and is never sent to the AI model;
+- they leave nothing behind in your session.
+
+Without kernel access, PaleoPAL still works from the text of your cells, but it can't check your data: it may, for instance, suggest regridding a series that is already evenly spaced.
+
+## Tips
+
+- **Name the series** you mean when your notebook has several ("detrend `lr04`").
+- **One request per cell.** Each `@paleopal` cell gets its answer right below it, which keeps the notebook easy to follow.
+- **Run the cells PaleoPAL writes in order.** Each step continues from the previous step's result. To skip a recommended step, the explanation under it says what to change in the next cell.
+- **Change what you like.** PaleoPAL's cells are yours to edit or delete.
+- **If PaleoPAL seems to ignore your data**, run a code cell (the kernel may not have started in this window) and ask again.
+- **If something looks wrong**, start from a fresh VS Code window and kernel, and please [let us know](https://github.com/LinkedEarth/paleopal/issues).
