@@ -2,20 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.38">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Installing PaleoPAL with Docker – PaleoPAL</title>
+<title>Installing PaleoPAL – PaleoPAL</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -72,14 +75,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../getting-started/index.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-bba5ebae505b5c03f3f0d8040a416a6b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-cb61c712ca1a7fe70a83faed8e4da2d7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -112,11 +116,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link rel="stylesheet" href="../styles.css">
 </head>
 
-<body class="nav-sidebar floating nav-fixed quarto-light">
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="../index.html" class="navbar-brand navbar-brand-logo">
@@ -124,8 +128,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <img src="../figures/PaleoPal_rectangular_light.png" alt="PaleoPAL" class="navbar-logo dark-content">
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -161,15 +164,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../getting-started/docker.html">Installation</a></li><li class="breadcrumb-item"><a href="../getting-started/docker.html">Installing PaleoPAL with Docker</a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../getting-started/docker.html">Installation</a></li><li class="breadcrumb-item"><a href="../getting-started/docker.html">Installing PaleoPAL</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
   </nav>
@@ -177,7 +181,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
@@ -188,17 +192,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Installation</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Installation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../getting-started/docker.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Installing PaleoPAL with Docker</span></a>
+ <span class="menu-text">Installing PaleoPAL</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -209,23 +210,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
- <span class="menu-text">Advanced</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Advanced</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../getting-started/local-setup.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Local Development Setup</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../getting-started/updating-libraries.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Updating the Libraries</span></a>
   </div>
 </li>
       </ul>
@@ -234,13 +226,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Using PaleoPAL</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Using PaleoPAL</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../getting-started/using-paleopal-web.html" class="sidebar-item-text sidebar-link">
@@ -261,22 +250,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
   <li><a href="#prerequisites" id="toc-prerequisites" class="nav-link active" data-scroll-target="#prerequisites">Prerequisites</a></li>
   <li><a href="#system-requirements" id="toc-system-requirements" class="nav-link" data-scroll-target="#system-requirements">System Requirements</a></li>
   <li><a href="#quick-start" id="toc-quick-start" class="nav-link" data-scroll-target="#quick-start">Quick start</a></li>
+  <li><a href="#updating-paleopal" id="toc-updating-paleopal" class="nav-link" data-scroll-target="#updating-paleopal">Updating PaleoPAL</a></li>
+  <li><a href="#managing-paleopal" id="toc-managing-paleopal" class="nav-link" data-scroll-target="#managing-paleopal">Managing PaleoPAL</a></li>
+  <li><a href="#troubleshooting" id="toc-troubleshooting" class="nav-link" data-scroll-target="#troubleshooting">Troubleshooting</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../getting-started/docker.html">Installation</a></li><li class="breadcrumb-item"><a href="../getting-started/docker.html">Installing PaleoPAL with Docker</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../getting-started/docker.html">Installation</a></li><li class="breadcrumb-item"><a href="../getting-started/docker.html">Installing PaleoPAL</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">Installing PaleoPAL with Docker</h1>
+<h1 class="title">Installing PaleoPAL</h1>
 </div>
 
 
@@ -296,124 +288,143 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="prerequisites" class="level2">
 <h2 class="anchored" data-anchor-id="prerequisites">Prerequisites</h2>
 <ul>
-<li>Docker (or Docker Desktop). You can download and install Docker from <a href="https://www.docker.com/get-started">here</a>.</li>
-<li>Git (or GitHub Desktop). You can download and install GitHub Desktop from <a href="https://github.com/apps/desktop">here</a>.</li>
+<li><strong>Docker Desktop</strong> (or Docker Engine with Docker Compose). Download it <a href="https://www.docker.com/get-started">here</a>. PaleoPAL’s services run in Docker containers, so you don’t need to install their Python packages yourself.</li>
+<li><strong>Git</strong> or <strong>GitHub Desktop</strong>, to download PaleoPAL and keep it up to date. Download GitHub Desktop <a href="https://github.com/apps/desktop">here</a>.</li>
+<li><strong>VS Code</strong> with Microsoft’s <strong>Jupyter</strong> and <strong>Python</strong> extensions, to work with PaleoPAL in your notebooks. Download VS Code <a href="https://code.visualstudio.com/">here</a>.</li>
+<li><strong>A Python environment for your notebooks</strong>, with the packages you use for your science (e.g., Pyleoclim, PyLiPD). PaleoPAL writes code for this environment; it doesn’t install anything in it.</li>
+<li><strong>An API key</strong> from at least one AI model provider (OpenAI, Anthropic, Google or xAI), or a local model with Ollama.</li>
 </ul>
-<p>If you are not familiar with these tools, don’t worry! The following instructions will guide you through the installation process step by step. But if you would like to know more about how Docker and Git can help you with your research, check out these <a href="https://linked.earth/LeapFROGS/">resources</a>.</p>
+<p>If you are not familiar with these tools, don’t worry! The instructions below guide you step by step. To learn more about how Docker and Git can help your research, check out these <a href="https://linked.earth/LeapFROGS/">resources</a>.</p>
 </section>
 <section id="system-requirements" class="level2">
 <h2 class="anchored" data-anchor-id="system-requirements">System Requirements</h2>
 <ul>
-<li><strong>RAM</strong>: Minimum 4 GB, recommended 8 GB+</li>
-<li><strong>Disk space</strong>: 10 GB+ for Docker volumes and dependencies</li>
-<li><strong>API keys</strong>: At least one LLM provider key (OpenAI, Anthropic, Google, or xAI)</li>
+<li><strong>Memory</strong>: 8 GB available to Docker is recommended (Docker Desktop → Settings → Resources).</li>
+<li><strong>Disk space</strong>: about 15 GB free. The PaleoPAL images take about 10 GB, and building them needs some room on top of that.</li>
+<li><strong>Internet access</strong> for the first start, to download the images’ packages and the embedding model PaleoPAL uses to search its knowledge base.</li>
 </ul>
 </section>
 <section id="quick-start" class="level2">
 <h2 class="anchored" data-anchor-id="quick-start">Quick start</h2>
-<p><strong>1. Create a new environment</strong></p>
-<p>Although PaleoPAL can run in any environment (preferably the one where all you science toolboxes are installed), this guide will setup the libraries that power PaleoPAL. The installation requires specific Python packages and versions, so we recommend creating a new environment when installing or updating the libraries. You can use any environment manager you prefer, such as <code>conda</code>, <code>venv</code>, or <code>pipenv</code>. The following instructions use <code>conda</code> as an example.</p>
-<div class="callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Warning
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>The indexing code requires <strong>Python 3.11</strong>. If you are using a different version of Python, you may encounter errors when indexing the libraries.</p>
-</div>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> create <span class="at">-n</span> paleopal python=3.11</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate paleopal</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><strong>2. Clone the PaleoPAL repository</strong></p>
-<p>The repository contains all the code and resources needed to install and run PaleoPAL. You can clone it using Git by running the following command, use GitHub Desktop, or download the ZIP file from the <a href="https://github.com/LinkedEarth/paleopal">GitHub repository</a></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/LinkedEarth/PaleoPAL.git</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> PaleoPAL</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><strong>3. Create the environment file</strong></p>
-<p>This file will store all your LLM provider API keys:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> backend/env.example backend/.env</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><strong>4. Add your API keys</strong></p>
-<p>You need to add you API keys to the <code>backend/.env</code> file you have just created. You can do so with any text editor.</p>
-<pre><code># Edit backend/.env with your API keys:
-# OPENAI_API_KEY=your_key_here
-# ANTHROPIC_API_KEY=your_key_here
-# GOOGLE_API_KEY=your_key_here
-# XAI_API_KEY=your_key_here</code></pre>
-<p>Instructions on how to obtain API keys vary by providers:<br>
-- OPEN AI API key can be obtained from the <a href="https://platform.openai.com/">OpenAI Platform</a>.<br>
-- ANTHROPIC API key can be obtained from the <a href="https://console.anthropic.com/">Anthropic Platform</a>.<br>
-- GOOGLE API key can be obtained from the <a href="https://console.cloud.google.com/">Google Cloud Console</a>.<br>
-- XAI API key can be obtained from the <a href="https://x.ai/">XAI Platform</a>.</p>
-<p><strong>5. Start all services</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> compose up <span class="at">-d</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Using <code>-d</code> (or <code>--detach</code>) runs your containers in the background, allowing you to continue using the terminal while the services are running. If you need to have access to the logs for troubleshooting, you can run the command without <code>-d</code> to see the logs in real time. You can also use <code>docker compose logs -f</code> to follow the logs after starting the services in detached mode.</p>
-<p><strong>6. Access the application</strong></p>
-<p>Once running, the services are available at:</p>
+<p><strong>1. Get PaleoPAL</strong></p>
+<p>The repository contains everything needed to run PaleoPAL, including its knowledge base. Clone it with Git, as below, or with GitHub Desktop (File → Clone repository → <code>LinkedEarth/paleopal</code>).</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/LinkedEarth/PaleoPAL.git</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> PaleoPAL</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Keeping a clone (rather than downloading a ZIP file) makes <a href="#updating-paleopal">updating</a> a one-line command.</p>
+<p><strong>2. Create your settings file</strong></p>
+<p>This file stores your API keys. It stays on your computer: Git ignores it, so it is never shared.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> backend/env.example backend/.env</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Note that the example file is called <code>env.example</code>, without a leading dot, and your copy is <code>.env</code>, with one.</p>
+<p><strong>3. Add your API keys</strong></p>
+<p>Open <code>backend/.env</code> in any text editor and paste your key(s) after the <code>=</code> sign of the matching line. One provider is enough.</p>
+<pre><code>OPENAI_API_KEY=your_key_here
+ANTHROPIC_API_KEY=your_key_here
+GOOGLE_API_KEY=your_key_here
+XAI_API_KEY=your_key_here</code></pre>
+<p>Where to get a key:</p>
+<ul>
+<li>OpenAI: the <a href="https://platform.openai.com/">OpenAI Platform</a></li>
+<li>Anthropic: the <a href="https://console.anthropic.com/">Anthropic Console</a></li>
+<li>Google: <a href="https://aistudio.google.com/">Google AI Studio</a></li>
+<li>xAI: the <a href="https://console.x.ai/">xAI Console</a></li>
+</ul>
+<p>Leave the other lines of the file as they are.</p>
+<p><strong>4. Start PaleoPAL</strong></p>
+<p>Make sure Docker Desktop is running, then, from the <code>PaleoPAL</code> folder:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> compose up <span class="at">-d</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The first time, Docker builds PaleoPAL’s images, which takes about 5 minutes (longer on a slow connection). Later starts take seconds. The <code>-d</code> runs PaleoPAL in the background, so you can close the terminal; PaleoPAL keeps running, and restarts with Docker Desktop.</p>
+<p>This starts three services:</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
 <th>Service</th>
-<th>URL</th>
+<th>What it does</th>
+<th>Address</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Frontend</td>
-<td><a href="http://localhost:3000" class="uri">http://localhost:3000</a></td>
-</tr>
-<tr class="even">
-<td>Backend API</td>
+<td>Backend</td>
+<td>PaleoPAL itself; the VS Code extension talks to it</td>
 <td><a href="http://localhost:8000" class="uri">http://localhost:8000</a></td>
 </tr>
-<tr class="odd">
-<td>Qdrant Dashboard</td>
+<tr class="even">
+<td>Qdrant</td>
+<td>The database holding PaleoPAL’s knowledge base</td>
 <td><a href="http://localhost:6333/dashboard" class="uri">http://localhost:6333/dashboard</a></td>
+</tr>
+<tr class="odd">
+<td>Execution service</td>
+<td>Runs code for the web interface; not used from VS Code</td>
+<td><a href="http://localhost:8001" class="uri">http://localhost:8001</a></td>
 </tr>
 </tbody>
 </table>
-<p>To make sure that everything is running correctly, check the status of each service. The frontend will allow you to interact with PaleoPAL, the backend API will handle requests from the frontend, and Qdrant is the vector database that stores the knowledge base. Right now, it should be empty. We will be populating it in the next step.</p>
-<p><strong>7. Populating the knowledge base</strong></p>
-<p>The first time you are using PaleoPAL, you need to populate the knowledge base with relevant data.</p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Note
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Although you may theoretically use any notebook, code base and documentation to populate the knowledge base, it is recommended to use the provided resources for best results. We cannot guarantee the accuracy of results when using resources not indexed in the knowledge base.</p>
-</div>
-</div>
-<p>The first step in this process is to install the Python dependencies required to index the libraries. You can do this by running the following command:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install <span class="at">-r</span> backend/requirements.txt   </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> backend/libraries</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> index_everything.sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>This indexes the libraries and documentation that power PaleoPAL. The indexing process may take a few minutes, depending on your system and internet connection. Once the indexing is complete, you can start using PaleoPAL to assist with your paleoclimate research. You can also create the libraries one by one by running the commands in the index_everything.sh script. This is useful if you want to index only specific libraries or if you encounter errors during the indexing process. You can find the commands in the <code>backend/libraries/index_everything.sh</code> file. For example, to only index the spaqrl library, you can run the following command:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> sparql_library/index_queries.py <span class="at">--queries-dir</span> sparql_library/queries</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>We have strived to make the indexing process as general as possible so you can index your own libraries and documentation. However, we recommend that you follow the documentation and notebook structure used by other LinkedEarth projects. If you want to get an idea of what PaleoPAL uses, check out the <code>libraries</code> folder in the GitHub repository.</p>
-<p>Once you have indexed the libraries, make sure that the Qdrant Dashboard is populated. You are ready to start <a href="using-paleopal.qmd">using PaleoPAL</a>!</p>
-<div class="callout callout-style-default callout-important callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Important
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Make sure you run this step! The libraries are what makes PaleoPAL a powerful tool for paleoclimate research. Without them, PaleoPAL will not be able to provide accurate and contextually relevant responses. At least, it won’t be better than a generic LLM. You can always re-index the libraries later if you want to <a href="../getting-started/updating-libraries.html">update them</a> or add new ones.</p>
-</div>
-</div>
-<p>We will update the libraries regularly to include new notebooks, code, and documentation. You can follow the instructions in the <a href="../getting-started/updating-libraries.html">Updating Libraries</a> guide to keep your local installation up to date.</p>
-<p><strong>8. Recommended next steps</strong></p>
-<p>You can start using PaleoPAL using the frontend interface. However, one of the most powerful features of PaleoPAL is its ability to work with you in a Jupyter Notebook through a VS Code extension. You can find instructions for installing the extension <a href="../getting-started/vscode-extension.html">here</a>.</p>
+<p><strong>5. Check that it’s running</strong></p>
+<p>On its first start, the backend builds its knowledge base from files in the repository. This takes about 15 seconds and needs no API key. To watch it:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> compose logs <span class="at">-f</span> backend</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Look for lines like <code>Built the clean_examples collection</code>. On later starts you’ll see <code>Up to date, nothing to rebuild</code> instead. Press <code>Ctrl+C</code> to stop watching; PaleoPAL keeps running.</p>
+<p>You can also open <a href="http://localhost:8000/api/health" class="uri">http://localhost:8000/api/health</a> in your browser: it should say <code>"status":"healthy"</code>. And <code>docker compose ps</code> lists the three services, each <code>healthy</code>.</p>
+<p><strong>6. Install the VS Code extension</strong></p>
+<p>You’re ready to <a href="../getting-started/vscode-extension.html">install the VS Code extension</a> and start working with PaleoPAL in your notebooks.</p>
+</section>
+<section id="updating-paleopal" class="level2">
+<h2 class="anchored" data-anchor-id="updating-paleopal">Updating PaleoPAL</h2>
+<p>We update PaleoPAL regularly: new guides, more code examples, fixes. To get the latest version, from the <code>PaleoPAL</code> folder:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> pull</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> compose up <span class="at">-d</span> <span class="at">--build</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>(In GitHub Desktop, use <strong>Fetch origin</strong>, then <strong>Pull origin</strong>, then run the second line.)</p>
+<p>The <code>--build</code> rebuilds the images with the new code. If the knowledge base changed, the backend rebuilds it on its own when it starts, again in about 15 seconds; you don’t need to delete or re-index anything. Your settings file (<code>backend/.env</code>) is kept.</p>
+<p>Updates may also bring a new version of the VS Code extension; see <a href="../getting-started/vscode-extension.html">VS Code Extension</a> to install it.</p>
+</section>
+<section id="managing-paleopal" class="level2">
+<h2 class="anchored" data-anchor-id="managing-paleopal">Managing PaleoPAL</h2>
+<p>Run these from the <code>PaleoPAL</code> folder.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>To…</th>
+<th>Run</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Stop PaleoPAL</td>
+<td><code>docker compose down</code></td>
+</tr>
+<tr class="even">
+<td>Start it again</td>
+<td><code>docker compose up -d</code></td>
+</tr>
+<tr class="odd">
+<td>See whether it’s running</td>
+<td><code>docker compose ps</code></td>
+</tr>
+<tr class="even">
+<td>Follow the backend’s log</td>
+<td><code>docker compose logs -f backend</code></td>
+</tr>
+<tr class="odd">
+<td>Restart the backend</td>
+<td><code>docker compose restart backend</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>docker compose down</code> stops the services but keeps their data (the knowledge base, and PaleoPAL’s own records). Don’t add <code>-v</code> to it unless you want to delete that data; PaleoPAL would rebuild the knowledge base on the next start.</p>
+</section>
+<section id="troubleshooting" class="level2">
+<h2 class="anchored" data-anchor-id="troubleshooting">Troubleshooting</h2>
+<p><strong>“Cannot connect to the Docker daemon” or “docker: command not found”</strong>: Docker Desktop isn’t running, or isn’t installed. Start Docker Desktop and wait until it says it’s running.</p>
+<p><strong>The extension says “fetch failed”</strong>: the extension can’t reach PaleoPAL.</p>
+<ul>
+<li>Check that PaleoPAL is running: <code>docker compose ps</code>, or open <a href="http://localhost:8000/api/health" class="uri">http://localhost:8000/api/health</a>.</li>
+<li>Check the extension’s backend address: it should be <code>http://localhost:8000/api</code> (the default). A folder you open in VS Code can override it in its own <code>.vscode/settings.json</code>; look there if you changed the setting and it seems to have no effect.</li>
+</ul>
+<p><strong>PaleoPAL doesn’t seem to know about the data in my notebook</strong>: PaleoPAL can only read your notebook’s session once the kernel has been started in the current VS Code window. Run a cell first, especially after “Developer: Reload Window”. The first time, VS Code asks you to allow the PaleoPAL extension to access the kernel; see <a href="../getting-started/using-paleopal-vscode.html">Using PaleoPAL in VS Code</a> for what it reads.</p>
+<p><strong>“port is already allocated”</strong>: another program uses one of PaleoPAL’s ports (8000, 8001, 6333 or 6334). Stop that program, or change the first number of the port in <code>docker-compose.yml</code> (e.g.&nbsp;<code>"8010:8000"</code>). If you change the backend’s port, change the extension’s backend address to match (<code>http://localhost:8010/api</code>).</p>
+<p><strong>The build stops with “no space left on device”</strong>: Docker has run out of disk space. <code>docker system df</code> shows what Docker is using. Old images and build cache can be removed with <code>docker image prune</code> and <code>docker builder prune</code>; check what they list before confirming.</p>
+<p><strong>A service keeps restarting, or the build is very slow</strong>: give Docker more memory (Docker Desktop → Settings → Resources → Memory, 8 GB recommended).</p>
+<p><strong>The log says “Couldn’t build the … collection”</strong>: the backend starts anyway, but PaleoPAL will have fewer examples to draw on. Restart the backend (<code>docker compose restart backend</code>) to try again. If the message comes back, please <a href="https://github.com/LinkedEarth/paleopal/issues">open an issue</a> and include the message.</p>
 
 
 </section>
@@ -497,7 +508,8 @@ Important
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -506,8 +518,69 @@ Important
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -521,6 +594,7 @@ Important
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -683,44 +757,54 @@ Important
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -819,7 +903,10 @@ Important
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="../getting-started/index.html" class="pagination-link" aria-label="Getting Started">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Getting Started</span>
