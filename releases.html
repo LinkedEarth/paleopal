@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Release notes – PaleoPAL</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-cb61c712ca1a7fe70a83faed8e4da2d7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./figures/PaleoPal_rectangular_light.png" alt="PaleoPAL" class="navbar-logo light-content">
+    <img src="./figures/PaleoPal_rectangular_light.png" alt="PaleoPAL" class="navbar-logo dark-content">
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./getting-started/index.html"> 
+<span class="menu-text">Getting Started</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./tutorials/index.html"> 
+<span class="menu-text">Tutorials</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./evaluation/index.html"> 
+<span class="menu-text">Evaluation</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./gallery/index.html"> 
+<span class="menu-text">Gallery</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./faq/index.html"> 
+<span class="menu-text">FAQ</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./releases.html" aria-current="page"> 
+<span class="menu-text">Release notes</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/LinkedEarth/PaleoPAL"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#v2.0.0-december-2026" id="toc-v2.0.0-december-2026" class="nav-link active" data-scroll-target="#v2.0.0-december-2026">v2.0.0 (December 2026)</a></li>
+  <li><a href="#v1.0.0-march-2026" id="toc-v1.0.0-march-2026" class="nav-link" data-scroll-target="#v1.0.0-march-2026">v1.0.0 (March 2026)</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Release notes</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="v2.0.0-december-2026" class="level2">
+<h2 class="anchored" data-anchor-id="v2.0.0-december-2026">v2.0.0 (December 2026)</h2>
+<p>PaleoPAL 2.0 is a redesign. PaleoPAL now works with you in your Jupyter notebook, in VS Code, and follows guides written by paleoclimate scientists for the steps of an analysis, rather than relying on similar examples alone. See <a href="./getting-started/philosophy.html">The philosophy behind PaleoPAL</a> for the ideas behind it.</p>
+<section id="highlights" class="level3">
+<h3 class="anchored" data-anchor-id="highlights">Highlights</h3>
+<ul>
+<li><strong>Guides for spectral analysis and visualization.</strong> For a spectral analysis, PaleoPAL knows which steps are required, recommended or optional (slicing, detrending, regridding, standardizing, the spectrum and its significance test), the order they must come in, and which methods suit your data. The visualization guide plots each Pyleoclim object with its own plotting method.</li>
+<li><strong>Builds on your notebook.</strong> PaleoPAL reads your notebook, including the code you wrote yourself, and adds only what’s missing: a whole workflow, one step, or the next step.</li>
+<li><strong>Every step explained.</strong> Each step comes as an explanation and its code. Under each explanation, <em>Parameters</em> quotes the Pyleoclim documentation for the settings, for your Pyleoclim version, and <em>Sources</em> quotes the guide and links to the code examples PaleoPAL was shown.</li>
+<li><strong>Your choices stay yours.</strong> PaleoPAL adds a step your analysis can’t do without, and says why; it asks before adding a recommended step or one you asked for but don’t need, and records your answer in the notebook.</li>
+<li><strong>Chat.</strong> <code>@paleopal chat</code> opens a conversation beside your notebook. When you agree on something, PaleoPAL adds a summary of the discussion, and the agreed code, to your notebook.</li>
+<li><strong>Facts about your data.</strong> With your permission, PaleoPAL reads descriptions of the data in your notebook session (time units, spacing, number of points), never its measured values. It uses them to choose a method for evenly spaced records, to skip unneeded regridding, and to stop a slice that leaves too few points.</li>
+<li><strong>Plots where they belong.</strong> A plot goes right after the cell that creates what it shows, even when you ask for it later.</li>
+<li><strong>Checks and openness.</strong> PaleoPAL checks its own code before you see it and repairs its mistakes quietly. It signs every cell it writes, and tells you when an answer comes from the AI model alone, with fewer checks.</li>
+<li><strong>New code examples.</strong> A catalog of code examples from LinkedEarth’s tutorials and PaleoBooks, one notebook cell at a time, each linked to its notebook and section.</li>
+<li><strong>Documentation.</strong> New pages on <a href="./getting-started/docker.html">installing</a> and <a href="./getting-started/using-paleopal-vscode.html">using PaleoPAL in VS Code</a>, <a href="./tutorials/index.html">tutorials</a> built from real sessions, and these release notes.</li>
+</ul>
+</section>
+<section id="changes-from-v1.0.0" class="level3">
+<h3 class="anchored" data-anchor-id="changes-from-v1.0.0">Changes from v1.0.0</h3>
+<ul>
+<li><strong>VS Code is the main interface.</strong> The web interface is being reworked and isn’t covered in this release.</li>
+<li><strong>One request, one front door.</strong> Write <code>@paleopal</code> followed by your request in a markdown cell, then click <strong>Ask PaleoPAL</strong>; PaleoPAL decides which guide applies. Requests written for v1.0.0 (<code>@agent code</code>, <code>@agent chat</code>…) still work.</li>
+<li><strong>Nothing runs on its own.</strong> PaleoPAL adds cells; you decide what to run. One undo removes everything it just added.</li>
+<li><strong>Simpler installation.</strong> One <code>docker compose up -d</code> starts everything, on the standard ports (8000, 8001, 6333). The knowledge base builds itself on the first start, and rebuilds itself when an update changes it: there is no indexing step.</li>
+<li><strong>The knowledge base was rebuilt.</strong> Duplicate notebooks were removed, and the research-paper library is no longer used.</li>
+</ul>
+</section>
+<section id="upgrading-from-v1.0.0" class="level3">
+<h3 class="anchored" data-anchor-id="upgrading-from-v1.0.0">Upgrading from v1.0.0</h3>
+<ol type="1">
+<li>From the <code>PaleoPAL</code> folder, stop the old version: <code>docker compose down</code>.</li>
+<li>Get the new version: <code>git pull</code>.</li>
+<li>If you don’t have a settings file yet, create it and add your API keys: <code>cp backend/env.example backend/.env</code> (see <a href="./getting-started/docker.html">Installing PaleoPAL</a>).</li>
+<li>Start PaleoPAL: <code>docker compose up -d --build</code>.</li>
+<li>Install the latest VS Code extension (<code>vscode-extension/paleopal-vscode-extension-0.1.14.vsix</code>; see <a href="./getting-started/vscode-extension.html">VS Code Extension</a>). If you changed the extension’s backend address for v1.0.0, set it back to <code>http://localhost:8000/api</code>.</li>
+</ol>
+<p>The v1.0.0 knowledge base volumes are no longer used. <code>docker volume ls</code> lists them; you can remove them with <code>docker volume rm</code> once you’ve checked their names.</p>
+</section>
+<section id="known-limitations" class="level3">
+<h3 class="anchored" data-anchor-id="known-limitations">Known limitations</h3>
+<ul>
+<li><strong>Guides cover spectral analysis and visualization only.</strong> Other requests, including loading data (LiPD files, the LiPDGraph, NOAA and PANGAEA), wavelet and coherence analysis, get an answer from the AI model alone, marked as such.</li>
+<li><strong>PaleoPAL can’t edit your existing cells yet.</strong> When a required step belongs before code you’ve already run, it starts a new chain from your series, or explains what to change.</li>
+<li><strong>The kernel must be started in the current VS Code window</strong> (run a code cell) before PaleoPAL can read facts about your data.</li>
+<li><strong>The VS Code extension isn’t in the Marketplace yet</strong>; install it from the repository.</li>
+</ul>
+<p><strong>Full changelog:</strong> <a href="https://github.com/LinkedEarth/PaleoPAL/compare/v1.0.0...v2.0.0" class="uri">https://github.com/LinkedEarth/PaleoPAL/compare/v1.0.0...v2.0.0</a></p>
+</section>
+</section>
+<section id="v1.0.0-march-2026" class="level2">
+<h2 class="anchored" data-anchor-id="v1.0.0-march-2026">v1.0.0 (March 2026)</h2>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>These notes describe the earlier, web-based design of PaleoPAL. Some of the components and commands they mention no longer exist.</p>
+</div>
+</div>
+<p>We’re excited to announce the first official release of PaleoPal! This major release introduces a completely rewritten execution system with significant improvements to reliability, performance, and user experience.</p>
+<section id="major-features" class="level3">
+<h3 class="anchored" data-anchor-id="major-features">Major Features</h3>
+<section id="plot-visualization-support" class="level4">
+<h4 class="anchored" data-anchor-id="plot-visualization-support">Plot Visualization Support</h4>
+<ul>
+<li><strong>Automatic Plot Capture</strong>: Matplotlib figures are automatically captured during code execution</li>
+<li><strong>Interactive Plot Display</strong>: Click to view plots in full-screen modal</li>
+<li><strong>PNG Export</strong>: High-quality plot export with proper naming convention</li>
+<li><strong>Memory Management</strong>: Automatic figure cleanup prevents memory leaks</li>
+</ul>
+</section>
+<section id="new-isolated-execution-service" class="level4">
+<h4 class="anchored" data-anchor-id="new-isolated-execution-service">New Isolated Execution Service</h4>
+<ul>
+<li><strong>Container-based Execution</strong>: Safe, isolated code execution environment</li>
+<li><strong>State Persistence</strong>: SQLite-based conversation state management</li>
+<li><strong>Real-time Updates</strong>: WebSocket-based execution progress tracking</li>
+<li><strong>Robust Error Handling</strong>: Comprehensive error recovery and reporting</li>
+</ul>
+</section>
+<section id="enhanced-user-experience" class="level4">
+<h4 class="anchored" data-anchor-id="enhanced-user-experience">Enhanced User Experience</h4>
+<ul>
+<li><strong>Faster Execution</strong>: 60%+ reduction in execution overhead</li>
+<li><strong>Better Error Messages</strong>: Clear, actionable error reporting</li>
+<li><strong>Improved UI</strong>: Enhanced frontend components for better visualization</li>
+<li><strong>Real-time Feedback</strong>: Live execution progress and status updates</li>
+</ul>
+</section>
+</section>
+<section id="technical-improvements" class="level3">
+<h3 class="anchored" data-anchor-id="technical-improvements">Technical Improvements</h3>
+<section id="architecture-overhaul" class="level4">
+<h4 class="anchored" data-anchor-id="architecture-overhaul">Architecture Overhaul</h4>
+<ul>
+<li><strong>Simplified Design</strong>: Replaced complex multiprocessing with clean, maintainable architecture</li>
+<li><strong>HTTP API</strong>: FastAPI-based execution service with proper REST endpoints</li>
+<li><strong>Service Isolation</strong>: Clear separation of concerns between execution and application logic</li>
+<li><strong>Docker Integration</strong>: Containerized execution service for deployment flexibility</li>
+</ul>
+</section>
+<section id="performance-optimizations" class="level4">
+<h4 class="anchored" data-anchor-id="performance-optimizations">Performance Optimizations</h4>
+<ul>
+<li><strong>Eliminated Hanging Processes</strong>: No more blocked executions or broken pipes</li>
+<li><strong>Reduced Memory Usage</strong>: Efficient variable state management</li>
+<li><strong>Faster Startup</strong>: Simplified service initialization</li>
+<li><strong>Better Resource Cleanup</strong>: Automatic cleanup of plots and temporary files</li>
+</ul>
+</section>
+<section id="reliability-enhancements" class="level4">
+<h4 class="anchored" data-anchor-id="reliability-enhancements">Reliability Enhancements</h4>
+<ul>
+<li><strong>Timeout Management</strong>: Configurable execution timeouts with proper handling</li>
+<li><strong>Error Recovery</strong>: Robust error handling at every level</li>
+<li><strong>State Consistency</strong>: Reliable conversation state persistence</li>
+<li><strong>Comprehensive Logging</strong>: Detailed logging for debugging and monitoring</li>
+</ul>
+</section>
+</section>
+<section id="bug-fixes" class="level3">
+<h3 class="anchored" data-anchor-id="bug-fixes">Bug Fixes</h3>
+<section id="critical-fixes" class="level4">
+<h4 class="anchored" data-anchor-id="critical-fixes">Critical Fixes</h4>
+<ul>
+<li><strong>Fixed ‘coroutine’ object error</strong>: Resolved async/sync execution handling issues</li>
+<li><strong>JSON Serialization</strong>: Fixed PyLeoClim object serialization errors</li>
+<li><strong>Variable State</strong>: Resolved undefined variable issues in execution context</li>
+<li><strong>Process Hanging</strong>: Eliminated hanging processes and broken pipes</li>
+</ul>
+</section>
+<section id="uiux-fixes" class="level4">
+<h4 class="anchored" data-anchor-id="uiux-fixes">UI/UX Fixes</h4>
+<ul>
+<li><strong>Plot Display</strong>: Fixed missing plot visualization in frontend</li>
+<li><strong>Error Messages</strong>: Improved error message display and formatting</li>
+<li><strong>Execution Status</strong>: Fixed execution progress tracking and updates</li>
+<li><strong>Variable Display</strong>: Enhanced variable state visualization</li>
+</ul>
+</section>
+</section>
+<section id="backward-compatibility" class="level3">
+<h3 class="anchored" data-anchor-id="backward-compatibility">Backward Compatibility</h3>
+<ul>
+<li><strong>API Compatibility</strong>: All existing API interfaces maintained</li>
+<li><strong>Agent Workflows</strong>: Compatible with all existing agent workflows</li>
+<li><strong>Frontend Components</strong>: No breaking changes to UI components</li>
+<li><strong>Configuration</strong>: Existing configuration files continue to work</li>
+</ul>
+</section>
+<section id="new-components" class="level3">
+<h3 class="anchored" data-anchor-id="new-components">New Components</h3>
+<section id="backend-services" class="level4">
+<h4 class="anchored" data-anchor-id="backend-services">Backend Services</h4>
+<ul>
+<li><code>AsyncExecutionService</code>: Clean HTTP client for execution requests</li>
+<li><code>ExecutionClient</code>: Unified interface with backward compatibility</li>
+<li><code>SimpleExecutionService</code>: Direct code execution with namespace isolation</li>
+</ul>
+</section>
+<section id="infrastructure" class="level4">
+<h4 class="anchored" data-anchor-id="infrastructure">Infrastructure</h4>
+<ul>
+<li><code>isolated_execution_service/</code>: Containerized execution environment</li>
+<li><code>ISOLATED_EXECUTION_GUIDE.md</code>: Comprehensive setup and usage guide</li>
+<li>Docker configuration for isolated execution</li>
+</ul>
+</section>
+<section id="frontend-enhancements" class="level4">
+<h4 class="anchored" data-anchor-id="frontend-enhancements">Frontend Enhancements</h4>
+<ul>
+<li>Enhanced <code>ExecutionResultsDisplay</code> with plot support</li>
+<li>Improved error handling and display components</li>
+<li>Better variable state visualization</li>
+</ul>
+</section>
+</section>
+<section id="getting-started" class="level3">
+<h3 class="anchored" data-anchor-id="getting-started">Getting Started</h3>
+<section id="quick-start" class="level4">
+<h4 class="anchored" data-anchor-id="quick-start">Quick Start</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Clone the repository</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/LinkedEarth/paleopal.git</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> paleopal</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Start PaleoPal with the new execution service</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">./start-paleopal.sh</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="with-docker" class="level4">
+<h4 class="anchored" data-anchor-id="with-docker">With Docker</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Using docker-compose (recommended)</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">docker-compose</span> up <span class="at">-d</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Or run components separately</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="ex">docker-compose</span> up <span class="at">-d</span> execution-service</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="ex">docker-compose</span> up <span class="at">-d</span> backend</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="ex">docker-compose</span> up <span class="at">-d</span> frontend</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="performance-metrics" class="level3">
+<h3 class="anchored" data-anchor-id="performance-metrics">Performance Metrics</h3>
+<ul>
+<li><strong>Execution Speed</strong>: 60%+ faster than previous version</li>
+<li><strong>Memory Usage</strong>: 40% reduction in memory footprint</li>
+<li><strong>Startup Time</strong>: 50% faster service initialization</li>
+<li><strong>Error Rate</strong>: 90% reduction in execution failures</li>
+</ul>
+</section>
+<section id="whats-next" class="level3">
+<h3 class="anchored" data-anchor-id="whats-next">What’s Next</h3>
+<section id="planned-features" class="level4">
+<h4 class="anchored" data-anchor-id="planned-features">Planned Features</h4>
+<ul>
+<li><strong>Enhanced Plot Types</strong>: Support for interactive plots and animations</li>
+<li><strong>Code Collaboration</strong>: Multi-user code editing and sharing</li>
+<li><strong>Advanced Debugging</strong>: Step-through debugging and variable inspection</li>
+<li><strong>Performance Monitoring</strong>: Real-time execution metrics and profiling</li>
+</ul>
+</section>
+<section id="upcoming-improvements" class="level4">
+<h4 class="anchored" data-anchor-id="upcoming-improvements">Upcoming Improvements</h4>
+<ul>
+<li><strong>Notebook Export</strong>: Enhanced Jupyter notebook export with plots</li>
+<li><strong>Code Templates</strong>: Pre-built templates for common analysis workflows</li>
+<li><strong>Data Visualization</strong>: Advanced charting and visualization tools</li>
+<li><strong>API Extensions</strong>: Extended REST API for programmatic access</li>
+</ul>
+</section>
+</section>
+<section id="acknowledgments" class="level3">
+<h3 class="anchored" data-anchor-id="acknowledgments">Acknowledgments</h3>
+<p>This release represents a significant milestone in PaleoPal’s development. Special thanks to the paleoclimate research community for their feedback and contributions that made this release possible.</p>
+</section>
+<section id="support" class="level3">
+<h3 class="anchored" data-anchor-id="support">Support</h3>
+<ul>
+<li><strong>Documentation</strong>: <a href="https://github.com/LinkedEarth/paleopal/docs">PaleoPal Documentation</a></li>
+<li><strong>Issues</strong>: <a href="https://github.com/LinkedEarth/paleopal/issues">GitHub Issues</a></li>
+<li><strong>Discussions</strong>: <a href="https://github.com/LinkedEarth/paleopal/discussions">GitHub Discussions</a></li>
+</ul>
+<hr>
+<p><strong>Full Changelog</strong>: https://github.com/LinkedEarth/paleopal/compare/v0.9.0…v1.0.0</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
