@@ -1,0 +1,57 @@
+<%
+const groups = [['science', 'Science', 'All topics'], ['paleopal', 'PaleoPAL', 'All functions'], ['software', 'Software', 'All software']];
+const slug = v => v.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+%>
+<div class="tutorial-filters" role="group" aria-label="Filter tutorials">
+<% for (const [key, label, all] of groups) { const vals = [...new Set(items.flatMap(i => i[key] || []))].sort(); %>
+<div>
+<label for="tutorial-<%= key %>"><%= label %></label>
+<select id="tutorial-<%= key %>" data-group="<%= key %>">
+<option value=""><%= all %></option>
+<% for (const v of vals) { %><option value="<%= slug(v) %>"><%= v %></option><% } %>
+</select>
+</div>
+<% } %>
+<button id="tutorial-clear" type="button" class="btn btn-outline-secondary">Clear filters</button>
+</div>
+<p id="tutorial-count" class="tutorial-count" aria-live="polite"></p>
+<div class="grid tutorial-cards">
+<% for (const item of items) { %>
+<div class="g-col-12 g-col-md-6 tutorial-card"<% for (const [key] of groups) { %> data-<%= key %>="<%= (item[key] || []).map(slug).join(' ') %>"<% } %>>
+<div class="card">
+<div class="card-body">
+<h3><%= item.title %></h3>
+<p><%= item.description %></p>
+<div class="tutorial-tags"><% for (const [key] of groups) for (const t of (item[key] || [])) { %><span><%= t %></span><% } %></div>
+<div class="text-center"><a href="<%- item.path %>" class="btn btn-primary">Open tutorial</a></div>
+</div>
+</div>
+</div>
+<% } %>
+</div>
+<p id="tutorial-empty" hidden>No tutorials match those filters. Try changing or clearing a filter.</p>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const filters = [...document.querySelectorAll(".tutorial-filters select")];
+  const cards = [...document.querySelectorAll(".tutorial-card")];
+  const count = document.getElementById("tutorial-count");
+  const empty = document.getElementById("tutorial-empty");
+  function update() {
+    let shown = 0;
+    for (const card of cards) {
+      const ok = filters.every(s => !s.value || card.dataset[s.dataset.group].split(" ").includes(s.value));
+      card.hidden = !ok;
+      if (ok) shown++;
+    }
+    count.textContent = shown + (shown === 1 ? " tutorial" : " tutorials") + " shown";
+    empty.hidden = shown !== 0;
+  }
+  filters.forEach(s => s.addEventListener("change", update));
+  document.getElementById("tutorial-clear").addEventListener("click", () => {
+    filters.forEach(s => { s.value = ""; });
+    update();
+    filters[0].focus();
+  });
+  update();
+});
+</script>

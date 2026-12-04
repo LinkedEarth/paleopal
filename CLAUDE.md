@@ -812,6 +812,19 @@ collection when the fingerprint of its sources (and the embedding model's name) 
 recorded in `data/index_fingerprints.json`, so `git pull` + `docker compose up -d --build` brings in a new
 catalog. Tried on Deborah's stack: one rebuild for the unrecorded collections, then "Up to date, nothing to
 rebuild" on restart and after a code-only rebuild.
+**Filed 2026-12-03 (found while making the LR04 tutorial, #17):** #46, hide "Ask PaleoPAL" when the
+backend isn't running (a request sent with Docker off just hangs); #47, chat summary code gets
+`# Written by PaleoPAL` twice (the model copies it, `chat_session.py` adds it again; fixed by hand in
+the tutorial).
+**Tutorials (#17, 2026-12-03):** each tutorial is a real notebook session by Deborah, rendered by Quarto
+without running it (PaleoPAL can't run when the docs are built). Cards in ThePond's layout
+(`docs/tutorials/tutorials.ejs`, no sidebar), filtered by three tag groups: science (one per guide, e.g. Spectral analysis,
+Visualization; Deborah), PaleoPAL function (Workflow, Next step, Questions, Chat, Data checks, LLM-only)
+and software.
+`docs/scripts/publish_tutorial.py <notebook> <name>` copies the notebook in with its card from
+`docs/tutorials/meta/<name>.yml`; title = the notebook's `#` line; requests, PaleoPAL's cells (orange
+bar) and tutorial notes are styled, with a legend. Starters (download only) in `docs/tutorials/_starters/` (a `_` folder, so Quarto copies it without rendering it).
+Next: Deborah's MTM notebook (Next step, Questions).
 **Order (Deborah, 2026-11-05):** chat v1 → kernel reads (and maybe the corpus) → visualization guide
 → data loading. Editing a step: remind Deborah when we get there.
 **Chatbot / explanation (planned, never built):** a conversational mode
