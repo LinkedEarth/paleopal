@@ -12,7 +12,9 @@ notebook is not changed. In the published copy:
 - if the meta file names a `starter` (a path under docs/tutorials/), a button to download it;
 - requests (markdown cells starting with `@paleopal`) become grey "Request" boxes;
 - PaleoPAL's cells (labelled in metadata.paleopal) get an orange bar;
-- the researcher's other markdown cells after the first become blue tutorial notes.
+- the researcher's other markdown cells after the first become blue tutorial notes;
+- Python warnings are removed from the outputs (they're noise for readers, and show
+  paths on the computer that ran the notebook); other output, e.g. progress bars, stays.
 
 Rerun it whenever the notebook changes. Styles are in docs/styles.css.
 """
@@ -42,6 +44,23 @@ def starter_button(path):
     return ("To try it yourself, download the starter notebook, open it in VS Code with PaleoPAL "
             "running, and run its code cells.\n\n"
             f"[Download the starter notebook]({path}){{.btn .btn-outline-primary download=\"{Path(path).name}\"}}")
+
+
+# "path/file.py:123: UserWarning: message", then the source line Python repeats under it.
+WARNING = re.compile(r"[^\n\r]*\.py:\d+: \w*Warning: [^\n]*\n(?:  [^\n]*\n)?")
+
+
+def without_warnings(outputs):
+    """The cell's outputs with Python warnings removed (and outputs left empty dropped)."""
+    kept = []
+    for out in outputs:
+        if out.get("output_type") == "stream":
+            text = WARNING.sub("", "".join(out["text"]))
+            if not text.strip():
+                continue
+            out = {**out, "text": text.splitlines(True)}
+        kept.append(out)
+    return kept
 
 
 def front_matter(title, meta):
@@ -81,6 +100,8 @@ def publish(source, name):
     for i, cell in enumerate(nb["cells"]):
         cell = dict(cell)
         cell["source"] = mark(cell, i).splitlines(True)
+        if "outputs" in cell:
+            cell["outputs"] = without_warnings(cell["outputs"])
         cells.append(cell)
     nb["cells"] = [
         {"cell_type": "raw", "id": "quarto-front", "metadata": {},
