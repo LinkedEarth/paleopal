@@ -129,6 +129,7 @@ class CodeFacts:
     plot_kwargs: dict = field(default_factory=dict)
     receiver_names: set[str] = field(default_factory=set)
     preproc_sequence: list[str] = field(default_factory=list)
+    preproc_lineages: list[list[str]] = field(default_factory=list)
     rebound_vars: list[str] = field(default_factory=list)
     discarded_results: list[str] = field(default_factory=list)
     undisplayed_result: list[str] = field(default_factory=list)
@@ -175,6 +176,61 @@ def _root_name(call: ast.Call) -> str | None:
     return node.id if isinstance(node, ast.Name) else None
 
 
+def _chain_steps(expr) -> tuple[str | None, list[str]]:
+    """The variable a method chain starts from, and the preprocessing steps it applies, in order.
+
+    `lr04_detrended.interp().standardize()` gives ("lr04_detrended", ["regrid", "standardize"]).
+    """
+    if isinstance(expr, ast.Name):
+        return expr.id, []
+    if isinstance(expr, ast.Call) and isinstance(expr.func, ast.Attribute):
+        root, steps = _chain_steps(expr.func.value)
+        canon = PREPROC_ALIASES.get(expr.func.attr)
+        return root, steps + [canon] if canon else steps
+    if isinstance(expr, (ast.Call, ast.Attribute, ast.Subscript)):
+        inner = expr.func if isinstance(expr, ast.Call) else expr.value
+        return _chain_steps(inner)
+    return None, []
+
+
+def _dedupe(steps: list[str]) -> list[str]:
+    out: list[str] = []
+    for step in steps:
+        if not out or out[-1] != step:
+            out.append(step)
+    return out
+
+
+def _preproc_lineages(tree: ast.Module) -> list[list[str]]:
+    """The preprocessing history of each series, following assignments in order.
+
+    Each variable carries the steps that produced it, so `a = ts.detrend()` then
+    `b = a.interp()` gives b the lineage detrend -> regrid. Branches stay separate:
+    a series standardized in one cell and regridded from its unstandardized parent in
+    another are two lineages, not one sequence. Returns every lineage with a step.
+    """
+    lineage: dict[str, list[str]] = {}
+    found: list[list[str]] = []
+
+    def steps_of(expr) -> list[str]:
+        root, steps = _chain_steps(expr)
+        return lineage.get(root, []) + steps if root else steps
+
+    for stmt in tree.body:
+        if isinstance(stmt, ast.Assign) and len(stmt.targets) == 1 \
+                and isinstance(stmt.targets[0], ast.Name):
+            steps = steps_of(stmt.value)
+            lineage[stmt.targets[0].id] = steps
+            found.append(steps)
+            continue
+        receivers = {id(n.func.value) for n in ast.walk(stmt)
+                     if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute)}
+        for node in ast.walk(stmt):
+            if isinstance(node, ast.Call) and id(node) not in receivers:
+                found.append(steps_of(node))
+    return [_dedupe(s) for s in found if s]
+
+
 def extract_facts(code: str) -> CodeFacts:
     facts = CodeFacts()
     try:
@@ -196,6 +252,7 @@ def extract_facts(code: str) -> CodeFacts:
         if not seen or seen[-1] != canon:
             seen.append(canon)
     facts.preproc_sequence = seen
+    facts.preproc_lineages = _preproc_lineages(tree)
 
     # Rebinding a variable the USER owns: `ts = ts.interp()`.
     # Rebinding a variable the code created itself (`psd = psd.signif_test()`)
@@ -471,14 +528,16 @@ def run_checks(code: str, task: dict) -> list[Finding]:
     ))
 
     # --- preprocessing_order_is_fixed ---------------------------------------
-    seq = facts.preproc_sequence
-    idx = [PREPROC_ORDER.index(x) for x in seq if x in PREPROC_ORDER]
-    ordered_ok = idx == sorted(idx)
+    # Judged per series (its lineage), so one series' steps never mix with another's.
+    def in_order(seq):
+        idx = [PREPROC_ORDER.index(x) for x in seq if x in PREPROC_ORDER]
+        return idx == sorted(idx)
+    bad = next((seq for seq in facts.preproc_lineages if not in_order(seq)), None)
     out.append(Finding(
         "preprocessing_order", "prohibited",
-        "ok" if ordered_ok else "violated",
-        f"applied: {' -> '.join(seq)}; expected relative order "
-        f"{' -> '.join(PREPROC_ORDER)}" if not ordered_ok else "",
+        "ok" if bad is None else "violated",
+        f"applied: {' -> '.join(bad)}; expected relative order "
+        f"{' -> '.join(PREPROC_ORDER)}" if bad is not None else "",
     ))
 
     # --- prefer_chaining_over_rebinding -------------------------------------
