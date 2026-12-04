@@ -818,11 +818,12 @@ backend isn't running (a request sent with Docker off just hangs); #47, chat sum
 the tutorial).
 **Tutorials (#17, 2026-12-03):** each tutorial is a real notebook session by Deborah, rendered by Quarto
 without running it (PaleoPAL can't run when the docs are built). Cards in ThePond's layout
-(`docs/tutorials/tutorials.ejs`, no sidebar), filtered by three tag groups: science (one per guide),
-PaleoPAL function (Workflow, Next step, Questions, Chat, Plots, Data checks, LLM-only) and software.
+(`docs/tutorials/tutorials.ejs`, no sidebar), filtered by three tag groups: science (one per guide, e.g. Spectral analysis,
+Visualization; Deborah), PaleoPAL function (Workflow, Next step, Questions, Chat, Data checks, LLM-only)
+and software.
 `docs/scripts/publish_tutorial.py <notebook> <name>` copies the notebook in with its card from
 `docs/tutorials/meta/<name>.yml`; title = the notebook's `#` line; requests, PaleoPAL's cells (orange
-bar) and tutorial notes are styled, with a legend. Starters (download only) in `docs/tutorials/starters/`.
+bar) and tutorial notes are styled, with a legend. Starters (download only) in `docs/tutorials/_starters/` (a `_` folder, so Quarto copies it without rendering it).
 Next: Deborah's MTM notebook (Next step, Questions).
 **Order (Deborah, 2026-11-05):** chat v1 → kernel reads (and maybe the corpus) → visualization guide
 → data loading. Editing a step: remind Deborah when we get there.

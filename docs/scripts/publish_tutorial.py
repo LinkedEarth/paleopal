@@ -9,6 +9,7 @@ notebook is not changed. In the published copy:
 - the title (page and card) is the notebook's first-line `# ...` heading, which is then
   dropped from the page;
 - a legend explains the three kinds of cell below;
+- if the meta file names a `starter` (a path under docs/tutorials/), a button to download it;
 - requests (markdown cells starting with `@paleopal`) become grey "Request" boxes;
 - PaleoPAL's cells (labelled in metadata.paleopal) get an orange bar;
 - the researcher's other markdown cells after the first become blue tutorial notes.
@@ -32,6 +33,15 @@ LEGEND = """::: {.tutorial-legend}
 
 [Note]{.legend-note} notes added for this tutorial
 :::"""
+
+
+def starter_button(path):
+    """A download button for the starter notebook, which must exist."""
+    if not (TUTORIALS / path).is_file():
+        sys.exit(f"Starter notebook not found: docs/tutorials/{path}")
+    return ("To try it yourself, download the starter notebook, open it in VS Code with PaleoPAL "
+            "running, and run its code cells.\n\n"
+            f"[Download the starter notebook]({path}){{.btn .btn-outline-primary download=\"{Path(path).name}\"}}")
 
 
 def front_matter(title, meta):
@@ -77,7 +87,11 @@ def publish(source, name):
          "source": front_matter(heading.group(1).strip(), meta).splitlines(True)},
         {"cell_type": "markdown", "id": "tutorial-legend", "metadata": {},
          "source": LEGEND.splitlines(True)},
-    ] + cells
+    ]
+    if meta.get("starter"):
+        nb["cells"].append({"cell_type": "markdown", "id": "tutorial-starter", "metadata": {},
+                            "source": starter_button(meta["starter"]).splitlines(True)})
+    nb["cells"] += cells
     dest = TUTORIALS / f"{name}.ipynb"
     dest.write_text(json.dumps(nb, indent=1, ensure_ascii=False) + "\n")
     print(f"Wrote {dest} ({len(cells)} cells from {source})")
