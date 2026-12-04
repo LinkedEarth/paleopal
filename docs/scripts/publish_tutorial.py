@@ -1,0 +1,89 @@
+"""Publish a tutorial notebook on the PaleoPAL website.
+
+    python docs/scripts/publish_tutorial.py <notebook.ipynb> <name>
+
+Reads the card's description and tags from docs/tutorials/meta/<name>.yml and writes
+docs/tutorials/<name>.ipynb, which Quarto renders without running it. The source
+notebook is not changed. In the published copy:
+
+- the title (page and card) is the notebook's first-line `# ...` heading, which is then
+  dropped from the page;
+- a legend explains the three kinds of cell below;
+- requests (markdown cells starting with `@paleopal`) become grey "Request" boxes;
+- PaleoPAL's cells (labelled in metadata.paleopal) get an orange bar;
+- the researcher's other markdown cells after the first become blue tutorial notes.
+
+Rerun it whenever the notebook changes. Styles are in docs/styles.css.
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+import yaml
+
+TUTORIALS = Path(__file__).resolve().parent.parent / "tutorials"
+TAG_GROUPS = ("science", "paleopal", "software")
+
+LEGEND = """::: {.tutorial-legend}
+[Request]{.legend-request} what you type in a markdown cell, starting with `@paleopal`
+
+[PaleoPAL]{.legend-paleopal} cells PaleoPAL wrote
+
+[Note]{.legend-note} notes added for this tutorial
+:::"""
+
+
+def front_matter(title, meta):
+    lines = ["---", f"title: {json.dumps(title, ensure_ascii=False)}",
+             f"description: {json.dumps(meta['description'], ensure_ascii=False)}"]
+    for group in TAG_GROUPS:
+        lines.append(f"{group}: {json.dumps(meta.get(group, []), ensure_ascii=False)}")
+    lines.append("---")
+    return "\n".join(lines)
+
+
+def mark(cell, index):
+    """The cell's text for the website, marked by who wrote it."""
+    text = "".join(cell["source"])
+    by_paleopal = bool(cell.get("metadata", {}).get("paleopal"))
+    if cell["cell_type"] == "code":
+        return "#| classes: paleopal-cell\n" + text if by_paleopal else text
+    if cell["cell_type"] != "markdown":
+        return text
+    if index == 0:
+        return re.sub(r"\A# [^\n]*\n+", "", text)
+    if by_paleopal:
+        return "::: {.paleopal-cell}\n" + text + "\n:::"
+    if re.match(r"\s*@(paleopal|agent)\b", text):
+        return ('::: {.paleopal-request}\n<span class="request-label">Request</span>\n\n`'
+                + text.strip() + "`\n:::")
+    return '::: {.callout-note appearance="simple"}\n' + text + "\n:::"
+
+
+def publish(source, name):
+    meta = yaml.safe_load((TUTORIALS / "meta" / f"{name}.yml").read_text())
+    nb = json.loads(Path(source).read_text())
+    heading = re.match(r"# ([^\n]+)", "".join(nb["cells"][0]["source"]))
+    if not heading:
+        sys.exit("The notebook's first cell must start with a '# Title' line.")
+    cells = []
+    for i, cell in enumerate(nb["cells"]):
+        cell = dict(cell)
+        cell["source"] = mark(cell, i).splitlines(True)
+        cells.append(cell)
+    nb["cells"] = [
+        {"cell_type": "raw", "id": "quarto-front", "metadata": {},
+         "source": front_matter(heading.group(1).strip(), meta).splitlines(True)},
+        {"cell_type": "markdown", "id": "tutorial-legend", "metadata": {},
+         "source": LEGEND.splitlines(True)},
+    ] + cells
+    dest = TUTORIALS / f"{name}.ipynb"
+    dest.write_text(json.dumps(nb, indent=1, ensure_ascii=False) + "\n")
+    print(f"Wrote {dest} ({len(cells)} cells from {source})")
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 3:
+        sys.exit(__doc__)
+    publish(sys.argv[1], sys.argv[2])
