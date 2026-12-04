@@ -5,35 +5,44 @@ subtitle: "AI-Powered Assistant for Paleoclimate Research"
 
 ## Overview
 
-PaleoPAL is an AI-powered assistant designed to accelerate paleoclimate research by combining **retrieval-augmented generation (RAG)**, specialized AI agents, and a comprehensive vector knowledge base derived from notebooks, research papers, and ontologies.
+PaleoPAL is an AI assistant for paleoclimate research that works with you in your Jupyter notebook. Ask in your own words, and PaleoPAL answers with new cells: code built on the open-source tools of the [LinkedEarth](https://linked.earth) project, such as [Pyleoclim](https://pyleoclim-util.readthedocs.io/), each step explained, with the reasons for it.
 
-### What are AI agents?
+![PaleoPAL explains each step it adds to your notebook.](getting-started/images/using-vscode/step.png){width=80% fig-align="center" fig-alt="A markdown cell written by PaleoPAL explaining a detrending step, followed by the code cell that detrends the series."}
 
-AI agents are autonomous systems that can perceive their environment, make decisions, and take actions to achieve specific goals. In the context of PaleoPAL, these agents are specialized to handle different aspects of paleoclimate research, such as obtaining and wrangling data, writing code, and planning multi-step analyses.
+### What is an AI agent?
+
+An AI agent is a system that does more than answer: it looks at its situation, decides what is needed to reach a goal, acts, and checks the result. PaleoPAL is an agent for paleoclimate analysis. When you ask for something, it reads your notebook to see what has already been done, works out which steps are still needed, writes them into your notebook, checks its own code and repairs its mistakes, and asks you when a decision is yours to make.
 
 ### What is RAG?
 
-RAG is a technique that combines the power of retrieval and generation to provide more accurate and contextually relevant responses. In PaleoPAL, RAG is used to fetch relevant information about paleoclimate data and analysis, and incorporate it into the AI's responses. For example, if you ask *"How do I perform spectral analysis on a dataset?"*, PaleoPAL first searches its knowledge base for relevant pieces of code, then feeds that context to the language model so its answer includes the correct function calls and idioms rather than generic guesses. The knowledge base is built on a combination of community-curated software documentation and scientific notebooks that have been peer-reviewed.
+RAG (retrieval-augmented generation) means giving an AI model the right information before it answers, instead of relying on what it remembers. For each request, PaleoPAL retrieves:
 
-## PaleoPAL Core Features
+- **the guide** for the analysis you asked for, which says which steps are needed and why;
+- **code examples** that call the same functions, to show how experts write each step. They come from LinkedEarth's tutorials and from [PaleoBooks](https://linked.earth/PaleoBooks/), scientific notebooks contributed by the community;
+- **the documentation** of the functions' settings.
 
-- **Domain-Specific Intelligence**: PaleoPAL is designed to work with paleoclimate data and research methodologies. It understands fundamental concepts in paleoclimate science such as "proxies" and can perform context-aware analysis, including time series analysis. 
-- **Multi-Agent Architecture**: Specialized agents handle different aspects of research from querying datasets on the [LiPDGraph](https://linkedearth.graphdb.mint.isi.edu), to opening datasets with [PyLiPD](https://pylipd.readthedocs.io/en/latest/), and performing time series analysis with [Pyleoclim](https://pyleoclim-util.readthedocs.io/en/latest/).
-- **Knowledge-Driven**: Built on knowledge extracted from code documentation and tutorials and scientific notebooks. 
-- **Transparency and Collaboration**: Real-time progress visualization, clarification dialogues, and context-aware responses ensure researchers understand and control the AI's reasoning process.
+The model writes its answer from these. PaleoPAL keeps rules and examples apart: the guide decides the steps, and examples only show how to write them. For more, see [The philosophy behind PaleoPAL](getting-started/philosophy.qmd).
 
-### Architecture
+## What PaleoPAL does
 
-For a high-level overview of PaleoPAL's architecture, see the [Architecture Overview](https://github.com/LinkedEarth/PaleoPAL/blob/main/docs/PaleoPal_High_Level_Architecture.md).
+- **Follows guides written by scientists.** PaleoPAL's guides set out which steps an analysis needs, in what order, and why. Guides currently cover spectral analysis and visualization.
+- **Builds on your work.** PaleoPAL reads your notebook, including the code you wrote yourself, and adds only what's missing: a whole workflow, the next step, or just the call you asked for.
+- **Explains every step.** Each step comes with an explanation of what it does and why, the documentation of its settings, and the sources PaleoPAL relied on.
+- **Leaves your choices to you.** When a choice is yours (adding a recommended step, a step your method doesn't need), PaleoPAL explains and asks. You can also talk an analysis through with it in a chat.
+- **Checks its work, and says when it can't.** PaleoPAL checks its code before you see it, signs every cell it writes, and tells you when an answer comes from the AI model alone, with fewer checks.
+- **Runs on your computer.** Your data files stay on your computer, and you choose the AI model provider, or a local model.
 
+To learn what PaleoPAL is designed to do, and how it does it, see [The philosophy behind PaleoPAL](getting-started/philosophy.qmd).
 
 ## Where to go next
 
 | | |
 |---|---|
 | [Getting Started](getting-started/index.qmd) | Set up PaleoPAL and learn how to use it |
-| [Tutorials](tutorials/index.qmd) | Worked examples for common research tasks |
+| [Tutorials](tutorials/index.qmd) | Real notebook sessions with PaleoPAL, to follow or try yourself |
 | [Evaluation](evaluation/index.qmd) | Benchmarks and evaluation results |
 | [Gallery](gallery/index.qmd) | Example analyses and workflows |
 
+## Acknowledgement
 
+The development of PaleoPAL is supported by the National Science Foundation (NSF #2425885).

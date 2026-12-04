@@ -36,9 +36,7 @@ PaleoPAL/
 ├── docs/                       # Documentation & architecture diagrams
 │   ├── figures/
 │   ├── gallery/
-│   ├── ArchitectureDiagram.mmd
-│   ├── PaleoPal_High_Level_Architecture.md
-│   └── PaleoPal_Technical_Architecture.md
+│   └── ArchitectureDiagram.mmd
 └── docker-compose.yml          # Docker orchestration
 ```
 

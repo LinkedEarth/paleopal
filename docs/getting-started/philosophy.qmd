@@ -1,0 +1,69 @@
+---
+title: "The philosophy behind PaleoPAL"
+sidebar: getting-started
+---
+
+## What is PaleoPAL?
+
+PaleoPAL is an AI assistant for paleoclimate research that works with you in your Jupyter notebook. You ask in your own words ("run spectral analysis on this record", "plot the detrended series"), and PaleoPAL answers with new cells: the code, and above it an explanation of what each step does and why. It builds on what you've already done, asks when a choice is yours to make, and tells you when it isn't sure.
+
+PaleoPAL is built on the open-source tools of the [LinkedEarth](https://linked.earth) project, such as [Pyleoclim](https://pyleoclim-util.readthedocs.io/) for time series analysis, and on the knowledge of the scientists who develop and use them.
+
+## Why PaleoPAL?
+
+Analyzing a paleoclimate time series involves many choices: whether to detrend, and how; whether the record must be evenly spaced, and if so how to regrid it; which method to use to estimate a spectrum; how to judge whether a peak is significant. Each choice depends on the data and on the question, and different choices can lead to different conclusions. Time series analysis is often as much an art as a science.
+
+General-purpose AI models can write code for these analyses, and the code often looks right. But it may skip a step the method requires, run steps in an order that changes the result, take the data apart and lose its metadata, or make a choice for you without saying so. For a researcher new to a method, these mistakes are hard to spot.
+
+The usual way to make an AI model more knowledgeable is to give it examples similar to the request. But knowing that a method *requires* a step (unevenly spaced data must be regridded before some spectral methods) is different from seeing how someone once did an analysis. Both are relevant to a request; only the first is a rule. Examples alone can't tell the two apart.
+
+So PaleoPAL separates them. It is designed to:
+
+- **follow rules written by scientists** for the steps an analysis needs, and give their reasons;
+- **leave the choices that are yours to you**, and tell you what they are;
+- **work the way a colleague would**: explain, suggest, ask, and accept a disagreement when you have a reason.
+
+The goal isn't to produce the "best" workflow. It is to help you build one you understand and can defend.
+
+## How does it work?
+
+### Guides: the shape of an analysis
+
+At the heart of PaleoPAL are its **guides**, written with paleoclimate scientists. A guide describes an analysis as an abstract template, independent of any dataset: the steps it involves (for spectral analysis: preparing the series, estimating the spectrum, assessing significance), the order they must come in, which ones are required, recommended or optional, and why. It also says which methods suit which data, for example which spectral methods can handle unevenly spaced records.
+
+When you ask for an analysis, PaleoPAL fills in this template for your data. Guides currently cover **spectral analysis** and **visualization**.
+
+### Your notebook: what has already been done
+
+PaleoPAL reads your notebook, including the code you wrote yourself, and compares it with the guide. The difference decides how much it writes:
+
+- nothing done yet: the whole workflow, one step per cell;
+- part of the workflow done: the next step, or just the call you asked for;
+- a required step missing: added, with the reason;
+- a recommended step missing: PaleoPAL asks before adding it.
+
+With your permission, PaleoPAL also reads a few facts about your data from your notebook session: its time units, spacing and number of points, never its measured values. These facts change the advice: an evenly spaced record doesn't need regridding, and a slice that leaves too few points can't support a spectrum.
+
+### Examples: how a step is written
+
+To write each step, PaleoPAL looks up code examples from LinkedEarth's tutorials and scientific notebooks that use the same function. Examples show how experts write a step and which settings they choose. They never decide which steps to take: that is the guide's role.
+
+### AI models and checks
+
+AI models do what they're good at: understanding your request, and writing the code and explanations in plain language. Everything that must be right is handled by fixed rules in PaleoPAL's own code:
+
+- which steps the analysis needs, from the guide;
+- checks on the code before you see it: that the functions exist, that the steps are in order, that results are plotted with Pyleoclim's own methods rather than taken apart. PaleoPAL repairs its own mistakes quietly, and if it can't, it shows the code with a warning;
+- the statements you must not miss (why a step is required, that a spectrum hasn't been tested for significance yet), taken word for word from the guide rather than left to the model.
+
+### Openness
+
+PaleoPAL tells you where its answers come from:
+
+- every cell it writes is signed;
+- each step lists the documentation of the settings it used (*Parameters*) and what it relied on (*Sources*): the guide's text, and the examples it was shown, with links;
+- when no guide covers a request, PaleoPAL still answers, but says the answer comes from the AI model alone, with fewer checks.
+
+## Technical details
+
+PaleoPAL runs on your computer, in Docker, and works in Jupyter notebooks through a VS Code extension. You choose the AI model provider (OpenAI, Anthropic, Google, xAI, or a local model with Ollama). The guides, the code examples and the checks are part of PaleoPAL and are updated with each release. The source code is on [GitHub](https://github.com/LinkedEarth/PaleoPAL).
