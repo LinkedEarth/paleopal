@@ -1,3 +1,5 @@
+> Developer notes from the earlier design of PaleoPAL; they may be out of date. See the [documentation site](https://linked.earth/paleopal/).
+
 # SPARQL Library
 
 A semantic search library for SPARQL queries used in paleoclimate data analysis. This library indexes and provides intelligent retrieval of SPARQL query templates from documentation.

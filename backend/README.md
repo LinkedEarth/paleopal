@@ -1,51 +1,23 @@
-# PaleoPal Backend
+# PaleoPAL backend
 
-This directory contains the FastAPI / LangGraph **multi-agent backend** for PaleoPal.
+The PaleoPAL server (FastAPI). It receives requests from the VS Code extension, plans the answer with PaleoPAL's guides, writes and checks the code, and returns the cells.
 
-## Key components
+| Folder | What's in it |
+|---|---|
+| `workflows/` | PaleoPAL's guides (spectral analysis, visualization) and the Pyleoclim parameter reference |
+| `agents/code/` | The planning flow: reading the notebook, interpreting the request, writing the steps, checking the code, and the chat |
+| `references/` | API references for Pyleoclim, PyLiPD and PyleoTUPS, used by the code checks |
+| `libraries/` | What's indexed for search: the example catalog, SPARQL queries, the ontology (see its README) |
+| `scripts/` | Maintenance scripts (references, example catalog, release check) |
+| `services/`, `routers/` | Server services and API endpoints |
 
-| Area | Path | Notes |
-|------|------|-------|
-| Agents | `backend/agents/` | LangGraph agents (`sparql`, `code`, `workflow_generation`, …). |
-| Vector search | `backend/libraries/` | Notebook, literature, ontology & documentation indexes (all served from **Qdrant**). |
-| API & routers | `backend/routers/` | HTTP endpoints exposed to the React front-end. |
-| Services | `backend/services/` | Helper services (LLM provider, conversation state, search integration, …). |
-
-## Persistence model
-
-| Data | Storage | Table / File |
-|------|---------|--------------|
-| Conversation metadata | SQLite (`data/conversations.db`) | `conversations` |
-| Agent state (LangGraph) | SQLite | `conversation_states` |
-| Workflow plans | SQLite | `workflow_plans` |
-| Vector embeddings | Qdrant (external) | multiple collections |
-
-Legacy JSON files that used to live under `data/` (`conversations.json`, `conversation_states.json`, `workflows/workflow_plans.json`) are no longer written to and can be archived or deleted.
-
-## Running locally
-
-```bash
-# create virtualenv and install deps
-python -m venv .venv
-source .venv/bin/activate
-pip install -r backend/requirements.txt
-
-# start Qdrant (Docker)
-docker run -p 6333:6333 qdrant/qdrant
-
-# launch API (hot-reload)
-uvicorn backend.main:app --reload
-```
-
-Environment variables can be placed in `backend/.env` (see `backend/config.py` for defaults).
+To run PaleoPAL, see the [installation page](https://linked.earth/paleopal/getting-started/docker.html). To run the backend outside Docker, for development, see [Local development setup](https://linked.earth/paleopal/getting-started/local-setup.html).
 
 ## Tests
 
+The tests use the standard library's `unittest`. Run each file from this folder, e.g.:
+
 ```bash
-pytest backend/tests
+cd backend
+python agents/code/test_verification.py
 ```
-
-## Migration notes
-
-* May 2025: switched persistence to SQLite; introduced `conversation_states` and `workflow_plans` tables.
-* May 2025: all libraries migrated to Qdrant; added `qdrant-client` to requirements. 

@@ -1,3 +1,5 @@
+> Developer notes from the earlier design of PaleoPAL; they may be out of date. See the [documentation site](https://linked.earth/paleopal/).
+
 # Notebook Library
 
 Hierarchical indexing of Jupyter notebooks under `my_notebooks/` into **Qdrant**:

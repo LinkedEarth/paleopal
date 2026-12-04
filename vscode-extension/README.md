@@ -1,16 +1,12 @@
-# PaleoPal VSCode Extension (Scaffold)
+# PaleoPAL for VS Code
 
-Commands:
-- PaleoPal: New Conversation
-- PaleoPal: Ask Agent
-- PaleoPal: Insert Result
-- PaleoPal: Run Notebook Locally
+PaleoPAL is an AI assistant for paleoclimate research that works with you in your Jupyter notebooks. Write a request in a markdown cell, starting with `@paleopal` (for example, `@paleopal run spectral analysis on lr04`), and PaleoPAL answers with new cells: the code, and above it an explanation of what each step does and why. `@paleopal chat` opens a conversation beside your notebook.
 
-Settings:
-- paleopal.backendUrl (default http://localhost:8000/api)
-- paleopal.defaultProvider (openai|anthropic|google|ollama|grok)
-- paleopal.defaultModel
+The extension needs PaleoPAL's backend running on your computer (see the installation page), VS Code 1.85 or later, and Microsoft's Jupyter extension.
 
-Notes:
-- This scaffold uses the active editor (markdown) as a proxy for a notebook. In a full implementation, adopt VS Code Notebook API and ipynb editing for richer UX.
-- Calls backend stateless endpoints with metadata.stateless=true and metadata.enable_execution=false so code runs locally.
+- [Installing PaleoPAL](https://linked.earth/paleopal/getting-started/docker.html)
+- [Installing the extension](https://linked.earth/paleopal/getting-started/vscode-extension.html)
+- [Using PaleoPAL in VS Code](https://linked.earth/paleopal/getting-started/using-paleopal-vscode.html)
+- [Tutorials](https://linked.earth/paleopal/tutorials/)
+
+Documentation: https://linked.earth/paleopal/
