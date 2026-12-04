@@ -825,6 +825,9 @@ and software.
 `docs/tutorials/meta/<name>.yml`; title = the notebook's `#` line; requests, PaleoPAL's cells (orange
 bar) and tutorial notes are styled, with a legend. Starters (download only) in `docs/tutorials/_starters/` (a `_` folder, so Quarto copies it without rendering it).
 Next: Deborah's MTM notebook (Next step, Questions).
+**Review status of the example sources (Deborah, 2026-12-04):** the Pyleoclim and PyLiPD tutorials
+were peer-reviewed with the packages' papers; the PyleoTUPS tutorials weren't; only some PaleoBooks
+were. Don't claim all examples are peer-reviewed.
 **Order (Deborah, 2026-11-05):** chat v1 → kernel reads (and maybe the corpus) → visualization guide
 → data loading. Editing a step: remind Deborah when we get there.
 **Chatbot / explanation (planned, never built):** a conversational mode
