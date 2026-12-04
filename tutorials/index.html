@@ -36,7 +36,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../tutorials/getting-started.html" rel="next">
+<script src="../site_libs/quarto-listing/list.min.js"></script>
+<script src="../site_libs/quarto-listing/quarto-listing.js"></script>
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -75,12 +76,64 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<script>
 
+  window.document.addEventListener("DOMContentLoaded", function (_event) {
+    const listingTargetEl = window.document.querySelector('#listing-listing .list');
+    if (!listingTargetEl) {
+      // No listing discovered, do not attach.
+      return; 
+    }
+
+    const options = {
+      valueNames: ['listing-title','listing-description','listing-path','listing-science','listing-paleopal','listing-software',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] }],
+      
+      searchColumns: ["listing-project","listing-execute","listing-website","listing-format","listing-engines","listing-language","listing-title","listing-description","listing-science","listing-paleopal","listing-software","listing-path","listing-outputHref","listing-author","listing-filename","listing-file-modified","listing-reading-time","listing-word-count"],
+    };
+
+    window['quarto-listings'] = window['quarto-listings'] || {};
+    window['quarto-listings']['listing-listing'] = new List('listing-listing', options);
+
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  });
+  </script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../styles.css">
 </head>
 
-<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -131,72 +184,12 @@ ul.task-list li input[type="checkbox"] {
             <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
-  <nav class="quarto-secondary-nav" aria-label="Toolbar">
-    <div class="container-fluid d-flex">
-      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
-        <i class="bi bi-layout-text-sidebar-reverse"></i>
-      </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../tutorials/index.html">Tutorials</a></li></ol></nav>
-        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
-        </a>
-    </div>
-  </nav>
 </header>
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
-    <div class="sidebar-menu-container"> 
-    <ul class="list-unstyled mt-1">
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../tutorials/index.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Tutorials</span></a>
-  </div>
-</li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-1-label">Getting Started</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../tutorials/getting-started.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Getting Started</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-2-label">Working with Data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../tutorials/sparql-queries.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">SPARQL Queries</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-    </ul>
-    </div>
-</nav>
-<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
-    <h2 id="toc-title">On this page</h2>
-   
-  <ul>
-  <li><a href="#getting-started" id="toc-getting-started" class="nav-link active" data-scroll-target="#getting-started">Getting started</a></li>
-  <li><a href="#working-with-data" id="toc-working-with-data" class="nav-link" data-scroll-target="#working-with-data">Working with data</a></li>
-  </ul>
-</nav>
-    </div>
+    
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
@@ -219,33 +212,96 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Step-by-step guides for working with PaleoPAL.</p>
-<section id="getting-started" class="level2">
-<h2 class="anchored" data-anchor-id="getting-started">Getting started</h2>
-<table class="caption-top table">
-<tbody>
-<tr class="odd">
-<td><a href="../tutorials/getting-started.html">Getting Started</a></td>
-<td>Your first conversation with PaleoPAL</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="working-with-data" class="level2">
-<h2 class="anchored" data-anchor-id="working-with-data">Working with data</h2>
-<table class="caption-top table">
-<tbody>
-<tr class="odd">
-<td><a href="../tutorials/sparql-queries.html">SPARQL Queries</a></td>
-<td>Querying LinkedEarth datasets</td>
-</tr>
-</tbody>
-</table>
+<p>Each tutorial is a real notebook session with PaleoPAL: the requests, and everything PaleoPAL wrote in return. To try it yourself, download the tutorial’s starter notebook, open it in VS Code with PaleoPAL running, and ask away. Use the filters to find tutorials on the science, PaleoPAL functions or software you’re interested in.</p>
 
 
-</section>
 
-</main> <!-- /main -->
+
+<div class="quarto-listing quarto-listing-container-custom" id="listing-listing">
+<div class="tutorial-filters" role="group" aria-label="Filter tutorials">
+<div>
+<p><label for="tutorial-science">Science</label> <select id="tutorial-science" data-group="science"> <option value="">All topics</option> <option value="spectral-analysis">Spectral analysis</option><option value="visualization">Visualization</option> </select></p>
+</div>
+<div>
+<p><label for="tutorial-paleopal">PaleoPAL</label> <select id="tutorial-paleopal" data-group="paleopal"> <option value="">All functions</option> <option value="chat">Chat</option><option value="next-step">Next step</option><option value="workflow">Workflow</option> </select></p>
+</div>
+<div>
+<p><label for="tutorial-software">Software</label> <select id="tutorial-software" data-group="software"> <option value="">All software</option> <option value="pyleoclim">Pyleoclim</option> </select></p>
+</div>
+<button id="tutorial-clear" type="button" class="btn btn-outline-secondary">
+Clear filters
+</button>
+</div>
+<p id="tutorial-count" class="tutorial-count" aria-live="polite">
+</p>
+<div class="grid tutorial-cards">
+<div class="g-col-12 g-col-md-6 tutorial-card" data-science="spectral-analysis visualization" data-paleopal="workflow chat" data-software="pyleoclim">
+<div class="card">
+<div class="card-body">
+<h3 class="anchored">
+Evaluating Orbital Periodicities over the Past 5 million years with Lomb-Scargle
+</h3>
+<p>
+Use Lomb-Scargle on the LR04 benthic stack to find the orbital cycles (eccentricity, obliquity, precession) in 5 million years of ice volume and deep-ocean temperature.
+</p>
+<div class="tutorial-tags">
+<span>Spectral analysis</span><span>Visualization</span><span>Workflow</span><span>Chat</span><span>Pyleoclim</span>
+</div>
+<div class="text-center">
+<a href="../tutorials/lr04-lomb-scargle.html" class="btn btn-primary">Open tutorial</a>
+</div>
+</div>
+</div>
+</div>
+<div class="g-col-12 g-col-md-6 tutorial-card" data-science="spectral-analysis visualization" data-paleopal="next-step" data-software="pyleoclim">
+<div class="card">
+<div class="card-body">
+<h3 class="anchored">
+Evaluating Orbital Periodicities over the Past 5 million years with MTM
+</h3>
+<p>
+Start from your own detrended and standardized LR04 series, then ask PaleoPAL for MTM: it adds the regridding MTM needs, explains why, and builds on the steps you already wrote.
+</p>
+<div class="tutorial-tags">
+<span>Spectral analysis</span><span>Visualization</span><span>Next step</span><span>Pyleoclim</span>
+</div>
+<div class="text-center">
+<a href="../tutorials/lr04-mtm.html" class="btn btn-primary">Open tutorial</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p id="tutorial-empty" hidden="">
+No tutorials match those filters. Try changing or clearing a filter.
+</p>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const filters = [...document.querySelectorAll(".tutorial-filters select")];
+  const cards = [...document.querySelectorAll(".tutorial-card")];
+  const count = document.getElementById("tutorial-count");
+  const empty = document.getElementById("tutorial-empty");
+  function update() {
+    let shown = 0;
+    for (const card of cards) {
+      const ok = filters.every(s => !s.value || card.dataset[s.dataset.group].split(" ").includes(s.value));
+      card.hidden = !ok;
+      if (ok) shown++;
+    }
+    count.textContent = shown + (shown === 1 ? " tutorial" : " tutorials") + " shown";
+    empty.hidden = shown !== 0;
+  }
+  filters.forEach(s => s.addEventListener("change", update));
+  document.getElementById("tutorial-clear").addEventListener("click", () => {
+    filters.forEach(s => { s.value = ""; });
+    update();
+    filters[0].focus();
+  });
+  update();
+});
+</script>
+<div class="listing-no-matching d-none">No matching items</div>
+</div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
@@ -722,15 +778,6 @@ ul.task-list li input[type="checkbox"] {
   <script type="application/javascript">
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
-<nav class="page-navigation" aria-label="Page">
-  <div class="nav-page nav-page-previous">
-  </div>
-  <div class="nav-page nav-page-next">
-      <a href="../tutorials/getting-started.html" class="pagination-link" aria-label="Getting Started">
-        <span class="nav-page-text">Getting Started</span> <i class="bi bi-arrow-right-short"></i>
-      </a>
-  </div>
-</nav>
 </div> <!-- /content -->
 
 
