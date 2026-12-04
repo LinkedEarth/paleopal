@@ -83,6 +83,48 @@ class CheckNewCodeTests(unittest.TestCase):
         self.assertEqual(self.status([], code, "required_steps_present"), "violated")
 
 
+class PreprocessingOrderTests(unittest.TestCase):
+    """The order is judged along each series' own history, not across the whole notebook."""
+    task = {"objective": "exploratory"}
+    load = ["import pyleoclim as pyleo", "lr04 = pyleo.utils.load_dataset('LR04')"]
+
+    def status(self, cells, code):
+        return _finding(v.check_new_code(self.load + cells, code, self.task),
+                        "preprocessing_order")
+
+    def test_a_dead_branch_does_not_mix_with_another_series(self):
+        # Seen 2026-12-03: the researcher detrended and standardized; PaleoPAL regridded the
+        # detrended series and standardized again. The researcher's standardized series is
+        # never used, so the spectrum's history is detrend -> regrid -> standardize.
+        cells = ["lr04_detrended = lr04.detrend(method='emd')",
+                 "lr04_standardized = lr04_detrended.standardize()",
+                 "lr04_regridded = lr04_detrended.interp()",
+                 "lr04_restandardized = lr04_regridded.standardize()",
+                 "lr04_mtm_psd = lr04_restandardized.spectral(method='mtm')"]
+        code = "lr04_mtm_psd_sig = lr04_mtm_psd.signif_test(method='ar1sim', number=1000)"
+        self.assertEqual(self.status(cells, code).status, "ok")
+
+    def test_out_of_order_across_cells_is_flagged(self):
+        cells = ["lr04_std = lr04.standardize()"]
+        finding = self.status(cells, "lr04_even = lr04_std.interp()")
+        self.assertEqual(finding.status, "violated")
+        self.assertIn("standardize -> regrid", finding.detail)
+
+    def test_out_of_order_in_one_chain_is_flagged(self):
+        finding = self.status([], "psd = lr04.standardize().interp().spectral(method='mtm')")
+        self.assertEqual(finding.status, "violated")
+
+    def test_two_series_are_judged_separately(self):
+        cells = ["a = lr04.detrend().standardize()",
+                 "had = pyleo.utils.load_dataset('HadCRUT5')"]
+        code = "b = had.interp().standardize()\npsd = b.spectral(method='mtm')"
+        self.assertEqual(self.status(cells, code).status, "ok")
+
+    def test_a_plain_alias_keeps_its_history(self):
+        cells = ["a = lr04.standardize()", "b = a"]
+        self.assertEqual(self.status(cells, "c = b.interp()").status, "violated")
+
+
 class GateTests(unittest.TestCase):
     def test_clean_code_needs_no_repair(self):
         findings = v.run_checks(GOOD.format(kwargs=""),
