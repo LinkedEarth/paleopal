@@ -142,14 +142,12 @@ ul.task-list li input[type="checkbox"] {
   <ul>
   <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a>
   <ul>
-  <li><a href="#what-are-ai-agents" id="toc-what-are-ai-agents" class="nav-link" data-scroll-target="#what-are-ai-agents">What are AI agents?</a></li>
+  <li><a href="#what-is-an-ai-agent" id="toc-what-is-an-ai-agent" class="nav-link" data-scroll-target="#what-is-an-ai-agent">What is an AI agent?</a></li>
   <li><a href="#what-is-rag" id="toc-what-is-rag" class="nav-link" data-scroll-target="#what-is-rag">What is RAG?</a></li>
   </ul></li>
-  <li><a href="#paleopal-core-features" id="toc-paleopal-core-features" class="nav-link" data-scroll-target="#paleopal-core-features">PaleoPAL Core Features</a>
-  <ul>
-  <li><a href="#architecture" id="toc-architecture" class="nav-link" data-scroll-target="#architecture">Architecture</a></li>
-  </ul></li>
+  <li><a href="#what-paleopal-does" id="toc-what-paleopal-does" class="nav-link" data-scroll-target="#what-paleopal-does">What PaleoPAL does</a></li>
   <li><a href="#where-to-go-next" id="toc-where-to-go-next" class="nav-link" data-scroll-target="#where-to-go-next">Where to go next</a></li>
+  <li><a href="#acknowledgement" id="toc-acknowledgement" class="nav-link" data-scroll-target="#acknowledgement">Acknowledgement</a></li>
   </ul>
 </nav>
     </div>
@@ -178,28 +176,39 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="overview" class="level2">
 <h2 class="anchored" data-anchor-id="overview">Overview</h2>
-<p>PaleoPAL is an AI-powered assistant designed to accelerate paleoclimate research by combining <strong>retrieval-augmented generation (RAG)</strong>, specialized AI agents, and a comprehensive vector knowledge base derived from notebooks, research papers, and ontologies.</p>
-<section id="what-are-ai-agents" class="level3">
-<h3 class="anchored" data-anchor-id="what-are-ai-agents">What are AI agents?</h3>
-<p>AI agents are autonomous systems that can perceive their environment, make decisions, and take actions to achieve specific goals. In the context of PaleoPAL, these agents are specialized to handle different aspects of paleoclimate research, such as obtaining and wrangling data, writing code, and planning multi-step analyses.</p>
+<p>PaleoPAL is an AI assistant for paleoclimate research that works with you in your Jupyter notebook. Ask in your own words, and PaleoPAL answers with new cells: code built on the open-source tools of the <a href="https://linked.earth">LinkedEarth</a> project, such as <a href="https://pyleoclim-util.readthedocs.io/">Pyleoclim</a>, each step explained, with the reasons for it.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="getting-started/images/using-vscode/step.png" class="img-fluid figure-img" style="width:80.0%" alt="A markdown cell written by PaleoPAL explaining a detrending step, followed by the code cell that detrends the series."></p>
+<figcaption>PaleoPAL explains each step it adds to your notebook.</figcaption>
+</figure>
+</div>
+<section id="what-is-an-ai-agent" class="level3">
+<h3 class="anchored" data-anchor-id="what-is-an-ai-agent">What is an AI agent?</h3>
+<p>An AI agent is a system that does more than answer: it looks at its situation, decides what is needed to reach a goal, acts, and checks the result. PaleoPAL is an agent for paleoclimate analysis. When you ask for something, it reads your notebook to see what has already been done, works out which steps are still needed, writes them into your notebook, checks its own code and repairs its mistakes, and asks you when a decision is yours to make.</p>
 </section>
 <section id="what-is-rag" class="level3">
 <h3 class="anchored" data-anchor-id="what-is-rag">What is RAG?</h3>
-<p>RAG is a technique that combines the power of retrieval and generation to provide more accurate and contextually relevant responses. In PaleoPAL, RAG is used to fetch relevant information about paleoclimate data and analysis, and incorporate it into the AI’s responses. For example, if you ask <em>“How do I perform spectral analysis on a dataset?”</em>, PaleoPAL first searches its knowledge base for relevant pieces of code, then feeds that context to the language model so its answer includes the correct function calls and idioms rather than generic guesses. The knowledge base is built on a combination of community-curated software documentation and scientific notebooks that have been peer-reviewed.</p>
-</section>
-</section>
-<section id="paleopal-core-features" class="level2">
-<h2 class="anchored" data-anchor-id="paleopal-core-features">PaleoPAL Core Features</h2>
+<p>RAG (retrieval-augmented generation) means giving an AI model the right information before it answers, instead of relying on what it remembers. For each request, PaleoPAL retrieves:</p>
 <ul>
-<li><strong>Domain-Specific Intelligence</strong>: PaleoPAL is designed to work with paleoclimate data and research methodologies. It understands fundamental concepts in paleoclimate science such as “proxies” and can perform context-aware analysis, including time series analysis.</li>
-<li><strong>Multi-Agent Architecture</strong>: Specialized agents handle different aspects of research from querying datasets on the <a href="https://linkedearth.graphdb.mint.isi.edu">LiPDGraph</a>, to opening datasets with <a href="https://pylipd.readthedocs.io/en/latest/">PyLiPD</a>, and performing time series analysis with <a href="https://pyleoclim-util.readthedocs.io/en/latest/">Pyleoclim</a>.</li>
-<li><strong>Knowledge-Driven</strong>: Built on knowledge extracted from code documentation and tutorials and scientific notebooks.</li>
-<li><strong>Transparency and Collaboration</strong>: Real-time progress visualization, clarification dialogues, and context-aware responses ensure researchers understand and control the AI’s reasoning process.</li>
+<li><strong>the guide</strong> for the analysis you asked for, which says which steps are needed and why;</li>
+<li><strong>code examples</strong> that call the same functions, to show how experts write each step. They come from LinkedEarth’s tutorials and from <a href="https://linked.earth/PaleoBooks/">PaleoBooks</a>, scientific notebooks contributed by the community;</li>
+<li><strong>the documentation</strong> of the functions’ settings.</li>
 </ul>
-<section id="architecture" class="level3">
-<h3 class="anchored" data-anchor-id="architecture">Architecture</h3>
-<p>For a high-level overview of PaleoPAL’s architecture, see the <a href="https://github.com/LinkedEarth/PaleoPAL/blob/main/docs/PaleoPal_High_Level_Architecture.md">Architecture Overview</a>.</p>
+<p>The model writes its answer from these. PaleoPAL keeps rules and examples apart: the guide decides the steps, and examples only show how to write them. For more, see <a href="./getting-started/philosophy.html">The philosophy behind PaleoPAL</a>.</p>
 </section>
+</section>
+<section id="what-paleopal-does" class="level2">
+<h2 class="anchored" data-anchor-id="what-paleopal-does">What PaleoPAL does</h2>
+<ul>
+<li><strong>Follows guides written by scientists.</strong> PaleoPAL’s guides set out which steps an analysis needs, in what order, and why. Guides currently cover spectral analysis and visualization.</li>
+<li><strong>Builds on your work.</strong> PaleoPAL reads your notebook, including the code you wrote yourself, and adds only what’s missing: a whole workflow, the next step, or just the call you asked for.</li>
+<li><strong>Explains every step.</strong> Each step comes with an explanation of what it does and why, the documentation of its settings, and the sources PaleoPAL relied on.</li>
+<li><strong>Leaves your choices to you.</strong> When a choice is yours (adding a recommended step, a step your method doesn’t need), PaleoPAL explains and asks. You can also talk an analysis through with it in a chat.</li>
+<li><strong>Checks its work, and says when it can’t.</strong> PaleoPAL checks its code before you see it, signs every cell it writes, and tells you when an answer comes from the AI model alone, with fewer checks.</li>
+<li><strong>Runs on your computer.</strong> Your data files stay on your computer, and you choose the AI model provider, or a local model.</li>
+</ul>
+<p>To learn what PaleoPAL is designed to do, and how it does it, see <a href="./getting-started/philosophy.html">The philosophy behind PaleoPAL</a>.</p>
 </section>
 <section id="where-to-go-next" class="level2">
 <h2 class="anchored" data-anchor-id="where-to-go-next">Where to go next</h2>
@@ -211,7 +220,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="even">
 <td><a href="./tutorials/index.html">Tutorials</a></td>
-<td>Worked examples for common research tasks</td>
+<td>Real notebook sessions with PaleoPAL, to follow or try yourself</td>
 </tr>
 <tr class="odd">
 <td><a href="./evaluation/index.html">Evaluation</a></td>
@@ -223,6 +232,10 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
+</section>
+<section id="acknowledgement" class="level2">
+<h2 class="anchored" data-anchor-id="acknowledgement">Acknowledgement</h2>
+<p>The development of PaleoPAL is supported by the National Science Foundation (NSF #2425885).</p>
 
 
 </section>

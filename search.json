@@ -266,6 +266,174 @@
     ]
   },
   {
+    "objectID": "getting-started/philosophy.html",
+    "href": "getting-started/philosophy.html",
+    "title": "The philosophy behind PaleoPAL",
+    "section": "",
+    "text": "PaleoPAL is an AI assistant for paleoclimate research that works with you in your Jupyter notebook. You ask in your own words (“run spectral analysis on this record”, “plot the detrended series”), and PaleoPAL answers with new cells: the code, and above it an explanation of what each step does and why. It builds on what you’ve already done, asks when a choice is yours to make, and tells you when it isn’t sure.\nPaleoPAL is built on the open-source tools of the LinkedEarth project, such as Pyleoclim for time series analysis, and on the knowledge of the scientists who develop and use them.",
+    "crumbs": [
+      "Getting Started",
+      "The philosophy behind PaleoPAL"
+    ]
+  },
+  {
+    "objectID": "getting-started/philosophy.html#what-is-paleopal",
+    "href": "getting-started/philosophy.html#what-is-paleopal",
+    "title": "The philosophy behind PaleoPAL",
+    "section": "",
+    "text": "PaleoPAL is an AI assistant for paleoclimate research that works with you in your Jupyter notebook. You ask in your own words (“run spectral analysis on this record”, “plot the detrended series”), and PaleoPAL answers with new cells: the code, and above it an explanation of what each step does and why. It builds on what you’ve already done, asks when a choice is yours to make, and tells you when it isn’t sure.\nPaleoPAL is built on the open-source tools of the LinkedEarth project, such as Pyleoclim for time series analysis, and on the knowledge of the scientists who develop and use them.",
+    "crumbs": [
+      "Getting Started",
+      "The philosophy behind PaleoPAL"
+    ]
+  },
+  {
+    "objectID": "getting-started/philosophy.html#why-paleopal",
+    "href": "getting-started/philosophy.html#why-paleopal",
+    "title": "The philosophy behind PaleoPAL",
+    "section": "Why PaleoPAL?",
+    "text": "Why PaleoPAL?\nAnalyzing a paleoclimate time series involves many choices: whether to detrend, and how; whether the record must be evenly spaced, and if so how to regrid it; which method to use to estimate a spectrum; how to judge whether a peak is significant. Each choice depends on the data and on the question, and different choices can lead to different conclusions. Time series analysis is often as much an art as a science.\nGeneral-purpose AI models can write code for these analyses, and the code often looks right. But it may skip a step the method requires, run steps in an order that changes the result, take the data apart and lose its metadata, or make a choice for you without saying so. For a researcher new to a method, these mistakes are hard to spot.\nThe usual way to make an AI model more knowledgeable is to give it examples similar to the request. But knowing that a method requires a step (unevenly spaced data must be regridded before some spectral methods) is different from seeing how someone once did an analysis. Both are relevant to a request; only the first is a rule. Examples alone can’t tell the two apart.\nSo PaleoPAL separates them. It is designed to:\n\nfollow rules written by scientists for the steps an analysis needs, and give their reasons;\nleave the choices that are yours to you, and tell you what they are;\nwork the way a colleague would: explain, suggest, ask, and accept a disagreement when you have a reason.\n\nThe goal isn’t to produce the “best” workflow. It is to help you build one you understand and can defend.",
+    "crumbs": [
+      "Getting Started",
+      "The philosophy behind PaleoPAL"
+    ]
+  },
+  {
+    "objectID": "getting-started/philosophy.html#how-does-it-work",
+    "href": "getting-started/philosophy.html#how-does-it-work",
+    "title": "The philosophy behind PaleoPAL",
+    "section": "How does it work?",
+    "text": "How does it work?\n\nGuides: the shape of an analysis\nAt the heart of PaleoPAL are its guides, written with paleoclimate scientists. A guide describes an analysis as an abstract template, independent of any dataset: the steps it involves (for spectral analysis: preparing the series, estimating the spectrum, assessing significance), the order they must come in, which ones are required, recommended or optional, and why. It also says which methods suit which data, for example which spectral methods can handle unevenly spaced records.\nWhen you ask for an analysis, PaleoPAL fills in this template for your data. Guides currently cover spectral analysis and visualization.\n\n\nYour notebook: what has already been done\nPaleoPAL reads your notebook, including the code you wrote yourself, and compares it with the guide. The difference decides how much it writes:\n\nnothing done yet: the whole workflow, one step per cell;\npart of the workflow done: the next step, or just the call you asked for;\na required step missing: added, with the reason;\na recommended step missing: PaleoPAL asks before adding it.\n\nWith your permission, PaleoPAL also reads a few facts about your data from your notebook session: its time units, spacing and number of points, never its measured values. These facts change the advice: an evenly spaced record doesn’t need regridding, and a slice that leaves too few points can’t support a spectrum.\n\n\nExamples: how a step is written\nTo write each step, PaleoPAL looks up code examples from LinkedEarth’s tutorials and scientific notebooks that use the same function. Examples show how experts write a step and which settings they choose. They never decide which steps to take: that is the guide’s role.\n\n\nAI models and checks\nAI models do what they’re good at: understanding your request, and writing the code and explanations in plain language. Everything that must be right is handled by fixed rules in PaleoPAL’s own code:\n\nwhich steps the analysis needs, from the guide;\nchecks on the code before you see it: that the functions exist, that the steps are in order, that results are plotted with Pyleoclim’s own methods rather than taken apart. PaleoPAL repairs its own mistakes quietly, and if it can’t, it shows the code with a warning;\nthe statements you must not miss (why a step is required, that a spectrum hasn’t been tested for significance yet), taken word for word from the guide rather than left to the model.\n\n\n\nOpenness\nPaleoPAL tells you where its answers come from:\n\nevery cell it writes is signed;\neach step lists the documentation of the settings it used (Parameters) and what it relied on (Sources): the guide’s text, and the examples it was shown, with links;\nwhen no guide covers a request, PaleoPAL still answers, but says the answer comes from the AI model alone, with fewer checks.",
+    "crumbs": [
+      "Getting Started",
+      "The philosophy behind PaleoPAL"
+    ]
+  },
+  {
+    "objectID": "getting-started/philosophy.html#technical-details",
+    "href": "getting-started/philosophy.html#technical-details",
+    "title": "The philosophy behind PaleoPAL",
+    "section": "Technical details",
+    "text": "Technical details\nPaleoPAL runs on your computer, in Docker, and works in Jupyter notebooks through a VS Code extension. You choose the AI model provider (OpenAI, Anthropic, Google, xAI, or a local model with Ollama). The guides, the code examples and the checks are part of PaleoPAL and are updated with each release. The source code is on GitHub.",
+    "crumbs": [
+      "Getting Started",
+      "The philosophy behind PaleoPAL"
+    ]
+  },
+  {
+    "objectID": "getting-started/index.html",
+    "href": "getting-started/index.html",
+    "title": "Getting Started",
+    "section": "",
+    "text": "This section explains how to install PaleoPAL and how to use it, with guides for advanced users and developers.",
+    "crumbs": [
+      "Getting Started"
+    ]
+  },
+  {
+    "objectID": "getting-started/index.html#installation",
+    "href": "getting-started/index.html#installation",
+    "title": "Getting Started",
+    "section": "Installation",
+    "text": "Installation\nPaleoPAL has two parts:\n\nThe PaleoPAL services, which run on your computer with Docker. One command starts them. The first time, they also build PaleoPAL’s knowledge base (the guides and code examples it draws on); there is nothing to index by hand.\nThe VS Code extension, which lets you work with PaleoPAL directly in your Jupyter notebooks.\n\nIf you are new to PaleoPAL, start with Installing PaleoPAL, then install the VS Code extension. If you are a developer, or want to customize your setup, see the advanced installation guide.\n\n\n\nInstalling PaleoPAL\nInstall and start the PaleoPAL services, keep them up to date, and fix common problems\n\n\nVS Code Extension\nInstall and configure the VS Code extension\n\n\nAdvanced Installation\nLocal development and custom setups (not needed for most users)",
+    "crumbs": [
+      "Getting Started"
+    ]
+  },
+  {
+    "objectID": "getting-started/index.html#using-paleopal",
+    "href": "getting-started/index.html#using-paleopal",
+    "title": "Getting Started",
+    "section": "Using PaleoPAL",
+    "text": "Using PaleoPAL\nYou work with PaleoPAL in your Jupyter notebooks, through the VS Code extension. A web interface also exists, but it is being reworked and isn’t covered in this release.\n\n\n\n\n\n\nImportantWhat stays on your computer\n\n\n\nThe PaleoPAL services run on your computer, and your data files stay there. To answer a request, PaleoPAL sends the AI model provider you chose (e.g., OpenAI, Anthropic, Google, xAI) your request and the text of your notebook’s cells, code and markdown. With your permission, PaleoPAL also reads descriptions of the data in your notebook session (variable names and types, units, number of points, time range). It never reads measured values. For Pyleoclim Series it also reads the time axis, which stays with the PaleoPAL services on your computer for their own checks and is never sent to the AI model. To keep everything on your computer, you can use a local model with Ollama.\n\n\n\n\n\nUsing PaleoPAL in VS Code\nHow to ask PaleoPAL for help in your notebooks\n\n\nUsing PaleoPAL through the web interface\nUnder construction for this release",
+    "crumbs": [
+      "Getting Started"
+    ]
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "PaleoPAL",
+    "section": "",
+    "text": "PaleoPAL is an AI assistant for paleoclimate research that works with you in your Jupyter notebook. Ask in your own words, and PaleoPAL answers with new cells: code built on the open-source tools of the LinkedEarth project, such as Pyleoclim, each step explained, with the reasons for it.\n\n\n\nPaleoPAL explains each step it adds to your notebook.\n\n\n\n\nAn AI agent is a system that does more than answer: it looks at its situation, decides what is needed to reach a goal, acts, and checks the result. PaleoPAL is an agent for paleoclimate analysis. When you ask for something, it reads your notebook to see what has already been done, works out which steps are still needed, writes them into your notebook, checks its own code and repairs its mistakes, and asks you when a decision is yours to make.\n\n\n\nRAG (retrieval-augmented generation) means giving an AI model the right information before it answers, instead of relying on what it remembers. For each request, PaleoPAL retrieves:\n\nthe guide for the analysis you asked for, which says which steps are needed and why;\ncode examples that call the same functions, to show how experts write each step. They come from LinkedEarth’s tutorials and from PaleoBooks, scientific notebooks contributed by the community;\nthe documentation of the functions’ settings.\n\nThe model writes its answer from these. PaleoPAL keeps rules and examples apart: the guide decides the steps, and examples only show how to write them. For more, see The philosophy behind PaleoPAL."
+  },
+  {
+    "objectID": "index.html#overview",
+    "href": "index.html#overview",
+    "title": "PaleoPAL",
+    "section": "",
+    "text": "PaleoPAL is an AI assistant for paleoclimate research that works with you in your Jupyter notebook. Ask in your own words, and PaleoPAL answers with new cells: code built on the open-source tools of the LinkedEarth project, such as Pyleoclim, each step explained, with the reasons for it.\n\n\n\nPaleoPAL explains each step it adds to your notebook.\n\n\n\n\nAn AI agent is a system that does more than answer: it looks at its situation, decides what is needed to reach a goal, acts, and checks the result. PaleoPAL is an agent for paleoclimate analysis. When you ask for something, it reads your notebook to see what has already been done, works out which steps are still needed, writes them into your notebook, checks its own code and repairs its mistakes, and asks you when a decision is yours to make.\n\n\n\nRAG (retrieval-augmented generation) means giving an AI model the right information before it answers, instead of relying on what it remembers. For each request, PaleoPAL retrieves:\n\nthe guide for the analysis you asked for, which says which steps are needed and why;\ncode examples that call the same functions, to show how experts write each step. They come from LinkedEarth’s tutorials and from PaleoBooks, scientific notebooks contributed by the community;\nthe documentation of the functions’ settings.\n\nThe model writes its answer from these. PaleoPAL keeps rules and examples apart: the guide decides the steps, and examples only show how to write them. For more, see The philosophy behind PaleoPAL."
+  },
+  {
+    "objectID": "index.html#what-paleopal-does",
+    "href": "index.html#what-paleopal-does",
+    "title": "PaleoPAL",
+    "section": "What PaleoPAL does",
+    "text": "What PaleoPAL does\n\nFollows guides written by scientists. PaleoPAL’s guides set out which steps an analysis needs, in what order, and why. Guides currently cover spectral analysis and visualization.\nBuilds on your work. PaleoPAL reads your notebook, including the code you wrote yourself, and adds only what’s missing: a whole workflow, the next step, or just the call you asked for.\nExplains every step. Each step comes with an explanation of what it does and why, the documentation of its settings, and the sources PaleoPAL relied on.\nLeaves your choices to you. When a choice is yours (adding a recommended step, a step your method doesn’t need), PaleoPAL explains and asks. You can also talk an analysis through with it in a chat.\nChecks its work, and says when it can’t. PaleoPAL checks its code before you see it, signs every cell it writes, and tells you when an answer comes from the AI model alone, with fewer checks.\nRuns on your computer. Your data files stay on your computer, and you choose the AI model provider, or a local model.\n\nTo learn what PaleoPAL is designed to do, and how it does it, see The philosophy behind PaleoPAL."
+  },
+  {
+    "objectID": "index.html#where-to-go-next",
+    "href": "index.html#where-to-go-next",
+    "title": "PaleoPAL",
+    "section": "Where to go next",
+    "text": "Where to go next\n\n\n\nGetting Started\nSet up PaleoPAL and learn how to use it\n\n\nTutorials\nReal notebook sessions with PaleoPAL, to follow or try yourself\n\n\nEvaluation\nBenchmarks and evaluation results\n\n\nGallery\nExample analyses and workflows"
+  },
+  {
+    "objectID": "index.html#acknowledgement",
+    "href": "index.html#acknowledgement",
+    "title": "PaleoPAL",
+    "section": "Acknowledgement",
+    "text": "Acknowledgement\nThe development of PaleoPAL is supported by the National Science Foundation (NSF #2425885)."
+  },
+  {
+    "objectID": "getting-started/vscode-extension.html",
+    "href": "getting-started/vscode-extension.html",
+    "title": "VS Code Extension",
+    "section": "",
+    "text": "The PaleoPAL extension lets you work with PaleoPAL directly in your Jupyter notebooks in VS Code. It needs VS Code 1.85 or later and Microsoft’s Jupyter extension, which VS Code installs along with it if you don’t have it yet.",
+    "crumbs": [
+      "Getting Started",
+      "Installation",
+      "VS Code Extension"
+    ]
+  },
+  {
+    "objectID": "getting-started/vscode-extension.html#installation",
+    "href": "getting-started/vscode-extension.html#installation",
+    "title": "VS Code Extension",
+    "section": "Installation",
+    "text": "Installation\nThe extension isn’t in the VS Code Marketplace yet. It comes with PaleoPAL, in the vscode-extension folder of the repository you cloned.\n\nOpen VS Code.\nOpen the Extensions view: click the Extensions icon in the left sidebar (four small squares, one slightly apart), use Cmd+Shift+X (Mac) or Ctrl+Shift+X (Windows/Linux), or the menu View → Extensions.\nClick the … menu at the top of the Extensions view and select Install from VSIX….\nIn the PaleoPAL/vscode-extension folder, select the file with the highest version number, currently paleopal-vscode-extension-0.1.14.vsix.\n\nYou can also right-click the .vsix file in VS Code’s file explorer and select Install Extension VSIX.\nThe folder keeps earlier versions too, but they lack features the current PaleoPAL services rely on: always install the latest. After updating PaleoPAL, check the folder for a newer version and install it the same way; it replaces the old one.",
+    "crumbs": [
+      "Getting Started",
+      "Installation",
+      "VS Code Extension"
+    ]
+  },
+  {
+    "objectID": "getting-started/vscode-extension.html#configuration",
+    "href": "getting-started/vscode-extension.html#configuration",
+    "title": "VS Code Extension",
+    "section": "Configuration",
+    "text": "Configuration\nThe defaults work with a standard installation, so most people only need to choose their AI model provider. To open the settings:\n\nIn the Extensions view, find PaleoPAL and click its gear icon.\nSelect Settings.\n\n\n\n\n\n\n\n\n\nSetting\nWhat it does\nDefault\n\n\n\n\npaleopal.defaultProvider\nThe AI model provider, matching the API key you added: openai, anthropic, google, grok (xAI) or ollama (a local model)\nopenai\n\n\npaleopal.defaultModel\nThe model to use from that provider. The command PaleoPal: Set Default Model lists the ones available\ngpt-5.5\n\n\npaleopal.backendUrl\nWhere the PaleoPAL services are. Change it only if you changed the backend’s port\nhttp://localhost:8000/api\n\n\npaleopal.enableClarification\nClarifying questions for the older @agent sparql requests. PaleoPAL’s own questions (e.g. whether to add a step) don’t depend on it\non\n\n\npaleopal.clarificationThreshold\nHow readily those older requests ask: conservative, balanced or aggressive\nconservative\n\n\npaleopal.enableExecution\nRun generated code on PaleoPAL’s execution service instead of leaving it for you to run. Keep it off: in your notebook, nothing PaleoPAL writes runs until you run it\noff\n\n\n\n\n\n\n\n\n\nTip\n\n\n\nIf a setting seems to have no effect, the folder you opened in VS Code may override it in its own .vscode/settings.json.",
+    "crumbs": [
+      "Getting Started",
+      "Installation",
+      "VS Code Extension"
+    ]
+  },
+  {
+    "objectID": "getting-started/vscode-extension.html#next-step",
+    "href": "getting-started/vscode-extension.html#next-step",
+    "title": "VS Code Extension",
+    "section": "Next step",
+    "text": "Next step\nYou’re ready to use PaleoPAL in your notebooks.",
+    "crumbs": [
+      "Getting Started",
+      "Installation",
+      "VS Code Extension"
+    ]
+  },
+  {
     "objectID": "getting-started/using-paleopal-vscode.html",
     "href": "getting-started/using-paleopal-vscode.html",
     "title": "Using PaleoPAL in VS Code",
@@ -371,112 +539,6 @@
       "Getting Started",
       "Using PaleoPAL",
       "Using PaleoPAL in VS Code"
-    ]
-  },
-  {
-    "objectID": "getting-started/vscode-extension.html",
-    "href": "getting-started/vscode-extension.html",
-    "title": "VS Code Extension",
-    "section": "",
-    "text": "The PaleoPAL extension lets you work with PaleoPAL directly in your Jupyter notebooks in VS Code. It needs VS Code 1.85 or later and Microsoft’s Jupyter extension, which VS Code installs along with it if you don’t have it yet.",
-    "crumbs": [
-      "Getting Started",
-      "Installation",
-      "VS Code Extension"
-    ]
-  },
-  {
-    "objectID": "getting-started/vscode-extension.html#installation",
-    "href": "getting-started/vscode-extension.html#installation",
-    "title": "VS Code Extension",
-    "section": "Installation",
-    "text": "Installation\nThe extension isn’t in the VS Code Marketplace yet. It comes with PaleoPAL, in the vscode-extension folder of the repository you cloned.\n\nOpen VS Code.\nOpen the Extensions view: click the Extensions icon in the left sidebar (four small squares, one slightly apart), use Cmd+Shift+X (Mac) or Ctrl+Shift+X (Windows/Linux), or the menu View → Extensions.\nClick the … menu at the top of the Extensions view and select Install from VSIX….\nIn the PaleoPAL/vscode-extension folder, select the file with the highest version number, currently paleopal-vscode-extension-0.1.14.vsix.\n\nYou can also right-click the .vsix file in VS Code’s file explorer and select Install Extension VSIX.\nThe folder keeps earlier versions too, but they lack features the current PaleoPAL services rely on: always install the latest. After updating PaleoPAL, check the folder for a newer version and install it the same way; it replaces the old one.",
-    "crumbs": [
-      "Getting Started",
-      "Installation",
-      "VS Code Extension"
-    ]
-  },
-  {
-    "objectID": "getting-started/vscode-extension.html#configuration",
-    "href": "getting-started/vscode-extension.html#configuration",
-    "title": "VS Code Extension",
-    "section": "Configuration",
-    "text": "Configuration\nThe defaults work with a standard installation, so most people only need to choose their AI model provider. To open the settings:\n\nIn the Extensions view, find PaleoPAL and click its gear icon.\nSelect Settings.\n\n\n\n\n\n\n\n\n\nSetting\nWhat it does\nDefault\n\n\n\n\npaleopal.defaultProvider\nThe AI model provider, matching the API key you added: openai, anthropic, google, grok (xAI) or ollama (a local model)\nopenai\n\n\npaleopal.defaultModel\nThe model to use from that provider. The command PaleoPal: Set Default Model lists the ones available\ngpt-5.5\n\n\npaleopal.backendUrl\nWhere the PaleoPAL services are. Change it only if you changed the backend’s port\nhttp://localhost:8000/api\n\n\npaleopal.enableClarification\nClarifying questions for the older @agent sparql requests. PaleoPAL’s own questions (e.g. whether to add a step) don’t depend on it\non\n\n\npaleopal.clarificationThreshold\nHow readily those older requests ask: conservative, balanced or aggressive\nconservative\n\n\npaleopal.enableExecution\nRun generated code on PaleoPAL’s execution service instead of leaving it for you to run. Keep it off: in your notebook, nothing PaleoPAL writes runs until you run it\noff\n\n\n\n\n\n\n\n\n\nTip\n\n\n\nIf a setting seems to have no effect, the folder you opened in VS Code may override it in its own .vscode/settings.json.",
-    "crumbs": [
-      "Getting Started",
-      "Installation",
-      "VS Code Extension"
-    ]
-  },
-  {
-    "objectID": "getting-started/vscode-extension.html#next-step",
-    "href": "getting-started/vscode-extension.html#next-step",
-    "title": "VS Code Extension",
-    "section": "Next step",
-    "text": "Next step\nYou’re ready to use PaleoPAL in your notebooks.",
-    "crumbs": [
-      "Getting Started",
-      "Installation",
-      "VS Code Extension"
-    ]
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "PaleoPAL",
-    "section": "",
-    "text": "PaleoPAL is an AI-powered assistant designed to accelerate paleoclimate research by combining retrieval-augmented generation (RAG), specialized AI agents, and a comprehensive vector knowledge base derived from notebooks, research papers, and ontologies.\n\n\nAI agents are autonomous systems that can perceive their environment, make decisions, and take actions to achieve specific goals. In the context of PaleoPAL, these agents are specialized to handle different aspects of paleoclimate research, such as obtaining and wrangling data, writing code, and planning multi-step analyses.\n\n\n\nRAG is a technique that combines the power of retrieval and generation to provide more accurate and contextually relevant responses. In PaleoPAL, RAG is used to fetch relevant information about paleoclimate data and analysis, and incorporate it into the AI’s responses. For example, if you ask “How do I perform spectral analysis on a dataset?”, PaleoPAL first searches its knowledge base for relevant pieces of code, then feeds that context to the language model so its answer includes the correct function calls and idioms rather than generic guesses. The knowledge base is built on a combination of community-curated software documentation and scientific notebooks that have been peer-reviewed."
-  },
-  {
-    "objectID": "index.html#overview",
-    "href": "index.html#overview",
-    "title": "PaleoPAL",
-    "section": "",
-    "text": "PaleoPAL is an AI-powered assistant designed to accelerate paleoclimate research by combining retrieval-augmented generation (RAG), specialized AI agents, and a comprehensive vector knowledge base derived from notebooks, research papers, and ontologies.\n\n\nAI agents are autonomous systems that can perceive their environment, make decisions, and take actions to achieve specific goals. In the context of PaleoPAL, these agents are specialized to handle different aspects of paleoclimate research, such as obtaining and wrangling data, writing code, and planning multi-step analyses.\n\n\n\nRAG is a technique that combines the power of retrieval and generation to provide more accurate and contextually relevant responses. In PaleoPAL, RAG is used to fetch relevant information about paleoclimate data and analysis, and incorporate it into the AI’s responses. For example, if you ask “How do I perform spectral analysis on a dataset?”, PaleoPAL first searches its knowledge base for relevant pieces of code, then feeds that context to the language model so its answer includes the correct function calls and idioms rather than generic guesses. The knowledge base is built on a combination of community-curated software documentation and scientific notebooks that have been peer-reviewed."
-  },
-  {
-    "objectID": "index.html#paleopal-core-features",
-    "href": "index.html#paleopal-core-features",
-    "title": "PaleoPAL",
-    "section": "PaleoPAL Core Features",
-    "text": "PaleoPAL Core Features\n\nDomain-Specific Intelligence: PaleoPAL is designed to work with paleoclimate data and research methodologies. It understands fundamental concepts in paleoclimate science such as “proxies” and can perform context-aware analysis, including time series analysis.\nMulti-Agent Architecture: Specialized agents handle different aspects of research from querying datasets on the LiPDGraph, to opening datasets with PyLiPD, and performing time series analysis with Pyleoclim.\nKnowledge-Driven: Built on knowledge extracted from code documentation and tutorials and scientific notebooks.\nTransparency and Collaboration: Real-time progress visualization, clarification dialogues, and context-aware responses ensure researchers understand and control the AI’s reasoning process.\n\n\nArchitecture\nFor a high-level overview of PaleoPAL’s architecture, see the Architecture Overview."
-  },
-  {
-    "objectID": "index.html#where-to-go-next",
-    "href": "index.html#where-to-go-next",
-    "title": "PaleoPAL",
-    "section": "Where to go next",
-    "text": "Where to go next\n\n\n\nGetting Started\nSet up PaleoPAL and learn how to use it\n\n\nTutorials\nWorked examples for common research tasks\n\n\nEvaluation\nBenchmarks and evaluation results\n\n\nGallery\nExample analyses and workflows"
-  },
-  {
-    "objectID": "getting-started/index.html",
-    "href": "getting-started/index.html",
-    "title": "Getting Started",
-    "section": "",
-    "text": "This section explains how to install PaleoPAL and how to use it, with guides for advanced users and developers.",
-    "crumbs": [
-      "Getting Started"
-    ]
-  },
-  {
-    "objectID": "getting-started/index.html#installation",
-    "href": "getting-started/index.html#installation",
-    "title": "Getting Started",
-    "section": "Installation",
-    "text": "Installation\nPaleoPAL has two parts:\n\nThe PaleoPAL services, which run on your computer with Docker. One command starts them. The first time, they also build PaleoPAL’s knowledge base (the guides and code examples it draws on); there is nothing to index by hand.\nThe VS Code extension, which lets you work with PaleoPAL directly in your Jupyter notebooks.\n\nIf you are new to PaleoPAL, start with Installing PaleoPAL, then install the VS Code extension. If you are a developer, or want to customize your setup, see the advanced installation guide.\n\n\n\nInstalling PaleoPAL\nInstall and start the PaleoPAL services, keep them up to date, and fix common problems\n\n\nVS Code Extension\nInstall and configure the VS Code extension\n\n\nAdvanced Installation\nLocal development and custom setups (not needed for most users)",
-    "crumbs": [
-      "Getting Started"
-    ]
-  },
-  {
-    "objectID": "getting-started/index.html#using-paleopal",
-    "href": "getting-started/index.html#using-paleopal",
-    "title": "Getting Started",
-    "section": "Using PaleoPAL",
-    "text": "Using PaleoPAL\nYou work with PaleoPAL in your Jupyter notebooks, through the VS Code extension. A web interface also exists, but it is being reworked and isn’t covered in this release.\n\n\n\n\n\n\nImportantWhat stays on your computer\n\n\n\nThe PaleoPAL services run on your computer, and your data files stay there. To answer a request, PaleoPAL sends the AI model provider you chose (e.g., OpenAI, Anthropic, Google, xAI) your request and the text of your notebook’s cells, code and markdown. With your permission, PaleoPAL also reads descriptions of the data in your notebook session (variable names and types, units, number of points, time range). It never reads measured values. For Pyleoclim Series it also reads the time axis, which stays with the PaleoPAL services on your computer for their own checks and is never sent to the AI model. To keep everything on your computer, you can use a local model with Ollama.\n\n\n\n\n\nUsing PaleoPAL in VS Code\nHow to ask PaleoPAL for help in your notebooks\n\n\nUsing PaleoPAL through the web interface\nUnder construction for this release",
-    "crumbs": [
-      "Getting Started"
     ]
   },
   {
