@@ -1,0 +1,192 @@
+---
+title: "Release notes"
+toc-depth: 2
+---
+
+## v2.0.0 (December 2026)
+
+PaleoPAL 2.0 is a redesign. PaleoPAL now works with you in your Jupyter notebook, in VS Code, and follows guides written by paleoclimate scientists for the steps of an analysis, rather than relying on similar examples alone. See [The philosophy behind PaleoPAL](getting-started/philosophy.qmd) for the ideas behind it.
+
+### Highlights
+
+- **Guides for spectral analysis and visualization.** For a spectral analysis, PaleoPAL knows which steps are required, recommended or optional (slicing, detrending, regridding, standardizing, the spectrum and its significance test), the order they must come in, and which methods suit your data. The visualization guide plots each Pyleoclim object with its own plotting method.
+- **Builds on your notebook.** PaleoPAL reads your notebook, including the code you wrote yourself, and adds only what's missing: a whole workflow, one step, or the next step.
+- **Every step explained.** Each step comes as an explanation and its code. Under each explanation, *Parameters* quotes the Pyleoclim documentation for the settings, for your Pyleoclim version, and *Sources* quotes the guide and links to the code examples PaleoPAL was shown.
+- **Your choices stay yours.** PaleoPAL adds a step your analysis can't do without, and says why; it asks before adding a recommended step or one you asked for but don't need, and records your answer in the notebook.
+- **Chat.** `@paleopal chat` opens a conversation beside your notebook. When you agree on something, PaleoPAL adds a summary of the discussion, and the agreed code, to your notebook.
+- **Facts about your data.** With your permission, PaleoPAL reads descriptions of the data in your notebook session (time units, spacing, number of points), never its measured values. It uses them to choose a method for evenly spaced records, to skip unneeded regridding, and to stop a slice that leaves too few points.
+- **Plots where they belong.** A plot goes right after the cell that creates what it shows, even when you ask for it later.
+- **Checks and openness.** PaleoPAL checks its own code before you see it and repairs its mistakes quietly. It signs every cell it writes, and tells you when an answer comes from the AI model alone, with fewer checks.
+- **New code examples.** A catalog of code examples from LinkedEarth's tutorials and PaleoBooks, one notebook cell at a time, each linked to its notebook and section.
+- **Documentation.** New pages on [installing](getting-started/docker.qmd) and [using PaleoPAL in VS Code](getting-started/using-paleopal-vscode.qmd), [tutorials](tutorials/index.qmd) built from real sessions, and these release notes.
+
+### Changes from v1.0.0
+
+- **VS Code is the main interface.** The web interface is being reworked and isn't covered in this release.
+- **One request, one front door.** Write `@paleopal` followed by your request in a markdown cell, then click **Ask PaleoPAL**; PaleoPAL decides which guide applies. Requests written for v1.0.0 (`@agent code`, `@agent chat`…) still work.
+- **Nothing runs on its own.** PaleoPAL adds cells; you decide what to run. One undo removes everything it just added.
+- **Simpler installation.** One `docker compose up -d` starts everything, on the standard ports (8000, 8001, 6333). The knowledge base builds itself on the first start, and rebuilds itself when an update changes it: there is no indexing step.
+- **The knowledge base was rebuilt.** Duplicate notebooks were removed, and the research-paper library is no longer used.
+
+### Upgrading from v1.0.0
+
+1. From the `PaleoPAL` folder, stop the old version: `docker compose down`.
+2. Get the new version: `git pull`.
+3. If you don't have a settings file yet, create it and add your API keys: `cp backend/env.example backend/.env` (see [Installing PaleoPAL](getting-started/docker.qmd)).
+4. Start PaleoPAL: `docker compose up -d --build`.
+5. Install the latest VS Code extension (`vscode-extension/paleopal-vscode-extension-0.1.14.vsix`; see [VS Code Extension](getting-started/vscode-extension.qmd)). If you changed the extension's backend address for v1.0.0, set it back to `http://localhost:8000/api`.
+
+The v1.0.0 knowledge base volumes are no longer used. `docker volume ls` lists them; you can remove them with `docker volume rm` once you've checked their names.
+
+### Known limitations
+
+- **Guides cover spectral analysis and visualization only.** Other requests, including loading data (LiPD files, the LiPDGraph, NOAA and PANGAEA), wavelet and coherence analysis, get an answer from the AI model alone, marked as such.
+- **PaleoPAL can't edit your existing cells yet.** When a required step belongs before code you've already run, it starts a new chain from your series, or explains what to change.
+- **The kernel must be started in the current VS Code window** (run a code cell) before PaleoPAL can read facts about your data.
+- **The VS Code extension isn't in the Marketplace yet**; install it from the repository.
+
+**Full changelog:** <https://github.com/LinkedEarth/PaleoPAL/compare/v1.0.0...v2.0.0>
+
+## v1.0.0 (March 2026)
+
+::: {.callout-note}
+These notes describe the earlier, web-based design of PaleoPAL. Some of the components and commands they mention no longer exist.
+:::
+
+We're excited to announce the first official release of PaleoPal! This major release introduces a completely rewritten execution system with significant improvements to reliability, performance, and user experience.
+
+### Major Features
+
+#### Plot Visualization Support
+- **Automatic Plot Capture**: Matplotlib figures are automatically captured during code execution
+- **Interactive Plot Display**: Click to view plots in full-screen modal
+- **PNG Export**: High-quality plot export with proper naming convention
+- **Memory Management**: Automatic figure cleanup prevents memory leaks
+
+#### New Isolated Execution Service
+- **Container-based Execution**: Safe, isolated code execution environment
+- **State Persistence**: SQLite-based conversation state management
+- **Real-time Updates**: WebSocket-based execution progress tracking
+- **Robust Error Handling**: Comprehensive error recovery and reporting
+
+#### Enhanced User Experience
+- **Faster Execution**: 60%+ reduction in execution overhead
+- **Better Error Messages**: Clear, actionable error reporting
+- **Improved UI**: Enhanced frontend components for better visualization
+- **Real-time Feedback**: Live execution progress and status updates
+
+### Technical Improvements
+
+#### Architecture Overhaul
+- **Simplified Design**: Replaced complex multiprocessing with clean, maintainable architecture
+- **HTTP API**: FastAPI-based execution service with proper REST endpoints
+- **Service Isolation**: Clear separation of concerns between execution and application logic
+- **Docker Integration**: Containerized execution service for deployment flexibility
+
+#### Performance Optimizations
+- **Eliminated Hanging Processes**: No more blocked executions or broken pipes
+- **Reduced Memory Usage**: Efficient variable state management
+- **Faster Startup**: Simplified service initialization
+- **Better Resource Cleanup**: Automatic cleanup of plots and temporary files
+
+#### Reliability Enhancements
+- **Timeout Management**: Configurable execution timeouts with proper handling
+- **Error Recovery**: Robust error handling at every level
+- **State Consistency**: Reliable conversation state persistence
+- **Comprehensive Logging**: Detailed logging for debugging and monitoring
+
+### Bug Fixes
+
+#### Critical Fixes
+- **Fixed 'coroutine' object error**: Resolved async/sync execution handling issues
+- **JSON Serialization**: Fixed PyLeoClim object serialization errors
+- **Variable State**: Resolved undefined variable issues in execution context
+- **Process Hanging**: Eliminated hanging processes and broken pipes
+
+#### UI/UX Fixes
+- **Plot Display**: Fixed missing plot visualization in frontend
+- **Error Messages**: Improved error message display and formatting
+- **Execution Status**: Fixed execution progress tracking and updates
+- **Variable Display**: Enhanced variable state visualization
+
+### Backward Compatibility
+
+- **API Compatibility**: All existing API interfaces maintained
+- **Agent Workflows**: Compatible with all existing agent workflows
+- **Frontend Components**: No breaking changes to UI components
+- **Configuration**: Existing configuration files continue to work
+
+### New Components
+
+#### Backend Services
+- `AsyncExecutionService`: Clean HTTP client for execution requests
+- `ExecutionClient`: Unified interface with backward compatibility
+- `SimpleExecutionService`: Direct code execution with namespace isolation
+
+#### Infrastructure
+- `isolated_execution_service/`: Containerized execution environment
+- `ISOLATED_EXECUTION_GUIDE.md`: Comprehensive setup and usage guide
+- Docker configuration for isolated execution
+
+#### Frontend Enhancements
+- Enhanced `ExecutionResultsDisplay` with plot support
+- Improved error handling and display components
+- Better variable state visualization
+
+### Getting Started
+
+#### Quick Start
+```bash
+# Clone the repository
+git clone https://github.com/LinkedEarth/paleopal.git
+cd paleopal
+
+# Start PaleoPal with the new execution service
+./start-paleopal.sh
+```
+
+#### With Docker
+```bash
+# Using docker-compose (recommended)
+docker-compose up -d
+
+# Or run components separately
+docker-compose up -d execution-service
+docker-compose up -d backend
+docker-compose up -d frontend
+```
+
+### Performance Metrics
+
+- **Execution Speed**: 60%+ faster than previous version
+- **Memory Usage**: 40% reduction in memory footprint
+- **Startup Time**: 50% faster service initialization
+- **Error Rate**: 90% reduction in execution failures
+
+### What's Next
+
+#### Planned Features
+- **Enhanced Plot Types**: Support for interactive plots and animations
+- **Code Collaboration**: Multi-user code editing and sharing
+- **Advanced Debugging**: Step-through debugging and variable inspection
+- **Performance Monitoring**: Real-time execution metrics and profiling
+
+#### Upcoming Improvements
+- **Notebook Export**: Enhanced Jupyter notebook export with plots
+- **Code Templates**: Pre-built templates for common analysis workflows
+- **Data Visualization**: Advanced charting and visualization tools
+- **API Extensions**: Extended REST API for programmatic access
+
+### Acknowledgments
+
+This release represents a significant milestone in PaleoPal's development. Special thanks to the paleoclimate research community for their feedback and contributions that made this release possible.
+
+### Support
+
+- **Documentation**: [PaleoPal Documentation](https://github.com/LinkedEarth/paleopal/docs)
+- **Issues**: [GitHub Issues](https://github.com/LinkedEarth/paleopal/issues)
+- **Discussions**: [GitHub Discussions](https://github.com/LinkedEarth/paleopal/discussions)
+
+---
+
+**Full Changelog**: https://github.com/LinkedEarth/paleopal/compare/v0.9.0...v1.0.0 

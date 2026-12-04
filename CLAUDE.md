@@ -1476,6 +1476,12 @@ Integration branch: `redesign/phase1` for Items 1–3.
 
 ## Ways of working
 
+- **Docs keep matching the code (Deborah, 2026-12-04).** From v2.0.0 on, every new feature or change
+  in behaviour updates the docs (`docs/`, Quarto) in the same PR: the page that describes it (e.g.
+  `using-paleopal-vscode.qmd`, `philosophy.qmd`, the home page, installation), its screenshots and
+  wording, and a line in the next release's notes. When a PR changes what researchers see or do,
+  check those pages before calling it done, and say in the PR which pages were updated (or why none
+  needed to be).
 - **Python: use the `paleopal` conda environment**
   (`~/anaconda3/envs/paleopal/bin/python`, Python 3.11). It's outdated:
   as of 2026-10-01 it lacks 15 of the 28 packages in
